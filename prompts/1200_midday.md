@@ -96,7 +96,7 @@
 
 ## 2-2. 선제 추론 기록 (INFER — 12:00, `policy.proactive_inference.predict_slots` 정합)
 - `state/inference_checklist.md` 를 먼저 읽는다(과거 빗나간 요인 — 같은 유형 회피).
-- **오후장 예측 1건 이상**을 `state/inference_log.jsonl` 에 1줄 JSON 으로 적재한다 — `"slot":"12:00"`, `"horizon":"15:00"`. 필수 필드(스키마 게이트 검사 대상): `id`(inf-YYYYMMDD-1200-N)·`ts`·`slot`·`subject`·`horizon`·`prediction`(검증 가능한 수치/구간)·`confidence`(low/medium/high).
+- **오후장 예측 1건 이상**을 `state/inference_log.jsonl` 에 1줄 JSON 으로 적재한다 — `"slot":"12:00"`, `"horizon":"15:00"`(장중 패턴 예측(시가 위/아래 등)은 판정식에 '종가 기준'을 명시하고 `"horizon":"18:00"` — 15시 미채점, 18시 §3-1 이 확정 종가로 채점. 11/26 교훈). 필수 필드(스키마 게이트 검사 대상): `id`(inf-YYYYMMDD-1200-N)·`ts`·`slot`·`subject`·`horizon`·`prediction`(검증 가능한 수치/구간)·`confidence`(low/medium/high).
 - 예측할 근거가 없으면 억지로 만들지 말고 리포트에 "예측 없음 — 사유" 1줄을 남긴다(무예측도 기록 대상).
 - 채점: 15시 routine 이 실측 대조로 outcome 을 append 하고, 누락 시 18시 §3-1 이 안전망으로 채점한다.
 

@@ -80,7 +80,12 @@ def preserve_previous():
         rec["built_at"] = prev.get("as_of")
         rec["data_date"] = prev.get("data_date")
         rec["execution_owner"] = prev.get("execution_owner")
-        existing[rec["id"]] = rec  # 최신 disposition 이 이긴다
+        old = existing.get(rec["id"])
+        if old and old.get("disposition") and not rec.get("disposition"):
+            # 같은 id 재생성(disposition null)이 루틴이 기입한 판정을 덮지 않는다 (2026-12-06 policy-review, 9/14 선례)
+            rec["disposition"] = old["disposition"]
+            rec["status"] = old.get("status", rec.get("status"))
+        existing[rec["id"]] = rec  # 최신 disposition 이 이긴다(null 은 제외)
     LOG.write_text("".join(json.dumps(v, ensure_ascii=False) + "\n" for v in sorted(existing.values(), key=lambda r: r["id"])),
                    encoding="utf-8")
     return len(prev["intents"])
@@ -248,6 +253,25 @@ def main() -> int:
         stage["rebalance_anchor"] = data_date  # 현금 출발점부터 리밸런스 그리드 재시작
         (ROOT / "state" / "stage.json").write_text(json.dumps(stage, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         notes.append(f"자본 리셋 완료 — 현금 {cash:,.0f}원, rebalance_anchor={data_date}")
+
+    # ── 사후 생성 자동 만료 (2026-12-05 lessons → 2026-12-06 policy-review) ──────────────
+    # data_date 18시 루틴 창(19:00 KST) 이후에 산출된 의도는 집행·거부를 판정할 슬롯이 없다(예: 12/4 20:29·22:59 산출
+    # oi-20261204-1 → 'ignored' 오채점). 이런 의도는 expired 로 미리 기입한다. 체결 원장 매칭이 있으면
+    # score_order_intents 가 여전히 executed 로 채점하므로(원장 정본) 집행 판정은 바뀌지 않는다.
+    built_now = datetime.now(KST)
+    if data_date:
+        cutoff = datetime.fromisoformat(f"{data_date}T19:00:00+09:00")
+        # 같은 달력일 19:00~24:00 산출분만. 익일 이후 재산출(익일 09시 등)은 루틴 입력으로 쓰이므로 건드리지 않는다
+        # — 그 재산출이 null 로 같은 id 를 다시 만들어도 preserve_previous 가 로그의 expired 를 보존한다.
+        if cutoff <= built_now < cutoff + timedelta(hours=5):
+            for it in intents:
+                if not it.get("disposition"):
+                    it["status"] = "expired"
+                    it["disposition"] = {"action": "expired", "by": "build_order_intents(auto)",
+                                         "reason": f"사후 생성 — built_at {built_now.isoformat(timespec='minutes')} 가 "
+                                                   f"data_date {data_date} 18시 루틴 창(19:00 KST) 이후라 판정 슬롯 없음"}
+            if intents:
+                notes.append(f"사후 생성 의도 {len(intents)}건 자동 expired (cutoff {data_date} 19:00 KST)")
 
     out = {
         "as_of": datetime.now(KST).isoformat(timespec="seconds"),

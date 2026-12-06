@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-30",
+  "as_of": "2026-12-06",
   "note": "sunday_policy_review 가 open finding 의 disposition 에 {action: patch|defer|observe, note, date} 를 기입한다. patch 처분 후 재발·처분 14일 초과 지속은 자동 만료·재상정. 무처분 2주 이상 = overdue → weekly_self_audit 워크플로 FAIL.",
   "findings": [
     {
@@ -8,14 +8,14 @@
       "detail": "손실 스톱 t+5 일실 합계 244910.0원. 오버레이 백테스트(H) 재실행·청산 룰 shadow 강등 검토.",
       "severity": "warn",
       "first_seen": "2026-07-07",
-      "last_seen": "2026-11-30",
-      "weeks_seen": 21,
+      "last_seen": "2026-12-06",
+      "weeks_seen": 22,
       "status": "open",
       "disposition": {
         "action": "defer",
-        "note": "재심(11-29, §1-8): score_ratchet_shadow 재실행 — breach 확정 5건·noise율 100%·net 보호 -161,800원으로 11-22 와 불변(신규 breach 0건, 보유 0종), verdict=기각·완화 후보. 감사 D 휩쏘율 63.6% 불변(악화 아님), H 오버레이 판정 불변(4설정 중 3개 가치 파괴). 정책 동결 active(v2.36==baseline) — policy.json 수정 불가, state/policy_freeze.json.backlog #2(09-06) 그대로 유효(신규 등록 불요). mode=shadow 유지(체결 무변화). 21주째 — 동결 해제 판단은 사람 몫(리뷰 §6). 다음 재확인 2026-12-06.",
-        "date": "2026-11-29",
-        "by": "sunday_policy_review"
+        "date": "2026-12-06",
+        "by": "sunday_policy_review",
+        "note": "재심(12-06, §1-8): score_ratchet_shadow 재실행 — breach 확정 5건·noise율 100%·net 보호 -161,800원으로 11-29 와 불변(신규 breach 0건, 보유 0종), verdict=기각·완화 후보. 감사 D 휩쏘율 63.6% 불변(악화 아님)·H 오버레이 판정 불변이라 청산 룰 shadow 강등 신규 상정 없음. 정책 동결 active(v2.36==baseline, 95일째) — policy.json 수정 불가, state/policy_freeze.json.backlog #2(09-06) 그대로 유효(신규 등록 불요). mode=shadow 유지(체결 무변화). 22주째 — 동결 해제 판단은 사람 몫(리뷰 §6). 다음 재확인 2026-12-13."
       },
       "disposition_history": [
         {
@@ -185,18 +185,18 @@
     },
     {
       "id": "benchmark-gap-widening",
-      "title": "vs KOSPI 격차 악화 18.67%p → 15.5%p",
+      "title": "vs KOSPI 격차 악화 21.83%p → 17.13%p",
       "detail": "미배치/휩쏘/추격 중 어느 경로인지 D·G 항목과 대조.",
       "severity": "warn",
-      "first_seen": "2026-11-15",
-      "last_seen": "2026-11-15",
+      "first_seen": "2026-12-06",
+      "last_seen": "2026-12-06",
       "weeks_seen": 1,
-      "status": "resolved",
+      "status": "open",
       "disposition": {
         "action": "observe",
-        "note": "경로 판정(11-15): 격차 축소(계좌 우위 18.67%p→15.5%p)의 경로는 **미배치**다 — 주식비중 0.0%(tier deep_bear, 목표 [0,25] 하한 안 — 레짐 규정대로의 의도된 현금 보유)라 KOSPI 반등분을 받지 못했다. 휩쏘·추격 경로 해당 없음(감사 E 게이트 위반 0건·신규 왕복 0건·D 휩쏘율 불변). 계좌는 여전히 KOSPI 대비 +15.5%p 우위. 배치 밴드 자체 변경은 policy.json(동결 대상) 사안이라 패치 불가 — 레짐 tier 가 deep_bear 에서 올라가는데도 배치가 0%에 머무는지로 관측 지속. 다음 재확인 2026-11-22.",
-        "date": "2026-11-15",
-        "by": "sunday_policy_review"
+        "date": "2026-12-06",
+        "by": "sunday_policy_review",
+        "note": "경로 판정(12-06): 계좌 우위 축소(+21.83%p→+17.13%p)의 경로는 **미배치**다 — 계좌 -10.16% 불변(주식 0.0%, tier deep_bear 목표 [0,25] 하한 안 — 레짐 규정대로의 현금 보유)인데 KOSPI 가 -31.99%→-27.29%로 반등(W49 6일 연속 상승 후 12/4 -5.01%)했다. 휩쏘·추격 경로 해당 없음(감사 E 게이트 위반 0·신규 왕복 0·D 불변). 12/4 리밸런스 의도(셀트리온 3주)도 deep_bear 차단+엔진 23.1<30 으로 정당 거부. 계좌는 여전히 KOSPI 대비 +17.13%p 우위. 배치 밴드·레짐 차단 변경은 policy.json(동결) 사안이라 패치 불가 — 관문 ①(200일선 완화선) 회복 후에도 배치 0%에 머무는지로 관측. 다음 재확인 2026-12-13."
       },
       "disposition_history": [
         {
@@ -204,9 +204,14 @@
           "note": "detail 이 물은 '미배치/휩쏘/추격 중 어느 경로인가'의 답은 **미배치**다. 7/31 KOSPI +17.91% 반등일에 계좌는 +1.25%에 그쳤다 — 현금 74.3%가 방어에서 벌어둔 우위를 반등 하루에 반납한 구조. 휩쏘·추격 경로는 이번 주 해당 없음(신규 진입 0건·체결 1건은 룰 청산). 처방은 deployment-below-band 와 동일 패치(policy v2.25 단계 기준 확정)이며, 배치 재개 후 다음 감사에서 격차 방향이 뒤집히는지로 검증한다.",
           "date": "2026-08-03",
           "by": "sunday_policy_review"
+        },
+        {
+          "action": "observe",
+          "note": "경로 판정(11-15): 격차 축소(계좌 우위 18.67%p→15.5%p)의 경로는 **미배치**다 — 주식비중 0.0%(tier deep_bear, 목표 [0,25] 하한 안 — 레짐 규정대로의 의도된 현금 보유)라 KOSPI 반등분을 받지 못했다. 휩쏘·추격 경로 해당 없음(감사 E 게이트 위반 0건·신규 왕복 0건·D 휩쏘율 불변). 계좌는 여전히 KOSPI 대비 +15.5%p 우위. 배치 밴드 자체 변경은 policy.json(동결 대상) 사안이라 패치 불가 — 레짐 tier 가 deep_bear 에서 올라가는데도 배치가 0%에 머무는지로 관측 지속. 다음 재확인 2026-11-22.",
+          "date": "2026-11-15",
+          "by": "sunday_policy_review"
         }
-      ],
-      "resolved_date": "2026-11-16"
+      ]
     },
     {
       "id": "patch-without-validation",
@@ -349,7 +354,8 @@
     }
   ],
   "open": [
-    "whipsaw-high"
+    "whipsaw-high",
+    "benchmark-gap-widening"
   ],
   "overdue": []
 }

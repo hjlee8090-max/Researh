@@ -1292,6 +1292,10 @@ def audit_inference_loop(messages: list[str]) -> None:
 
 
 def audit_github_notify(messages: list[str]) -> None:
+    # 2026-12-13 카톡 알림 제거(사용자 요청) — 발송 트리거·원장 대사·토큰 만료 경보를 더 하지 않는다.
+    # 리포트 확인 경로는 Pages 와 Claude 듀엣 채팅. 아래 코드는 복원 시 참고용으로 남긴다.
+    messages.append(result("INFO", "카톡 알림 제거됨(2026-12-13) — 발송 대사 생략"))
+    return
     workflow = ROOT / ".github" / "workflows" / "build_and_notify.yml"
     sender = ROOT / "scripts" / "send_kakao.py"
     if not workflow.exists():

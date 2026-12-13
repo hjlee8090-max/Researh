@@ -76,11 +76,10 @@ jobs:
           KRX_PW: ${{ secrets.KRX_PW }}
         run: python scripts/fetch_market_data.py
 
+      # 2026-12-13 카톡 알림 제거 — KAKAO_* 를 넘기지 않으므로 판정만 하고 발송하지 않는다
+      # (check_intraday_alerts.maybe_send_kakao 가 env 부재 시 '경보 미발송' 으로 no-op).
       - name: Check intraday tier breaches & alert
         if: steps.session.outputs.mode == 'live'
         env:
-          KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
-          KAKAO_REFRESH_TOKEN: ${{ secrets.KAKAO_REFRESH_TOKEN }}
-          KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
           PAGES_URL: ${{ vars.PAGES_URL }}
         run: python scripts/check_intraday_alerts.py

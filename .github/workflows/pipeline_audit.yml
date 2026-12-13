@@ -22,7 +22,7 @@ jobs:
   # audit_pipeline 안에서 어드바이저리(WARN)로만 돌아 hard 미반영 교훈이 4주씩 방치됐다
   # (예: 금요일 ORANGE 사전청산 룰). 별도 job 으로 LESSONS_ENFORCE=1 을 걸어 hard 미반영이
   # 있으면 워크플로를 FAIL 시킨다. audit job 과 분리한 이유: 게이트 실패가 일일 감사
-  # 리포트·카톡 발송(모니터링 경로)까지 죽이면 안 되기 때문.
+  # 리포트·배포(모니터링 경로)까지 죽이면 안 되기 때문.
   lessons-gate:
     runs-on: ubuntu-latest
     steps:
@@ -56,7 +56,7 @@ jobs:
         run: python scripts/rule_attribution.py || true
       - name: Render trade cards
         run: python scripts/render_trade_cards.py || true
-      # || true 금지 — 감사 크래시가 초록 런으로 위장되던 구멍. 리포트 커밋·발송은
+      # || true 금지 — 감사 크래시가 초록 런으로 위장되던 구멍. 리포트 커밋·배포는
       # continue-on-error 로 계속 진행하되, 마지막 step 이 outcome 을 보고 런을 빨갛게 만든다.
       - name: Write audit report
         id: audit
@@ -85,32 +85,7 @@ jobs:
           path: ./_site
       - id: deployment
         uses: actions/deploy-pages@v5
-      - name: Send Kakao notification
-        env:
-          KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
-          KAKAO_REFRESH_TOKEN: ${{ secrets.KAKAO_REFRESH_TOKEN }}
-          KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
-          PAGES_URL: ${{ steps.deployment.outputs.page_url }}
-          COMMIT_MESSAGE: ${{ steps.commit.outputs.message }}
-        run: python scripts/send_kakao.py
-      # 발송 이력 원장 커밋 (Phase 1-3) — 감사 자신의 발송도 대사 대상이다.
-      - name: Commit notify ledger
-        if: always()
-        run: |
-          git config user.name "kospi-autoflow-bot"
-          git config user.email "hjlee8090@gmail.com"
-          git add state/notify_log.jsonl
-          if git diff --cached --quiet; then
-            echo "no ledger changes"
-            exit 0
-          fi
-          git commit -m "data(notify): delivery ledger $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3; do
-            if git push; then exit 0; fi
-            git pull --rebase origin main || true
-          done
-          git push
-      # 감사 스크립트가 FAIL/ERROR(비정상 종료 포함)였으면 리포트·발송을 마친 뒤 런을 실패로 표시
+      # 감사 스크립트가 FAIL/ERROR(비정상 종료 포함)였으면 리포트·배포를 마친 뒤 런을 실패로 표시
       - name: Fail run if audit failed
         if: always() && steps.audit.outcome != 'success'
         run: |

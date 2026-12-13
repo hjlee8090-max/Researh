@@ -58,7 +58,12 @@
       "proposed": "자본 ≈ 4.7M 확정에 맞춘 정합 — (a) top_n 3~4·min_score 완화 또는 (b) 저가 대형주·ETF 로 유니버스 보강. 그림자 계좌 2변형(spec_backtest vs spec_live)의 20거래일 대조 결과로 방향 결정",
       "expected_effect": "정수주 제약으로 바스켓이 비는 문제(P5) 해소 — 현재 spec_live 는 보유 0",
       "required_samples": "그림자 대조 20거래일 + 정수주 제약 포함 백테스트 재실행",
-      "note": "동결 중 등록만. 해제·재baseline 은 사람이 check_policy_freeze.py --init 으로."
+      "note": "동결 중 등록만. 해제·재baseline 은 사람이 check_policy_freeze.py --init 으로. | 12-13 측정 기준 기입: 20거래일 대조는 충족(69td)됐으나 정수주 제약 포함 백테스트 재실행이 남아 판정 보류. spec_backtest 가 현금(0%)보다 -7.02%p 나빠 '바스켓을 채우는 쪽'의 이득은 이 deep_bear 구간에선 미확인.",
+      "metric": "그림자 계좌 spec_backtest·spec_live 동기간 수익률과 실계좌 대비 격차(%p)",
+      "metric_source": "state/shadow_account.json",
+      "baseline": "12-11 기준 69거래일: spec_backtest -7.02%(MDD -10.98%, 거래 14) · spec_live 0.0%(거래 0, 정수주 제약으로 보유 0) · 실계좌 -3.41% · KOSPI -22.83%",
+      "evaluate_after": "2027-01-10",
+      "verdict": null
     },
     {
       "date": "2026-09-06",
@@ -68,7 +73,12 @@
       "proposed": "2.0 로 추가 상향, 그래도 noise율 0.5 미만으로 안 떨어지면 breakeven_ratchet 자체 기각(mode=shadow 유지 관측 종료)",
       "expected_effect": "08-30 완화(1.0→1.5)에도 noise_exit_rate 100%·net 보호 -161,800원(breach 5건, 08-30 대비 악화) 불변 — stage1 진입 문턱을 더 높이거나 접근 자체를 재검토해야 whipsaw-high 재발 고리를 끊을 수 있다",
       "required_samples": "breach 재축적 10거래일(§1-8 promotion_criteria 동일 기준)",
-      "note": "self_audit_findings.json whipsaw-high 09-06 defer 처분과 연동. 동결 중이라 등록만 하며, mode=shadow 라 실제 체결에는 영향 없다(가상 채점만 지속)."
+      "note": "self_audit_findings.json whipsaw-high 09-06 defer 처분과 연동. 동결 중이라 등록만 하며, mode=shadow 라 실제 체결에는 영향 없다(가상 채점만 지속). | 12-13 측정 기준 기입. 보유 0이라 신규 breach 가 안 쌓이면 1/10 은 inconclusive(1회 연장), 그 다음도 미확인이면 계약상 rejected — 이 경우 그림자 관측을 끝내고 breakeven_ratchet 기각으로 정리한다.",
+      "metric": "래칫 그림자 noise_exit_rate·net_protection_krw (breach 확정 기준)",
+      "metric_source": "state/ratchet_shadow_scorecard.json",
+      "baseline": "12-13: breach 확정 5건 · noise율 100% · net 보호 -161,800원 · heat 해방 일평균 83,120원 (09-06 이후 신규 breach 0건, 보유 0종)",
+      "evaluate_after": "2027-01-10",
+      "verdict": null
     },
     {
       "date": "2026-09-06",
@@ -78,7 +88,14 @@
       "proposed": "state/backtest_estimate_tilt.json(2026-08-23, verdict=wire·tiebreak_verdict=wire_tiebreak, 권장 margin 0.03) 근거로 tilt_bands(±15%/5~15%/0~5%/<0, A/B만) × w=0.03~0.08 가중 배선",
       "expected_effect": "reports/2026-07-21-estimate-tilt-research.md 1차 백테스트 대비 사전 등록 기준(C1~C3/T1~T3) 전부 pass 로 재확인된 wire 안 — 랭킹 IC 개선(+0.23)",
       "required_samples": "이미 45거래일 표본 충족(08-23 재실행) — 배선 자체는 정책 동결 해제 후 재검증 없이도 실행 가능하나 policy.json §momentum_strategy/score_blend_weights 변경을 동반해 동결 대상",
-      "note": "08-23 policy-review 후보 1로 상정된 뒤 08-30 리뷰에서 재확인 없이 누락됨(추적 실패 — 이번 리뷰에서 재발견·재상정). 사용자 승인 필요 항목이었는데 승인/기각 결정 자체가 없었다. 동결 해제 후 최우선 검토 대상."
+      "note": "08-23 policy-review 후보 1로 상정된 뒤 08-30 리뷰에서 재확인 없이 누락됨(추적 실패 — 이번 리뷰에서 재발견·재상정). 사용자 승인 필요 항목이었는데 승인/기각 결정 자체가 없었다. 동결 해제 후 최우선 검토 대상.",
+      "metric": "backtest_estimate_tilt 사전 등록 기준(C1~C3 가중 배선 / T1~T3 타이브레이크) 통과 여부",
+      "metric_source": "state/backtest_estimate_tilt.json",
+      "baseline": "08-23 창(06-11~08-13, 45일): verdict=wire · tiebreak_verdict=wire_tiebreak(margin 0.03)",
+      "evaluate_after": "2026-12-13",
+      "verdict": "rejected",
+      "verdict_date": "2026-12-13",
+      "evidence": "12-13 재실행, 겹치지 않는 새 창(09-14~12-04, 56일): A/B IC fwd5 평균 +0.028(양일 62.5%, C1 pass)이지만 C2(픽 무해·개선)·C3(픽 변경일 한계효과) fail → verdict=hold. 가중 배선(w=0.03~0.08)은 표본 밖에서 재현되지 않아 기각. 타이브레이크(T1~T3)는 새 창에서도 전부 pass — 별도 가설 #5 로 분리."
     },
     {
       "date": "2026-09-13",
@@ -88,7 +105,7 @@
       "proposed": "lessons 2026-09-01 룰 승격: `(목표−종가) < 2.0×ATR×종가` 이면 (b)를 처방 전에 '이 종목은 (b)로 하한을 살 수 없다'를 먼저 판정하고, 해소 수단을 ①목표 도달 종가 익절 ②트레일 1차선 이탈 시 부분익절 두 조건으로 명문화",
       "expected_effect": "같은 종목에 반복 (b) 처방(무의미한 손절 재상향)을 막고 R/R 하한 미달 구조를 조기에 익절/부분익절로 정리",
       "required_samples": "동결 해제 후 재발 사례 1~2건 추가 관측(현재는 하나금융지주 단일 사례) — 승격 전 재현성 확인",
-      "note": "expiry 2026-09-08 도래분 §1-2-b 만료 판정에서 승격 후보로 상정(state/lessons.md 2026-09-01 항목 참조). 동결 중이라 등록만."
+      "note": "expiry 2026-09-08 도래분 §1-2-b 만료 판정에서 승격 후보로 상정(state/lessons.md 2026-09-01 항목 참조). 동결 중이라 등록만. | 12-13: 측정 수단 없음 — R/R 하한 미달 처방 순서를 채점하는 파일이 없고 보유 0·entry_owner=code 라 사례도 안 쌓인다. 룰화하지 않고 legacy 로 둔다."
     },
     {
       "date": "2026-11-08",
@@ -98,7 +115,94 @@
       "proposed": "추정식 낙관 편향 보정(틸트·게이트·전이계수) — backtest_target_model/backtest_sector_global 재실행 결과로만 결정",
       "expected_effect": "기대수익 과대(평균 기대 +12.8% vs 실현 -8.6%) 해소",
       "required_samples": "백테스트 재실행 + 동결 해제 후 shadow 관측",
-      "note": "임계(5%p) 초과 지속 — 주간 노이즈 보정 금지 원칙상 백테스트 근거 필수. 게이트는 차단 종목이 부진해 유효(alpha_block 아님)"
+      "note": "임계(5%p) 초과 지속 — 주간 노이즈 보정 금지 원칙상 백테스트 근거 필수. 게이트는 차단 종목이 부진해 유효(alpha_block 아님) | 12-13 측정 기준 기입. 판정에는 backtest_target_model/backtest_sector_global 재실행 결과가 필요(주간 노이즈 보정 금지).",
+      "metric": "목표가 추정 20td 실현-기대 중앙값(%p)·적중률",
+      "metric_source": "state/estimate_scorecard.json",
+      "baseline": "12-13: 20td n=920 · 적중률 35.3% · median(실현-기대) -24.05%p (11-08 등록 시 -18.57%p, 32.6% — 악화)",
+      "evaluate_after": "2027-01-10",
+      "verdict": null
+    },
+    {
+      "proposer": "sunday_policy_review",
+      "date": "2026-12-13",
+      "verdict": "kept",
+      "field": "score_candidates.py 타이브레이크(estimate tilt, margin 0.03) — 동점권 후보 순서만 바꿈",
+      "current": "미배선",
+      "proposed": "state/backtest_estimate_tilt.json tiebreak_recommended_margin 0.03 으로 동점권(점수차 ≤ margin) 순서를 tilt 로 정렬",
+      "expected_effect": "top1 fwd5 무악화·개선(T1), 변경일 한계효과 ≥0(T2), fwd20 가드(T3)",
+      "metric": "backtest_estimate_tilt T1~T3 통과",
+      "metric_source": "state/backtest_estimate_tilt.json",
+      "baseline": "08-23 창(06-11~08-13, 45일) T1~T3 pass",
+      "required_samples": "겹치지 않는 창 1회 재검증(≥20거래일)",
+      "evaluate_after": "2026-12-13",
+      "verdict_date": "2026-12-13",
+      "evidence": "12-13 새 창(09-14~12-04, 56일) 재실행에서도 T1·T2·T3 모두 pass, tiebreak_verdict=wire_tiebreak 유지 — 겹치지 않는 두 창에서 재현. 반영은 정책 동결 해제 + 사용자 승인 후(score_blend 계열 policy 변경 동반).",
+      "lesson_ref": "랭킹 편입(틸트/타이브레이크) 재심사 (2026-07-21 hold)",
+      "note": "#2 에서 분리. kept = 반영 후보일 뿐, 실제 배선은 사용자 승인 필요."
+    },
+    {
+      "proposer": "sunday_policy_review",
+      "date": "2026-12-13",
+      "verdict": null,
+      "field": "prompts 18시 다음날 KOSPI 종가 예측 꼬리 — C③ 발동 조건(inference_checklist 경유, prompts/1800_report.md §선제추론)",
+      "current": "C③ 극단 꼬리 의무 = 직전 3일 급변 기준, 하방 극단 꼬리 대칭 10% 관행; 해소형 이벤트 다음날 되돌림 인접 구간 15%",
+      "proposed": "(12/13 교체안) '직전 5거래일 중 |등락|≥5%이고 원인 해소 보도 없음' 또는 '직전 5일 누적 |수익률|≥10%' 이면 ±3.5% 초과 꼬리 각 ≥15%, 이때 12/10 되돌림 조정(15%→25%)은 미적용. 비발동일엔 12/10 조정 적용. 18시 'C③ 확인' 1줄",
+      "expected_effect": "18시 종가 예측 miss(12/11 -5.36% 등 극단일 꼬리 밖) 감소 → 18시 슬롯 적중률 상승",
+      "metric": "inference_scorecard scoring.by_slot['18:00'].hit_rate",
+      "metric_source": "state/inference_scorecard.json",
+      "baseline": "12-13: 18시 n=142 · hit_rate 0.415 · partial 0.169",
+      "required_samples": "18시 신규 채점 ≥15건(n≥157)",
+      "evaluate_after": "2027-01-10",
+      "lesson_ref": "2026-12-11/12-12/12-13 선제추론오차 — C③ '직전 5거래일·원인 미해소' 교체 + 12-10 '이벤트 대비 선매도' 되돌림 조정",
+      "note": "12/10·12/11·12/12·12/13 다음 적용 룰 묶음(같은 지표라 분리 측정 불가 — 묶어서 판정). 체크리스트 자동 주입만으로는 반영 여부가 아니라 적중률로 판정한다."
+    },
+    {
+      "proposer": "sunday_policy_review",
+      "date": "2026-12-13",
+      "verdict": null,
+      "field": "prompts 09시 종가 예측 중심값(inference_checklist 경유, prompts/0900_pre_market.md §선제추론)",
+      "current": "09:00~09:30 지수 값을 종가 중심에 쓰는 관행(계열 A '개장 갭 외삽' 반복)",
+      "proposed": "09시 종가 중심 = 전일 종가(0%) 또는 06시 갭 예측 중심 중 하나 — 개장 흐름은 폭 조정에만. 자사주 매입 진행 대형주는 갭다운 날 하방 꼬리 축소(지수 |등락| 3% 이내 날만)",
+      "expected_effect": "09시 슬롯 적중률 상승(계열 A miss 감소)",
+      "metric": "inference_scorecard scoring.by_slot['09:00'].hit_rate",
+      "metric_source": "state/inference_scorecard.json",
+      "baseline": "12-13: 09시 n=109 · hit_rate 0.477 · partial 0.239",
+      "required_samples": "09시 신규 채점 ≥15건(n≥124)",
+      "evaluate_after": "2027-01-10",
+      "lesson_ref": "2026-12-08 선제추론오차 — '개장 30분 흐름은 종목 방향 근거로 쓰지 않는다'(11/27) · '개장 갭 외삽'(10/23) 계열 A 재발",
+      "note": "lessons 선제추론오차 카운터(preamble) 미반영 hard 항목의 처리 경로."
+    },
+    {
+      "proposer": "sunday_policy_review",
+      "date": "2026-12-13",
+      "verdict": null,
+      "field": "prompts 00·06시 다음날 KOSPI 갭 예측(inference_checklist 경유, prompts/0000_global.md·0630_us_close.md §선제추론)",
+      "current": "미 시장 반응 전체를 한국 갭에 반영",
+      "proposed": "한국 정규장 중 외생 재료로 한국이 먼저 -3% 이상 반응한 날은 '한국 마감 이후 추가분'만 반영(이중 반영 금지). 월요일 갭은 일요일 선물 재개장 방향을 중심에 포함",
+      "expected_effect": "00시 갭 예측 miss(12/07 시가 메인 -3.0~+0.5% vs +1.90%) 감소",
+      "metric": "inference_scorecard scoring.by_slot['00:00'].hit_rate",
+      "metric_source": "state/inference_scorecard.json",
+      "baseline": "12-13: 00시 n=123 · hit_rate 0.463 · partial 0.236",
+      "required_samples": "00시 신규 채점 ≥15건(n≥138)",
+      "evaluate_after": "2027-01-10",
+      "lesson_ref": "2026-12-07 선제추론오차 — '한국 마감 이후 추가분'만 반영(이중 반영 금지)",
+      "note": "발동 조건(한국 선반응 -3%)이 드물어 전체 슬롯 적중률로는 효과가 희석될 수 있다 — 판정 시 발동일 표본을 evidence 에 따로 적는다."
+    },
+    {
+      "proposer": "sunday_policy_review",
+      "date": "2026-12-13",
+      "verdict": null,
+      "field": "prompts 보유 종목 손절선 잔류 예측(inference_checklist '보유 종목이 갭 주도 축에 속하는가')",
+      "current": "지수 반등 기대를 보유 종목 잔류 확률에 섞음",
+      "proposed": "보유 종목 예측 전 '보유 종목이 갭 주도 축에 속하는가' 판정을 확률 산정에 명시 반영",
+      "expected_effect": "보유 은행주 예측 적중률 상승",
+      "metric": "inference_scorecard scoring.by_subject_kind 보유 종목(086790·105560 등) hit_rate",
+      "metric_source": "state/inference_scorecard.json",
+      "baseline": "12-13: 086790 n=8 hit 0.75 · 105560 n=5 hit 0.60 (합산 9/13)",
+      "required_samples": "보유 종목 예측 신규 채점 ≥5건",
+      "evaluate_after": "2027-01-10",
+      "lesson_ref": "2026-10-01 선제추론오차 — 은행 손절선 잔류 '보유 종목이 갭 주도 축에 속하는가' 미적용",
+      "note": "현재 보유 0종이라 표본이 안 쌓일 가능성이 크다 — 1/10 inconclusive 후 재차 미확인이면 계약상 rejected. 2026-10-01 이관 스텁의 ③보류 처분을 이 가설로 대체."
     }
   ],
   "history": [

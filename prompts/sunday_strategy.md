@@ -112,7 +112,7 @@
 - `weekly_thesis`
 - `daily_bridge`
 - `watch_items` — **재작성(대체)**: 지난주 항목 중 지금도 열려 있는 트리거만 이월하고 나머지는 지운다(최대 15개, 최신이 앞). 해소된 이슈를 복제·이월하지 않는다
-- `decision_rules`
+- `decision_rules` — **(2026-12-14~ `state/stage.json.entry_owner=code`)** 매수 체결을 지시하는 룰을 새로 쓰지 않는다. 진입 조건(재진입 관문 등)은 `order_intents` BUY 의도의 집행·거부 판단 근거로만 적고, "매수 결정권=코드" 항목을 맨 앞에 유지한다.
 - `weekend_review.last_completed`
 - `weekend_review.next_due`
 

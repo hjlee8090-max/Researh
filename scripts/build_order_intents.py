@@ -16,6 +16,8 @@
   - "llm"  : dry-run. 루틴이 각 의도에 disposition {action: executed|vetoed|expired, reason, by, trade_ts} 를 기입한다.
              의도 밖 매매는 trade_log 라인에 off_intent_reason 필수.
   - "code" : cutover. 의도가 곧 주문(브로커 연결은 Stage 2). 전환 기준은 plan_stage1 §3.
+매수 결정권(state/stage.json.entry_owner, 2026-12-13 사용자 결정): "code" 면 entry_owner_since 이후 BUY 는 이 스크립트가 낸
+  BUY 의도에만 대응할 수 있다(check_trade_log_gate (9) 가 강제). 청산은 execution_owner 를 따른다.
 안전: 정책 파라미터를 읽기만 한다(동결 무관). 네트워크 0. 매 실행 직전 파일의 의도는 로그(order_intents_log.jsonl)에 upsert 보존.
 """
 from __future__ import annotations
@@ -279,6 +281,7 @@ def main() -> int:
         "signal_as_of": signal.get("as_of"),
         "stage": stage.get("stage"),
         "execution_owner": stage.get("execution_owner", "llm"),
+        "entry_owner": stage.get("entry_owner", stage.get("execution_owner", "llm")),
         "spec": {"engine": "state/momentum_signal.json", "top_n": top_n, "rebalance_days": rebal_days,
                  "hard_exit_rules": ["hard_stop", "trend_break", "rebalance_rotation"],
                  "sizing": {"max_position_weight_pct": cap_pct, "min_cash_weight_pct": min_cash_pct}},
@@ -292,7 +295,10 @@ def main() -> int:
         "notes": notes,
         "veto_protocol": ("execution_owner=llm: 루틴은 각 의도의 disposition 에 {action: executed|vetoed|expired, reason, by, trade_ts} 를 기입한다. "
                           "기본은 집행(§2-PRE 게이트 통과 시). 거부(vetoed)는 검증 가능한 근거(수치·출처 URL) 필수. "
-                          "의도에 없는 매매는 trade_log 라인에 off_intent_reason 필수. 무기입(null)은 '무시'로 채점된다."),
+                          "의도에 없는 매매는 trade_log 라인에 off_intent_reason 필수. 무기입(null)은 '무시'로 채점된다."
+                          + (f" entry_owner=code({stage.get('entry_owner_since')}~): 매수는 이 파일의 BUY 의도(intent_id·같은 종목·shares 이하)만 "
+                             "booking 한다. 의도 밖 매수는 off_intent_reason 을 적어도 check_trade_log_gate 가 차단한다. 청산은 기존대로."
+                             if stage.get("entry_owner") == "code" else "")),
     }
     summary = {"data_date": data_date, "is_rebalance_day": is_rebal, "intents": [(i["action"], i["name"], i["shares"], i["rule"]) for i in intents],
                "entry_note": entry_note, "shadow": [(s["name"], s["rule"]) for s in shadow]}

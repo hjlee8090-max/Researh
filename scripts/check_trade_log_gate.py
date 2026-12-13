@@ -26,6 +26,9 @@ pre_trade_gate·market_hours·web_verify_guard(프롬프트 의존)를 우회해
     직전 일자 종가와 ±match_tolerance_pct 안에서 동일하면 묵은 값 재활용으로 위반(2026-06-08 6/1 MBC 기사 오인).
   enforced_since(기본 2026-06-08) 이후 ts 만 검사(이전은 grandfather).
 
+(9) 매수 의도(state/stage.json.entry_owner=code 일 때만) — entry_owner_since 이후 BUY 는 order_intents 의 BUY 의도
+  (intent_id·같은 종목·shares 누계 이하·data_date 0~4일 이내)에 대응해야 한다. off_intent_reason 으로 면제 불가. SELL 은 대상 아님.
+
 표준 라이브러리만. 출력: stdout JSON + exit code(0=통과, 1=위반).
 """
 from __future__ import annotations
@@ -544,6 +547,82 @@ def find_earnings_blackout_violations(entries: list[dict], gate_cfg: dict) -> tu
     return violations, checked, since
 
 
+# ── (9) 매수 의도 게이트 (2026-12-13 신설 — state/stage.json.entry_owner) ───────────────
+# 매수 결정권이 코드(entry_owner=code)인 동안, entry_owner_since 이후의 BUY 는 반드시
+# scripts/build_order_intents.py 가 낸 BUY 의도에 대응해야 한다. 2026-09-02~10-16 의 BUY 10건이
+# 전부 off_intent_reason 을 길게 적은 의도 밖 매수였다 — 사유 기재로는 면제되지 않는다.
+# 청산(SELL 계열)은 대상이 아니다(execution_owner=llm 그대로).
+def _load_buy_intents() -> dict[str, dict]:
+    intents: dict[str, dict] = {}
+    log = ROOT / "state" / "order_intents_log.jsonl"
+    if log.exists():
+        for line in log.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                r = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if isinstance(r, dict) and r.get("id"):
+                intents[str(r["id"])] = r
+    cur = load_json("state/order_intents.json", {}) or {}
+    for it in cur.get("intents") or []:
+        if isinstance(it, dict) and it.get("id"):
+            rec = dict(it)
+            rec.setdefault("data_date", cur.get("data_date"))
+            intents[str(it["id"])] = rec  # 현재 파일이 최신
+    return intents
+
+
+def find_intent_violations(entries: list[dict], stage: dict) -> tuple[list[str], int, str | None]:
+    if not isinstance(stage, dict) or stage.get("entry_owner") != "code":
+        return [], 0, None
+    since = str(stage.get("entry_owner_since") or "")[:10]
+    if not since:
+        return ["[매수의도] state/stage.json entry_owner=code 인데 entry_owner_since 가 없다 — 게이트 기준일 누락"], 0, None
+    max_lag = int(stage.get("entry_intent_max_lag_days", 4))  # 의도 data_date → 체결일 허용 간격(주말·휴일 포함 달력일)
+    intents = _load_buy_intents()
+    violations: list[str] = []
+    checked = 0
+    used: dict[str, int] = {}
+    for e in entries:
+        if not rp._is_buy(e.get("action")):
+            continue
+        ts = str(e.get("ts", ""))
+        day = ts[:10]
+        if day < since:
+            continue
+        checked += 1
+        head = f"[매수의도] {ts} {e.get('action')} {e.get('ticker')}"
+        iid = e.get("intent_id")
+        if not iid:
+            violations.append(f"{head}: intent_id 없음 — 의도 밖 매수(entry_owner=code, {since}~). off_intent_reason 으로 면제되지 않는다")
+            continue
+        it = intents.get(str(iid))
+        if not it:
+            violations.append(f"{head}: intent_id {iid} 가 order_intents(.json/_log.jsonl)에 없다")
+            continue
+        if it.get("action") != "BUY" or str(it.get("ticker")) != str(e.get("ticker")):
+            violations.append(f"{head}: intent {iid} 는 {it.get('action')} {it.get('ticker')} — 종목·방향 불일치")
+            continue
+        try:
+            shares = int(e.get("shares") or 0)
+            cap = int(it.get("shares") or 0)
+        except (TypeError, ValueError):
+            shares, cap = 0, 0
+        used[str(iid)] = used.get(str(iid), 0) + shares
+        if shares <= 0 or used[str(iid)] > cap:
+            violations.append(f"{head}: 체결 누계 {used[str(iid)]}주 > 의도 {cap}주 (intent {iid})")
+        try:
+            lag = (date.fromisoformat(day) - date.fromisoformat(str(it.get("data_date") or "")[:10])).days
+        except ValueError:
+            lag = None
+        if lag is None or lag < 0 or lag > max_lag:
+            violations.append(f"{head}: intent {iid} data_date {it.get('data_date')} 와 체결일 간격 {lag}일 — 허용 0~{max_lag}일")
+    return violations, checked, since
+
+
 def main() -> int:
     policy = load_json("config/policy.json", {})
     pdq = policy.get("price_data_quality", {}) if isinstance(policy, dict) else {}
@@ -614,12 +693,15 @@ def main() -> int:
     if eb_cfg.get("enabled", True):
         eb_violations, eb_checked, eb_since = find_earnings_blackout_violations(entries, eb_cfg)
 
+    # (2026-12-13 신설) 매수 의도 게이트 — state/stage.json.entry_owner=code 일 때만 동작
+    intent_violations, intent_checked, intent_since = find_intent_violations(entries, load_json("state/stage.json", {}))
+
     source_violations = source_date_violations + recycled_violations
     # audit_pipeline 이 읽는 통합 목록(하나라도 FAIL)
     violations = (
         prov_violations + timing_violations + source_violations
         + chase_violations + shock_violations + card_violations
-        + rr_violations + eb_violations
+        + rr_violations + eb_violations + intent_violations
     )
     out = {
         "enabled": True,
@@ -649,6 +731,9 @@ def main() -> int:
         "decision_card_violations": card_violations,
         "rr_violations": rr_violations,
         "earnings_blackout_violations": eb_violations,
+        "intent_enforced_since": intent_since,
+        "intent_checked": intent_checked,
+        "intent_violations": intent_violations,
         "violations": violations,
         "ok": not violations,
     }
@@ -656,15 +741,16 @@ def main() -> int:
     summary = (
         f"TRADE_LOG_GATE=FAIL (provenance {len(prov_violations)} + timing {len(timing_violations)} "
         f"+ source {len(source_violations)} + chase {len(chase_violations)} + shock {len(shock_violations)} "
-        f"+ card {len(card_violations)} + rr {len(rr_violations)} + earnings {len(eb_violations)} violation) "
+        f"+ card {len(card_violations)} + rr {len(rr_violations)} + earnings {len(eb_violations)} "
+        f"+ intent {len(intent_violations)} violation) "
         "— 묵은/미검증 가격·장외 체결·묵은 출처·추격 진입·쇼크일 스톱·판단카드 누락·R/R 하한 미달·"
-        "실적 블랙아웃 booking 차단"
+        "실적 블랙아웃·의도 밖 매수 booking 차단"
         if violations
         else (
             f"TRADE_LOG_GATE=PASS (provenance {prov_checked}건 + timing {timing_checked}건 "
             f"+ source {source_checked + recycled_checked}건 + chase {chase_checked}건 "
             f"+ shock {shock_checked}건 + card {card_checked}건 + rr {rr_checked}건 "
-            f"+ earnings {eb_checked}건 검증)"
+            f"+ earnings {eb_checked}건 + intent {intent_checked}건 검증)"
         )
     )
     print(summary, file=sys.stderr)  # 사람용 요약은 stderr 로(stdout JSON 오염 방지)

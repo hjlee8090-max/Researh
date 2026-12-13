@@ -65,10 +65,11 @@
 11. `state/inference_checklist.md` — **선제 추론 직전 입력**(과거 빗나간 요인). 아래 §1-0 채점·예측 기록에 쓴다.
 12. `state/momentum_signal.json` — **수익형 전략 1순위 진입 엔진**(`policy.momentum_strategy`). `executable_allocation.orders` = 오늘 목표 바스켓. `state/pending_orders.json` 의 `strategy:"dual_momentum_w27"` 주문이 이 바스켓의 사전 체결 지시다.
 
-### §0-I. 주문 의도(order_intents) 처리 — Stage 1 dry-run (`state/stage.json`, docs/plan_stage1.md)
+### §0-I. 주문 의도(order_intents) 처리 — Stage 1: 매수 결정권=코드, 청산은 dry-run (`state/stage.json`, docs/plan_stage1.md)
+- **매수 결정권은 코드다(`state/stage.json.entry_owner=code`, 2026-12-14~ · 사용자 결정)**: 신규·추가 매수는 오늘 `intents[]` 의 BUY 의도 종목을 `shares` 이하로만 booking 하고 `intent_id` 를 적는다. **BUY 의도가 없으면 오늘 매수는 없다** — §1-PO·§2-A·§2-B·§2-C 로 의도 밖 매수를 만들지 않는다(`off_intent_reason` 을 적어도 CI `check_trade_log_gate` 가 차단). 후보 발굴·점수·R/R 은 관측·리포트용이다. §2-PRE 게이트·거부권·청산 규칙은 그대로.
 - **원칙**: 명세가 시키는 주문은 코드가 먼저 쓴다. §0-B 직후 `python scripts/build_order_intents.py` 로 `state/order_intents.json` 을 재산출하고 `intents[]` 를 오늘 매매의 1차 입력으로 삼는다(진입=검증 엔진 바스켓·리밸런스일·빈 슬롯, 청산=hard_stop·trend_break·rebalance_rotation). `shadow_signals` 는 관측용이지 주문 의도가 아니다 — 이를 근거로 매매하지 않는다.
 - **집행이 기본**: BUY 의도는 §2-PRE 게이트 통과 시 `shares` 이하로 체결, SELL 의도는 18시 종가 청산으로 넘긴다(장중 신규매매 금지 불변). 체결 라인에 `intent_id` 기록 + 의도 `disposition` 을 `{"action":"executed","trade_ts":…,"by":"09:00"}` 로 기입.
-- **거부는 예외**: `disposition` 에 `{"action":"vetoed","reason":"<검증 가능한 수치·출처 URL>","by":"09:00"}` 필수. 게이트 block 은 `"expired"`+게이트명. **무기입은 '무시'로 채점**된다(`score_order_intents.py`). 의도 밖 매매는 trade_log 라인에 `off_intent_reason` 필수.
+- **거부는 예외**: `disposition` 에 `{"action":"vetoed","reason":"<검증 가능한 수치·출처 URL>","by":"09:00"}` 필수. 게이트 block 은 `"expired"`+게이트명. **무기입은 '무시'로 채점**된다(`score_order_intents.py`). 의도 밖 **청산**은 trade_log 라인에 `off_intent_reason` 필수(의도 밖 매수는 금지 — 위 첫 항목).
 - 가격 차단(403) 시: 커밋된 `momentum_signal.json`+최신 스냅샷을 medium 출처로 인정(`policy.momentum_strategy.cash_trap_fix`), `low` 만 매매 차단.
 
 > **파이프라인 연결 규칙** (핵심):
@@ -219,7 +220,7 @@
 > - **(v2.11) 재진입 게이트**(`policy.entry_filters.reentry_discipline`): 동일 종목 직전 청산 기록(trade_log 최근 SELL 계열)을 확인해 ①**익절(트레일링/목표) 후** 청산가 위 추격 금지 — 청산가 이하 또는 5거래일 베이스 후 돌파만 기본 비중, 아니면 probe(축소비중의 50%) ②**손절(orange/red) 후** 2거래일 냉각 — 단 재진입가가 손절 체결가 대비 -3% 이상 낮으면 면제(저점 복원 허용), 손절가 +3% 재탈환 종가 확인 시 해제 ③**52주 고점 97% 이상** 추격은 probe 사이즈 + ATR 타이트 손절(post_surge_cooldown 의 strong_bull 예외보다 우선). 위반 진입은 booking 금지.
 > - **(v2.11) 이벤트 룰은 차단이 아니라 축소**: 후보 차단 사유가 '이벤트 캘린더(FOMC/CPI/guidance 윈도우)' 단독이면 전면 보류가 아니라 **비중 50% 축소(probe)**로 처리한다(`policy.catalysts.alert_rules` — confirmed=true 고중요도 D-1 만 보류 의무). **예외 — 통화정책 이벤트(v2.30 `monetary_policy_overlay`)**: catalysts 의 `event_class=monetary_policy`(금통위·FOMC)는 **D-1/D-0(금통위=회의 당일, FOMC=한국시간 결과 발표일) 신규 진입·추가매수 전면 보류**(50% 축소 진입 불가). 기존 보유의 손절·트레일링·목표 청산·리밸런스는 정상, 이벤트 결과 확정 후 다음 슬롯부터 해제 — 7/16 금통위 크래시(-6.37% 사이드카) 재발 방지. lessons 발 즉석 제한 룰은 `policy.lessons_rule_sunset`(기본 5거래일 일몰)을 따른다. 당일 후보 **전원**이 차단되면 리포트 '한눈에 보기'에 `⚠️ blocked-day` 플래그를 명시한다.
 > - **(v2.11) 고가주 1주 probe 예외**(`policy.position_sizing.single_trade_risk_cap.one_share_probe_exception`): 1주 리스크가 ceiling 초과로 영구 차단되는 고가·고ATR 종목은 ①score 상위 2위 ②strong_bull/bull ③손절 red 유효임계 캡 ④최대 1주 — 4조건 충족 시 ceiling 200% 까지 허용(heat·35% 캡 유지).
-> - **건수 제한 없음**: 빈 슬롯·deploy 한도가 남고 통과 후보가 있으면 복수 종목 진입. '레짐 미확정 1건/일' 같은 임의 축소 금지(tier=unknown 이면 default 사이징으로 신중하게 1종목).
+> - **건수·종목은 BUY 의도가 정한다**(`entry_owner=code` — 구 '건수 제한 없음' 은퇴): 의도에 없는 종목·수량은 매수하지 않는다.
 
 ### 2-PRE. 매매 직전 재동기화·검증 (의무 — 모든 BUY/SELL booking 전)
 신규/추가 매수·청산을 `state/trade_log.jsonl`·`config/portfolio.json` 에 기록하기 **직전** 다음을 수행하고, 통과 전에는 booking 하지 않는다 (`policy.price_data_quality.pre_trade_gate`):
@@ -285,7 +286,7 @@
 6. watchlist.json의 `comments` 필드에 09:00 코멘트 추가 (어제 결론과의 연결성 한 줄 포함)
 7. 어제 `next_day_plan.candidate_sectors` 에 메모된 후보 섹터가 있으면 → 신규 진입 후보 발굴 시 우선 검토
 
-### C. 신규 진입 — 비중 미달 + 빈 슬롯 (v2.0, A/B 경로와 함께 매 영업일 의무 점검)
+### C. 신규 진입 — 비중 미달 + 빈 슬롯 (v2.0, A/B 경로와 함께 매 영업일 의무 점검 · `entry_owner=code` 동안 관측 전용 — §0-I)
 보유 여부와 무관하게, **다음 조건이면 신규 진입을 적극 검토**한다 (강세장 미배치 방지):
 1. `state/allocation.json.recommendation.action == "deploy"` (주식 비중 < 목표 하한) **그리고** `recommendation.vacant_slots ≥ 1`.
 2. `state/candidate_scores.json.ranked` 에서 `tradable=true` 후보를 점수 내림차순으로 본다 (`tradable` = 추세필터 통과 + confidence **medium 이상** + 구조적 악재 미매칭 — v2.0 에서 medium 도 진입 허용).

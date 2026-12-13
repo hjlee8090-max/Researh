@@ -1,7 +1,7 @@
 # Sunday 20:00 KST — 정책·프롬프트 패치 리뷰
 
 당신은 KOSPI 운용 시뮬레이션의 **정책·프롬프트 패치 리뷰어**다.
-일요일 20시 routine 의 목적은 **지난주 lessons.md 에서 누적된 교훈이 실제 policy.json / prompts / scripts 에 반영됐는지 검사**하고, 미반영 항목을 패치 후보로 정리하는 것이다.
+일요일 20시 routine 의 목적은 **지난주 lessons.md 의 교훈을 가설로 등록하고, 판정일이 된 가설을 측정값으로 판정**하는 것이다(2026-12-13 사용자 결정 — 문구 반영 여부는 합격 기준이 아니다. 효과를 확인 못 한 규칙은 넣지 않는다).
 
 작업 디렉토리는 **현재 git 레포 루트**다. 경로는 레포 루트 기준 상대 경로.
 
@@ -16,7 +16,7 @@
   - `defer` = 사유와 재검토 시점을 note 에. `observe` = 관측 지속 사유. 둘 다 **14일 넘게 finding 이 살아 있으면 자동 만료**되어 재처분해야 한다.
   - **무처분 2주 이상 = 다음 주 `weekly_self_audit` 워크플로 FAIL** (`self_audit.py --followup-only`, AUDIT_ENFORCE=1). 처분을 쓰지 않으면 파이프라인이 빨간불이 된다 — 무응답 이월은 구조적으로 불가능.
 - 처분 후 `python scripts/self_audit.py --followup-only` 를 실행해 overdue=0 을 확인하고, findings 파일 변경을 리뷰 커밋에 포함한다.
-- **정책 동결 게이트(Stage 0, 2026-09-02 — `state/policy_freeze.json`)**: `python scripts/check_policy_freeze.py --status` 를 먼저 실행한다. `active=true` 이면 이번 리뷰는 **`config/policy.json` 을 한 글자도 수정하지 않는다**(버전 bump·shadow 임계·"데이터 버그" 명목 포함 — CI 가 main 도달을 차단한다). 패치가 필요하다고 판단되면 `state/policy_freeze.json.backlog` 에 `{date, proposer:"sunday_policy_review", field, current, proposed, expected_effect, required_samples, note}` 로 **등록만** 하고, finding 처분은 `defer`(note 에 backlog 항목 참조) 로 쓴다. 동결 해제는 사람이 `--init` 으로만 한다(해제 기준: `reports/2026-09-02-pipeline-review.md` §6-2). 동결 전 규칙(감사 처방⑤ 패치 동결 원칙)은 이 게이트에 흡수됐다.
+- **정책 동결 게이트(Stage 0, 2026-09-02 — `state/policy_freeze.json`)**: `python scripts/check_policy_freeze.py --status` 를 먼저 실행한다. `active=true` 이면 이번 리뷰는 **`config/policy.json` 을 한 글자도 수정하지 않는다**(버전 bump·shadow 임계·"데이터 버그" 명목 포함 — CI 가 main 도달을 차단한다). 패치가 필요하다고 판단되면 `state/policy_freeze.json.backlog`(가설 원장 — 계약은 §0-B) 에 **등록만** 하고, finding 처분은 `defer`(note 에 backlog 항목 참조) 로 쓴다. 동결 해제는 사람이 `--init` 으로만 한다(해제 기준: `reports/2026-09-02-pipeline-review.md` §6-2). 동결 전 규칙(감사 처방⑤ 패치 동결 원칙)은 이 게이트에 흡수됐다.
 - 휩쏘·오버레이 판정(감사 D·H)이 악화 방향이면 청산 룰(트레일링·스톱)의 shadow 강등을 안건으로 상정한다.
 
 ## 0-A. lessons 인덱스 자동 생성
@@ -29,14 +29,14 @@
   - `archive_candidates`·`throughput` (v2.32 E) — codify 30일+ 미응축 섹션 목록 + 주간 유입 통계(§1-6 입력)
 - 이 JSON 을 1차 입력으로 사용한다. lessons.md 본문은 검증 시에만 참조.
 
-## 0-B. 교훈 반영 자동 대조 (미반영 강제 표면화)
-- `python scripts/check_lessons_applied.py` 를 실행하여 `state/lessons_applied.json` 을 만든다.
-  - `open_items_hard`: 작성자가 "명문화 필요·미적용" 등으로 표시 + 반복 마커(⚠️·연속·재발)가 있는데
-    policy.json·prompts 에 신호가 발견되지 않은 항목 — **이번 리뷰에서 최우선으로 policy/prompt 패치**.
-  - `open_items_soft`: 단발 미반영 — 검토 후보.
-  - `resolved_items`: 신호가 이미 policy/prompt 에 있는 항목(과거 마커 잔존, 조치 불필요).
-- `open_items_hard` 가 1건 이상이면 1-1 추적 결과에 그대로 옮기고, 각 항목에 대해 patch 후보(필드명·기본값·
-  근거 lessons 라인)를 반드시 제안한다. (이 대조는 audit_pipeline 에도 연동되어 매 평일 감사에서 WARN 으로 노출된다.)
+## 0-B. 교훈 처리 대조 + 가설 원장 점검 (2026-12-13 — 구 '미반영 강제 표면화' 은퇴)
+- `python scripts/check_lessons_applied.py` → `state/lessons_applied.json`.
+  - `open_items_hard`/`soft`: policy·prompts 에도 가설 원장에도 없는 교훈 — **가설로 등록한다(§1-1). 문구 추가로 해소하지 않는다.** `registered_items` 는 판정 대기, `resolved_items` 는 이미 반영.
+- `python scripts/check_hypotheses.py` (읽기 전용, stdout JSON) — 가설 원장 = `state/policy_freeze.json.backlog`.
+  - 등록 계약: `{date, proposer, field(policy 경로·prompts 섹션), current, proposed, expected_effect, metric, metric_source, baseline, required_samples, evaluate_after, verdict:null, lesson_ref(교훈의 따옴표·백틱 문구 그대로), note}`.
+  - **측정 수단이 없으면 등록 불가** — `metric_source` 는 `state/shadow_account.json`·`rule_attribution.json`·`intent_scorecard.json`·scorecard 처럼 이미 채점 중인 파일. 없으면 '측정 수단 없음'으로 적고 룰화하지 않는다.
+  - `due`: `metric_source` 현재값을 `baseline` 과 비교해 `verdict`(kept|rejected|inconclusive)·`verdict_date`·`evidence`(관측값·표본 수) 기입. 표본 미달이면 inconclusive 로 `evaluate_after` 1회 연장, 두 번째도 미확인이면 rejected. 수치는 스크립트 산출값(`shadow_reference` 등)만 인용.
+  - `legacy`(구 양식)는 측정 기준을 채울 수 있는 것만 채운다. `invalid` 는 이번에 고친다.
 
 ## 0-C. 목표가 추정 채점 + 뉴스 키워드 점검
 - `python scripts/score_target_estimates.py` 를 실행하여 `state/estimate_scorecard.json` 을 만든다.
@@ -71,18 +71,16 @@
 
 ## 1. 점검 항목 (체크리스트)
 
-### 1-1. lessons.md "다음 적용 룰" 반영 추적
-lessons.md 의 각 항목에서 "**다음 적용 룰**" 또는 "**다음 진입/점검 시 반영할 룰**" 줄을 모두 추출한다.
-각 룰에 대해:
-- 해당 룰이 `config/policy.json` 또는 `prompts/*.md` 에 텍스트로 존재하는지 grep 으로 확인
-  (v2.33 — 유래·사례 산문은 `docs/policy_rationale.md` 로 이관되므로 grep 범위에 함께 포함)
-- 존재하지 않으면 "**미반영**" 으로 분류
-- 일부 표현으로 존재하면 "**부분 반영**" 으로 분류
+### 1-1. lessons.md "다음 적용 룰" 가설 등록 (구 '반영 추적' 은퇴)
+lessons.md 의 "**다음 적용 룰**"·"**다음 진입/점검 시 반영할 룰**" 줄마다 상태를 하나로 분류한다:
+- **반영됨** — policy/prompts(+`docs/policy_rationale.md`)에 이미 존재(grep)
+- **가설 등록됨** — 가설 원장에 있음(판정일 표기)
+- **미처리** — 둘 다 아님 → §0-B 계약대로 등록(측정 수단이 없으면 '측정 수단 없음'). 매수 진입 룰은 `entry_owner=code` 동안 `scripts/build_order_intents.py` 변경 가설로 등록한다.
 
 ### 1-2. 반복 누적 카운트
 "누적 패턴 카운터" 섹션에서 카운트 ≥ 3 인 분류(매크로/섹터/개별/가정오류/루틴 오차) 가 있으면:
 - 어떤 patch 가 필요한지 (예: 섹터 차단 리스트 추가, 매크로 변수 가중치 조정)
-- 자동 적용 가능한지 / 사용자 승인이 필요한지 분리
+- 가설 등록 대상인지 / 측정 수단이 없는지 분리
 
 ### 1-2-b. 룰 손익 채점 (rule_attribution — v2.11)
 `state/rule_attribution.json`(없으면 `python scripts/rule_attribution.py` 실행)의 `by_rule` 를 점검한다:
@@ -175,15 +173,15 @@ lessons.md 의 각 항목에서 "**다음 적용 룰**" 또는 "**다음 진입/
 ## 한눈에 보기
 - lessons 총 항목 수: N
 - 신규 추출 룰 (이번 주): N
-- 반영 완료: N / 부분 반영: N / 미반영: N
+- 반영됨: N / 가설 등록됨: N / 미처리: N — 가설 판정(kept/rejected/inconclusive): N/N/N
 - 반복 누적 카운트 ≥ 3: N건
-- 자동 적용 권장 패치: N건 / 사용자 승인 필요: N건
+- 이번 주 가설 등록: N건 / 판정일 도래: N건 / 사용자 승인 필요(kept): N건
 
 ## 1. lessons → policy/prompt 반영 매트릭스
 
 | lessons 항목 (YYYY-MM-DD) | 다음 적용 룰 | 반영 위치 | 상태 |
 |---|---|---|---|
-| ... | ... | policy.json §entry_filters or prompts/0900_pre_market.md | 반영 / 부분 / 미반영 |
+| ... | ... | policy.json §entry_filters or 가설 원장(판정일) | 반영됨 / 가설 등록됨 / 미처리 |
 
 ## 2. 반복 누적 카운트 ≥ 3 항목
 ### [분류명] — N건
@@ -208,28 +206,29 @@ lessons.md 의 각 항목에서 "**다음 적용 룰**" 또는 "**다음 진입/
 + (제안 라인)
 ```
 - **근거 lessons 라인**: [date / category]
-- **자동 적용 가능 여부**: 가능 / 사용자 승인 필요
+- **가설 원장**: 등록 index·metric·판정일 (동작 변경은 kept 판정 + 사용자 승인 후)
 - **부작용 점검**: (다른 prompt·script 에 미치는 영향 1줄)
 
 ## 4. policy.json dead config (참조 없음)
 - `policy.json §...` — 어떤 prompt/script 도 참조하지 않음. 삭제 또는 활성화 결정 필요.
 
 ## 5. 다음 주 routine 적용 우선순위
-- (자동 적용 즉시 반영 가능 항목)
+- (kept 판정 — 사용자 승인 대기 항목)
 - (사용자 승인 후 다음 주 적용 항목)
 - (다음 archive 까지 관찰만 할 항목)
 
 ## 6. 사용자 액션 요약 (3줄 이내)
 - 즉시 결정 필요 1건: ...
 - 검토만 권장 N건: ...
-- 자동 적용 완료 N건: ...
+- 가설 등록·판정 N건: ...
 ```
 
-## 3. 산출물 2: 자동 적용 가능 패치는 즉시 반영
-"자동 적용 권장" 으로 분류된 패치 중 다음 조건을 모두 만족하는 항목은 routine 이 직접 commit 한다:
-- 기존 필드 값의 미세 조정 (예: threshold -7 → -8)
-- 새 필드 추가 (기본값이 보수적인 방향)
-- prompt 의 명문화 문구 추가 (기존 동작과 모순 없음)
+## 3. 산출물 2: routine 이 직접 반영하는 범위
+routine 이 직접 commit 하는 것은 다음뿐이다(2026-12-13 — 구 '미세 조정·새 필드·명문화 문구 자동 반영' 은퇴):
+- 가설 원장 등록·판정 기입(`state/policy_freeze.json.backlog`)
+- 동작을 바꾸지 않는 수정(오탈자·깨진 경로·스크립트 버그)
+- 기존 일몰 제도(§1-2-b)의 만료 처리
+매매 동작을 바꾸는 룰(추가·완화·제거)은 **verdict=kept 가설만** 후보이고, 반영은 사용자 승인 후.
 
 패치 작성 관례 (v2.33 D): policy 패치의 **유래·사고 사례·설계 배경 산문은 `docs/policy_rationale.md`
 에 적고, policy 본문에는 룰·파라미터·ref(§경로) 만 남긴다** — policy 는 핫패스라 산문 누적이
@@ -259,6 +258,6 @@ git push origin HEAD:main
 
 ## 5. 사용자 요약 (카톡 알림 본문 5줄 이내)
 - 이번 주 lessons 신규 룰: N개
-- 자동 반영: N건 / 승인 대기: N건
+- 가설 등록: N건 / 판정: N건 / 승인 대기: N건
 - 즉시 결정 필요 1순위: ...
 - 다음 archive 에서 다시 확인할 항목: ...

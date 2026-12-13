@@ -13,6 +13,9 @@
 3) policy.json + 모든 prompts/*.md 를 합친 haystack 에서 그 신호가 발견되면 '이미 반영됨'으로
    강등(append-only lessons 의 과거 마커가 영구 오탐이 되는 것을 방지), 하나도 없으면 '미반영'.
 4) 같은 줄/섹션에 '반복 마커'(⚠️·연속·반복·재발·2회·3회…)가 있으면 hard(강제 대상), 아니면 soft.
+5) (2026-12-13) policy/prompts 에 없어도 그 신호가 가설 원장(state/policy_freeze.json.backlog)에 등록돼 있으면
+   'registered_hypothesis' 로 분류한다 — 처리된 것으로 보고 hard/soft 에서 뺀다. 교훈의 처리 경로가
+   '문구 추가'에서 '가설 등록 → 측정 → 판정'(scripts/check_hypotheses.py)으로 바뀌었기 때문이다.
 
 출력: state/lessons_applied.json
 종료코드: 기본 0(어드바이저리). 환경변수 LESSONS_ENFORCE 가 truthy 이고 hard 미반영이 있으면 1
@@ -170,6 +173,20 @@ def build_haystack() -> tuple[str, list[str]]:
     return "\n".join(parts).lower(), haystack_files
 
 
+def build_hypothesis_haystack() -> str:
+    """가설 원장(state/policy_freeze.json.backlog) 전문(소문자). 등록된 교훈은 '처리됨'으로 본다.
+
+    build_haystack 과 분리한 이유: compact_state 의 lessons 이관은 build_haystack 만 쓴다 —
+    가설로 등록만 된(아직 판정 전) 교훈 줄이 lessons.md 에서 이관돼 사라지지 않게 한다.
+    """
+    path = ROOT / "state" / "policy_freeze.json"
+    try:
+        backlog = json.loads(path.read_text(encoding="utf-8")).get("backlog") or []
+    except (OSError, json.JSONDecodeError, AttributeError):
+        return ""
+    return json.dumps(backlog, ensure_ascii=False).lower()
+
+
 def main() -> int:
     if not LESSONS_PATH.exists():
         print(json.dumps({"error": f"{LESSONS_PATH} 없음"}, ensure_ascii=False))
@@ -177,6 +194,7 @@ def main() -> int:
     text = LESSONS_PATH.read_text(encoding="utf-8")
 
     haystack, haystack_files = build_haystack()
+    hypo_haystack = build_hypothesis_haystack()
 
     sections = split_sections(text)
     counter = parse_counter(text)
@@ -185,6 +203,7 @@ def main() -> int:
     soft: list[dict] = []
     manual: list[dict] = []
     resolved: list[dict] = []
+    registered: list[dict] = []
 
     for sec in sections:
         body = "\n".join(sec["lines"])
@@ -208,6 +227,11 @@ def main() -> int:
                 # strong 신호가 policy/prompt 에 이미 존재 → 사실상 반영됨(과거 마커 잔존).
                 item["status"] = "likely_applied"
                 resolved.append(item)
+            elif hypo_haystack and any(signal_in_haystack(s, hypo_haystack) for s in strong):
+                # 문구는 없지만 가설 원장에 등록됨 → 측정·판정 대기(문구 추가를 강제하지 않는다).
+                item["status"] = "registered_hypothesis"
+                item["matched_signals"] = [s for s in strong if signal_in_haystack(s, hypo_haystack)]
+                registered.append(item)
             elif not strong:
                 # 대조할 앵커(따옴표/백틱 신호)가 없어 자동 검증 불가 → 사람이 판단(어드바이저리).
                 # 앵커 없는 줄을 hard 로 두면 codify 해도 영구 false-HARD 가 되므로 manual 로 분리한다.
@@ -216,11 +240,11 @@ def main() -> int:
                 manual.append(item)
             elif line_repeat:
                 item["status"] = "unapplied_hard"
-                item["why"] = "반복/재발 마커 + 미해결 마커 + 앵커 미발견 — policy/prompts 에 강제 필요"
+                item["why"] = "반복/재발 마커 + 미해결 마커 + 앵커 미발견 — 가설 원장 등록 필요(문구 추가가 아니라 등록·측정·판정)"
                 hard.append(item)
             else:
                 item["status"] = "unapplied_soft"
-                item["why"] = "미해결 마커 + 앵커 미발견 — policy/prompts 미반영"
+                item["why"] = "미해결 마커 + 앵커 미발견 — policy/prompts·가설 원장 어디에도 없음"
                 soft.append(item)
 
     repeated_3plus = {k: v for k, v in counter.items() if v >= 3}
@@ -234,6 +258,7 @@ def main() -> int:
         "open_items_soft": soft,
         "open_items_manual": manual,
         "resolved_items": resolved,
+        "registered_items": registered,
         "repeated_3plus": repeated_3plus,
         "sunset_unregistered": sunset_unregistered,
         "summary": {
@@ -241,6 +266,7 @@ def main() -> int:
             "soft": len(soft),
             "manual_review": len(manual),
             "likely_applied": len(resolved),
+            "registered_hypothesis": len(registered),
             "repeated_3plus": list(repeated_3plus),
             "sunset_unregistered": len(sunset_unregistered),
         },
@@ -250,7 +276,7 @@ def main() -> int:
 
     print(
         f"lessons_applied: hard={len(hard)} soft={len(soft)} manual={len(manual)} "
-        f"applied={len(resolved)} repeated_3plus={list(repeated_3plus)} "
+        f"applied={len(resolved)} registered={len(registered)} repeated_3plus={list(repeated_3plus)} "
         f"sunset_unregistered={len(sunset_unregistered)}"
     )
     for it in hard:

@@ -47,7 +47,7 @@
     "config/policy.json 의 어떤 파라미터·룰·버전 변경 (changelog·last_updated 제외)",
     "shadow 임계 조정·'데이터 버그' 명목의 정책 수치 변경"
   ],
-  "how_to_patch_while_frozen": "패치 후보는 state/policy_freeze.json.backlog 에 {date, proposer, field, current, proposed, expected_effect, required_samples, note} 로 등록만 한다. 실제 반영은 동결 해제 후 shadow 관측 → 백테스트 재실행 → 승격 순서로만.",
+  "how_to_patch_while_frozen": "패치 후보는 state/policy_freeze.json.backlog(가설 원장)에 {date, proposer, field, current, proposed, expected_effect, metric, metric_source, baseline, required_samples, evaluate_after, verdict, note} 로 등록만 한다(계약·판정: scripts/check_hypotheses.py). 실제 반영은 동결 해제 후 shadow 관측 → 백테스트 재실행 → 승격 순서로만.",
   "lift_criteria_ref": "reports/2026-09-02-pipeline-review.md §6-2 (Stage 0→1 기준)",
   "backlog": [
     {

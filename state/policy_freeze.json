@@ -41,13 +41,14 @@
   "allowed_changes": [
     "scripts/*.py 의 버그 수정(정책 수치 불변)",
     "CI 게이트 강화(.github/workflows)",
-    "config/policy.json 외 파일(weekly_plan·watchlist·candidates·universe)의 통상 갱신"
+    "config/policy.json 외 파일(weekly_plan·watchlist·candidates·universe)의 통상 갱신",
+    "verdict=kept 가설의 자동 반영 — 한 번에 1건, check_policy_freeze.py --apply 기록 필수 (2026-12-14 사용자 결정)"
   ],
   "not_allowed": [
-    "config/policy.json 의 어떤 파라미터·룰·버전 변경 (changelog·last_updated 제외)",
+    "kept 가설 반영 외 config/policy.json 의 어떤 파라미터·룰·버전 변경 (changelog·last_updated 제외)",
     "shadow 임계 조정·'데이터 버그' 명목의 정책 수치 변경"
   ],
-  "how_to_patch_while_frozen": "패치 후보는 state/policy_freeze.json.backlog(가설 원장)에 {date, proposer, field, current, proposed, expected_effect, metric, metric_source, baseline, required_samples, evaluate_after, verdict, note} 로 등록만 한다(계약·판정: scripts/check_hypotheses.py). 실제 반영은 동결 해제 후 shadow 관측 → 백테스트 재실행 → 승격 순서로만.",
+  "how_to_patch_while_frozen": "패치 후보는 state/policy_freeze.json.backlog(가설 원장)에 {date, proposer, field, current, proposed, expected_effect, metric, metric_source, baseline, required_samples, evaluate_after, verdict, note} 로 등록만 한다(계약·판정: scripts/check_hypotheses.py). verdict=kept 가설은 정책 리뷰가 한 번에 1건씩 자동 반영하고(--apply), 사후 점검에서 나빠졌으면 되돌린다(--settle). 그 밖의 policy.json 변경은 차단.",
   "lift_criteria_ref": "reports/2026-09-02-pipeline-review.md §6-2 (Stage 0→1 기준)",
   "backlog": [
     {
@@ -138,7 +139,7 @@
       "verdict_date": "2026-12-13",
       "evidence": "12-13 새 창(09-14~12-04, 56일) 재실행에서도 T1·T2·T3 모두 pass, tiebreak_verdict=wire_tiebreak 유지 — 겹치지 않는 두 창에서 재현. 반영은 정책 동결 해제 + 사용자 승인 후(score_blend 계열 policy 변경 동반).",
       "lesson_ref": "랭킹 편입(틸트/타이브레이크) 재심사 (2026-07-21 hold)",
-      "note": "#2 에서 분리. kept = 반영 후보일 뿐, 실제 배선은 사용자 승인 필요."
+      "note": "#2 에서 분리. kept = 반영 후보일 뿐, 실제 배선은 사용자 승인 필요. | 12-14 사용자 결정: 승인 단계 폐지 — kept 는 정책 리뷰가 자동 반영(sunday_policy_review §3, 동결 해제도 필요 없음). 위 evidence 의 '사용자 승인 후' 문구는 12-13 당시 규칙."
     },
     {
       "proposer": "sunday_policy_review",
@@ -211,6 +212,11 @@
       "action": "init",
       "reason": "Stage 0 — reports/2026-09-02-pipeline-review.md D-1: 왕복 표본 확보 전 전략 파라미터 전면 동결(버그 수정·게이트 강화만 허용)",
       "baseline_version": "2.36"
+    },
+    {
+      "date": "2026-12-14",
+      "action": "auto_apply_enabled",
+      "reason": "사용자 결정: 자가개선 승인 단계 폐지 — kept 가설 자동 반영 + 사후 점검 되돌림(baseline 불변)"
     }
   ]
 }

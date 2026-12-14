@@ -154,9 +154,9 @@ scripts/
 진단(`reports/2026-09-02-pipeline-review.md`)의 결론 — 105일간 policy 37회 패치 vs 왕복 19건이라 어떤 룰이 효과인지 알 수 없고,
 검증된 듀얼모멘텀 바스켓과 실제 보유가 달라(전략-집행 괴리) 성과가 무엇을 검증하는지도 알 수 없다. Stage 0 은 **더하지 않고 측정만** 한다.
 - **정책 동결**: `state/policy_freeze.json`(baseline v2.36 해시) + `scripts/check_policy_freeze.py`. 동결 중 `config/policy.json` 변경 커밋은
-  `auto_merge_routines.yml`·`pipeline_audit.yml` 게이트가 main 도달을 차단한다(changelog·last_updated 제외). 패치 후보는 `backlog` 에 등록만.
+  `auto_merge_routines.yml`·`pipeline_audit.yml` 게이트가 main 도달을 차단한다(changelog·last_updated 제외). 패치 후보는 `backlog` 에 등록하고, kept 판정 가설 1건의 반영분만 통과한다.
   해제·재설정은 사람이 `python scripts/check_policy_freeze.py --init --reason "..."` 로만.
-- **가설 원장 (2026-12-13)**: 위 `backlog` 가 곧 가설 원장이다. 규칙을 바꾸려면 `metric`·`metric_source`·`baseline`·`evaluate_after` 를 적어 등록하고, 판정일에 측정값으로 `verdict`(kept/rejected/inconclusive)를 적는다 — `scripts/check_hypotheses.py`(읽기 전용). 교훈은 문구 추가가 아니라 가설 등록으로 처리한다(`check_lessons_applied` 의 `registered_hypothesis`). 일요일 정책 리뷰는 등록·판정만 직접 커밋하고, 동작을 바꾸는 반영은 kept 판정 + 사용자 승인 후.
+- **가설 원장 (2026-12-13)**: 위 `backlog` 가 곧 가설 원장이다. 규칙을 바꾸려면 `metric`·`metric_source`·`baseline`·`evaluate_after` 를 적어 등록하고, 판정일에 측정값으로 `verdict`(kept/rejected/inconclusive)를 적는다 — `scripts/check_hypotheses.py`(읽기 전용). 교훈은 문구 추가가 아니라 가설 등록으로 처리한다(`check_lessons_applied` 의 `registered_hypothesis`). (2026-12-14 사용자 결정 — 승인 단계 폐지) 일요일 정책 리뷰가 kept 가설을 **한 번에 1건씩 자동 반영**하고(`check_policy_freeze.py --apply`), 사후 점검일(기본 28일 뒤)에 같은 측정값이 나빠졌으면 되돌린다(`--settle held|reverted|extend`). kept 가 아닌 규칙은 들어가지 않는다.
 - **그림자 계좌**: `scripts/shadow_account.py` → `state/shadow_account.json`·`.md`. 명세 그대로의 전략(검증 명세 Top10·42일 / 라이브 선언 명세 Top6·21일·점수≥30 / (2026-10-26) 7/1 사전 등록 breadth 레짐 Top6·42일 — 측정 전용, Stage 1 cutover 기준 6번의 입력)을
   **오버레이 없이** 정수주·거래비용 포함으로 페이퍼 체결해 라이브와 같은 출발점(동결일 라이브 equity)에서 나란히 기록. `fetch_history.yml` 이 평일 매일 재계산·커밋(멱등).
   판정 질문은 하나 — "LLM+게이트 레이어가 검증 전략에 더하는가, 빼는가". 단계 이동 기준은 진단 리포트 §6-2.

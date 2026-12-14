@@ -16,7 +16,7 @@
   - `defer` = 사유와 재검토 시점을 note 에. `observe` = 관측 지속 사유. 둘 다 **14일 넘게 finding 이 살아 있으면 자동 만료**되어 재처분해야 한다.
   - **무처분 2주 이상 = 다음 주 `weekly_self_audit` 워크플로 FAIL** (`self_audit.py --followup-only`, AUDIT_ENFORCE=1). 처분을 쓰지 않으면 파이프라인이 빨간불이 된다 — 무응답 이월은 구조적으로 불가능.
 - 처분 후 `python scripts/self_audit.py --followup-only` 를 실행해 overdue=0 을 확인하고, findings 파일 변경을 리뷰 커밋에 포함한다.
-- **정책 동결 게이트(Stage 0, 2026-09-02 — `state/policy_freeze.json`)**: `python scripts/check_policy_freeze.py --status` 를 먼저 실행한다. `active=true` 이면 이번 리뷰는 **`config/policy.json` 을 한 글자도 수정하지 않는다**(버전 bump·shadow 임계·"데이터 버그" 명목 포함 — CI 가 main 도달을 차단한다). 패치가 필요하다고 판단되면 `state/policy_freeze.json.backlog`(가설 원장 — 계약은 §0-B) 에 **등록만** 하고, finding 처분은 `defer`(note 에 backlog 항목 참조) 로 쓴다. 동결 해제는 사람이 `--init` 으로만 한다(해제 기준: `reports/2026-09-02-pipeline-review.md` §6-2). 동결 전 규칙(감사 처방⑤ 패치 동결 원칙)은 이 게이트에 흡수됐다.
+- **정책 동결 게이트(Stage 0, 2026-09-02 — `state/policy_freeze.json`)**: `python scripts/check_policy_freeze.py --status` 를 먼저 실행한다. `active=true` 이면 이번 리뷰는 **§3 kept 가설 반영 외에는 `config/policy.json` 을 한 글자도 수정하지 않는다**(버전 bump·shadow 임계·"데이터 버그" 명목 포함 — CI 가 main 도달을 차단한다). 그 밖의 패치는 `state/policy_freeze.json.backlog`(가설 원장 — 계약은 §0-B) 에 **등록만** 하고, finding 처분은 `defer`(note 에 backlog 항목 참조) 로 쓴다. 동결 해제는 사람이 `--init` 으로만 한다(해제 기준: `reports/2026-09-02-pipeline-review.md` §6-2). 동결 전 규칙(감사 처방⑤ 패치 동결 원칙)은 이 게이트에 흡수됐다.
 - 휩쏘·오버레이 판정(감사 D·H)이 악화 방향이면 청산 룰(트레일링·스톱)의 shadow 강등을 안건으로 상정한다.
 
 ## 0-A. lessons 인덱스 자동 생성
@@ -175,7 +175,7 @@ lessons.md 의 "**다음 적용 룰**"·"**다음 진입/점검 시 반영할 �
 - 신규 추출 룰 (이번 주): N
 - 반영됨: N / 가설 등록됨: N / 미처리: N — 가설 판정(kept/rejected/inconclusive): N/N/N
 - 반복 누적 카운트 ≥ 3: N건
-- 이번 주 가설 등록: N건 / 판정일 도래: N건 / 사용자 승인 필요(kept): N건
+- 이번 주 가설 등록: N건 / 판정일 도래: N건 / 반영·되돌림: N건
 
 ## 1. lessons → policy/prompt 반영 매트릭스
 
@@ -187,7 +187,7 @@ lessons.md 의 "**다음 적용 룰**"·"**다음 진입/점검 시 반영할 �
 ### [분류명] — N건
 - 누적 라인 요약:
 - 권장 패치:
-- 적용 방식: 자동 / 승인 필요
+- 적용 방식: 가설 원장 등록(index)
 - 근거 lessons 라인:
 
 ## 2-c. 목표가 추정 채점 + 뉴스 키워드 점검
@@ -206,21 +206,20 @@ lessons.md 의 "**다음 적용 룰**"·"**다음 진입/점검 시 반영할 �
 + (제안 라인)
 ```
 - **근거 lessons 라인**: [date / category]
-- **가설 원장**: 등록 index·metric·판정일 (동작 변경은 kept 판정 + 사용자 승인 후)
+- **가설 원장**: 등록 index·metric·판정일 (동작 변경은 kept 만 — §3)
 - **부작용 점검**: (다른 prompt·script 에 미치는 영향 1줄)
 
 ## 4. policy.json dead config (참조 없음)
 - `policy.json §...` — 어떤 prompt/script 도 참조하지 않음. 삭제 또는 활성화 결정 필요.
 
 ## 5. 다음 주 routine 적용 우선순위
-- (kept 판정 — 사용자 승인 대기 항목)
-- (사용자 승인 후 다음 주 적용 항목)
+- (반영한 kept 가설·사후 점검 결과 / 반영 대기)
 - (다음 archive 까지 관찰만 할 항목)
 
 ## 6. 사용자 액션 요약 (3줄 이내)
 - 즉시 결정 필요 1건: ...
 - 검토만 권장 N건: ...
-- 가설 등록·판정 N건: ...
+- 가설 등록·판정·반영 N건: ...
 ```
 
 ## 3. 산출물 2: routine 이 직접 반영하는 범위
@@ -228,7 +227,9 @@ routine 이 직접 commit 하는 것은 다음뿐이다(2026-12-13 — 구 '미�
 - 가설 원장 등록·판정 기입(`state/policy_freeze.json.backlog`)
 - 동작을 바꾸지 않는 수정(오탈자·깨진 경로·스크립트 버그)
 - 기존 일몰 제도(§1-2-b)의 만료 처리
-매매 동작을 바꾸는 룰(추가·완화·제거)은 **verdict=kept 가설만** 후보이고, 반영은 사용자 승인 후.
+- **kept 가설 자동 반영·사후 점검**(12-14 — 구 '사용자 승인 후 반영' 은퇴): `check_hypotheses.py` 의 `apply.rule` 대로 — 사후 점검 도래분을 닫고(`--settle`), 대기 중 반영이 없으면 `apply_next` **1건만** 승인 없이 반영(`--apply`).
+
+매매 동작 변경은 이 경로뿐(kept 만). routine 추가·삭제만 사용자 몫.
 
 패치 작성 관례 (v2.33 D): policy 패치의 **유래·사고 사례·설계 배경 산문은 `docs/policy_rationale.md`
 에 적고, policy 본문에는 룰·파라미터·ref(§경로) 만 남긴다** — policy 는 핫패스라 산문 누적이
@@ -239,14 +240,9 @@ routine 이 직접 commit 하는 것은 다음뿐이다(2026-12-13 — 구 '미�
 부작용 점검에 1줄로 남긴다. 준수 여부는 매일 감사의 '프롬프트 순증(7일 전 대비)' INFO 가 추적한다
 (절대 상한만으론 재비대를 못 잡는다 — 0900 실측 6/12 감량 후 +37% 재비대).
 
-다음은 **반드시 사용자 승인 후** 반영:
-- 신규 종목·섹터 차단 리스트
-- 손익 분기·비중 정책의 부호 변경
-- routine 추가·삭제
-
 ## 4. 상태 영속화
 ```
-git add config/ prompts/ state/ reports/
+git add config/ prompts/ scripts/ state/ reports/
 git config user.name "kospi-autoflow-bot"
 git config user.email "hjlee8090@gmail.com"
 git commit -m "policy-review: YYYY-MM-DD 정책·프롬프트 패치 리뷰"
@@ -258,6 +254,6 @@ git push origin HEAD:main
 
 ## 5. 사용자 요약 (카톡 알림 본문 5줄 이내)
 - 이번 주 lessons 신규 룰: N개
-- 가설 등록: N건 / 판정: N건 / 승인 대기: N건
+- 가설 등록: N건 / 판정: N건 / 반영·되돌림: N건
 - 즉시 결정 필요 1순위: ...
 - 다음 archive 에서 다시 확인할 항목: ...

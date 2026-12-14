@@ -1580,15 +1580,20 @@ def audit_policy_freeze(messages: list[str]) -> None:
             messages.append(result("INFO", f"policy freeze 비활성(since {fz.get('since')})"))
             return
         cur = cpf.normalized_policy()
-        if cpf.digest(cur) == fz.get("baseline_sha256"):
+        how = cpf.accepted(fz, cpf.digest(cur))
+        if how == "baseline":
             messages.append(result(
                 "OK", f"policy freeze 유지 — baseline v{fz.get('baseline_version')} since {fz.get('since')} "
                       f"(backlog {len(fz.get('backlog') or [])}건)"))
+        elif how:
+            messages.append(result(
+                "OK", f"policy freeze 유지 — kept 가설 반영분({how}), 사후 점검 "
+                      f"{(fz.get('pending_apply') or {}).get('post_check_after')} 이후"))
         else:
             changed = cpf.top_level_diff(fz.get("baseline_key_sha256", {}), cur)
             messages.append(result(
                 "FAIL", f"policy freeze 위반 — config/policy.json 이 baseline v{fz.get('baseline_version')} 과 다름: "
-                        f"{', '.join(changed) or '(본문)'} — 되돌리거나 사람이 check_policy_freeze.py --init 으로 재설정"))
+                        f"{', '.join(changed) or '(본문)'} — 되돌리거나(kept 가설 반영이면 --apply 기록) 사람이 check_policy_freeze.py --init 으로 재설정"))
     except Exception as exc:  # noqa: BLE001
         messages.append(result("WARN", f"policy freeze 판정 실패: {exc}"))
 

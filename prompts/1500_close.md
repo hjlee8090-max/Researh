@@ -20,7 +20,7 @@ KOSPI 정마감은 15:30이므로 이 시점은 **종가 임박치 기준 1차 �
 - 직후 `python scripts/sync_pending_orders.py` 를 실행해 트레일링 계열 SELL 사전주문 트리거값을 동기화하고(09/18시와 동일 — 안건②), `python scripts/check_intraday_alerts.py` 를 직접 실행해 트리거 신호를 재산출한다. **당일 저가/고가가 트리거·트레일선을 관통한 종목은 "장중 터치 — 마감 동시호가(종가) 확인 대기"를 한눈에 보기에 1줄 명기**한다(체결은 여전히 종가 판정 — `policy.risk.exit_execution.no_intraday_fill`. 7/3 15시가 저가 218,000<1차선 222,117 을 §종목별 표에 기록하고도 무판정 통과한 재발 방지).
 - **평가금액(equity)은 이번 스냅샷 현재가 × 보유 수량 + 현금으로 재계산한다 — 직전 슬롯 값 이월 금지** (7/2 15시가 09시 값을 원단위까지 재사용한 사고 — 진단 I10. 8/5 부터 `mark_to_market.py` 실행이 이 재계산의 정본 — 리포트·weekly_plan 메모는 그 산출값을 인용한다). 스냅샷이 stale 이라 재계산 불가면 "재계산 불가 — 12시 값 유지" 를 명기한다.
 - `python scripts/compute_dynamic_bands.py` 를 실행해 `state/dynamic_bands.json` 을 재산정한다 (`policy.dynamic_reprice`). 마감 임박 신규 진입 지시가격은 당회 `entry_band` 이내만 유효하고, `reprice_signals`(목표 소진·참조 괴리)가 남아 있는 보유 종목은 "오늘 18시 §2-2 3택 대상"으로 한눈에 보기에 1줄 예고한다 — 18시로 미루는 것은 허용, 다음 영업일 이월은 불가.
-- **(v2.2) 마감 직전이라도 `deploy`·`vacant_slots≥1` 이고 tradable 후보가 있으면 신규 진입은 `prompts/0900_pre_market.md` §2 공통 규칙·C경로를 동일 적용**한다(medium 허용·**min(리스크상한,목표비중,히트잔여) 사이징·단일거래 상한 2.0%+포트폴리오 히트 예산 6.0% 하드 천장**·레짐 적응 R/R). 신규/추가 매수는 아래 0-C 게이트 통과 후 fresh/웹확인 가격으로만 체결한다. 단 15:20~15:30 동시호가 변동성·주말 보유 리스크를 감안해 금요일 마감 임박 신규 진입은 신중히 판단한다. **(2026-12-14~ `state/stage.json.entry_owner=code`) 단, 매수는 `state/order_intents.json` 의 오늘 BUY 의도 중 아직 집행·거부되지 않은 것만 `shares` 이하로 booking 하고 `intent_id` 를 적는다. BUY 의도가 없으면 매수는 없다 — 의도 밖 매수는 `off_intent_reason` 을 적어도 CI 가 차단한다(0900 §0-I). 청산은 기존 규칙 그대로.**
+- **매수는 BUY 의도만 (`state/stage.json.entry_owner=code`, 2026-12-14~ — 구 v2.2 '마감 직전 `deploy` 신규 진입' 은퇴)**: `state/order_intents.json` 의 오늘 BUY 의도 중 아직 집행·거부되지 않은 것만 `shares` 이하로 booking 하고 `intent_id` 를 적는다. BUY 의도가 없으면 매수는 없다 — 의도 밖 매수는 `off_intent_reason` 을 적어도 CI 가 차단한다(0900 §0-I). 의도 집행 시 사이징·R/R 은 `prompts/0900_pre_market.md` §2 공통 규칙(medium 허용·**min(리스크상한,목표비중,히트잔여) 사이징·단일거래 상한 2.0%+포트폴리오 히트 예산 6.0% 하드 천장**·레짐 적응 R/R)을 따르고, 아래 0-C 게이트 통과 후 fresh/웹확인 가격으로만 체결한다. 단 15:20~15:30 동시호가 변동성·주말 보유 리스크를 감안해 금요일 마감 임박 집행은 신중히 판단한다. 청산은 기존 규칙 그대로.
 - **마감 임박치·변동률·신뢰도 판단은 이 스냅샷을 1순위 출처로 사용한다. 웹검색 시황은 보조이며, 신뢰도(confidence)를 사람이 임의로 재판정하지 않는다.**
 - `data_confidence` 는 스냅샷 `tickers.<ticker>.confidence` 값을 그대로 따른다. 스냅샷이 `high`/`medium` 이면 그대로 쓰고, 과거 리포트·`weekly_plan.json`·`lessons.md` 의 "fetch 차단 / stooq·Yahoo 403 / data confidence=low / 신규 진입 보류 / 트레일링 스톱 미집행" 류의 레거시 서술을 **이월·복제하지 않는다** (2026-05-26 네이버+Yahoo 2출처 수집으로 해결됨).
 - `stale` 키가 있어도 confidence 값 자체는 스냅샷 그대로 사용한다 — **stale ≠ low.** 따라서 confidence 가 medium 이상이면 트레일링 스톱·익절 후보 등의 익일 액션을 "data confidence=low" 사유로 보류하지 않는다.
@@ -31,7 +31,7 @@ KOSPI 정마감은 15:30이므로 이 시점은 **종가 임박치 기준 1차 �
 - **(v2.31) 장중 지수 쇼크 재판정 의무** (`proactive_inference.intraday_shock_rejudgment`): 오늘 장중 KOSPI |등락| ≥3%(intraday index_shock 카톡 신호 또는 이번 슬롯 실측)면 오전 예측을 '유지'로 처리하지 말고 **이 슬롯 시점 실측으로 재예측을 의무 적재**한다(inference_log 새 id append — 종가 임박치 밴드 + 익일 09시 액션 후보 재판정 포함). 근거: '사이드카 발동 후 15시 적중률 급상승' 8회 반복 — 발동 사실이 최고의 예측 입력.
 
 ## 0-C. 매매 직전 재동기화·검증 (신규 진입/청산 booking 시 의무)
-15시는 원칙적으로 체결을 권유하지 않으나(§4), `deploy` 신규 진입이나 손절 청산을 기록할 경우 **booking 직전** 다음을 수행한다 (`policy.price_data_quality.pre_trade_gate`):
+15시는 원칙적으로 체결을 권유하지 않으나(§4), BUY 의도 집행이나 손절 청산을 기록할 경우 **booking 직전** 다음을 수행한다 (`policy.price_data_quality.pre_trade_gate`):
 1. `git pull --rebase origin main || git pull --rebase origin master`.
 2. `python scripts/fetch_market_data.py && python scripts/score_candidates.py && python scripts/compute_allocation.py` 재실행(현재 스냅샷과 동기화).
 3. `python scripts/pre_trade_check.py` 의 `verdict` 를 따른다 — `block`/`resync_required` 면 매매 보류, `live_verify_required` 면 실시간가 웹 교차확인 후 재계산해 booking, `ok` 면 스냅샷 가격으로 booking. **묵은 가격 선체결(조건부 체결) 금지** (`new_entry_freshness_rule`). **(v2.17)** 세션 웹 검증 차단(이그레스 403)+권위 스냅샷(오늘자 ≥2출처 high)이면 게이트가 자동 `ok`(폴백)로 전환돼 신규 매수를 `price_source:"snapshot_fresh"` 로 booking 한다(임계 근접 청산은 폴백 제외·보수 즉시판정) (`web_verify_unavailable_fallback`).
@@ -171,7 +171,7 @@ KOSPI 와 보유 종목의 오늘 등락을 **원인 → 메커니즘 → 판단
 
 ## 4. 규칙
 - 15:00~15:30 사이에는 단일가 동시호가가 포함되므로 종가는 18시 점검에서 확정
-- 매매 체결은 원칙적으로 익일 09시로 이연하고 액션 후보만 표시한다. **예외는 §0-B(v2.2)** — `deploy`·`vacant_slots≥1`·tradable 후보 존재 시 신규 진입, 그리고 손절 청산 booking 은 §0-C 게이트 통과 후 허용 (§0-B/0-C/§4 가 서로 다른 말을 하던 모순 정리 — 2026-07-08)
+- 매매 체결은 원칙적으로 익일 09시로 이연하고 액션 후보만 표시한다. **예외는 §0-B** — 아직 집행·거부되지 않은 오늘 BUY 의도의 집행, 그리고 손절 청산 booking 은 §0-C 게이트 통과 후 허용 (§0-B/0-C/§4 가 서로 다른 말을 하던 모순 정리 — 2026-07-08)
 - lessons.md에서 "마감 직전 급변동" 패턴이 있으면 코멘트
 
 ## 5. 상태 영속화 (git commit & push)

@@ -14,7 +14,7 @@
   "scope": "BUY(신규·추가매수)만. entry_owner_since 이후 ts 의 BUY 는 state/order_intents 의 BUY 의도(intent_id·같은 종목·shares 이하)에 대응해야 하며, 아니면 scripts/check_trade_log_gate.py 가 차단한다(off_intent_reason 으로 면제되지 않는다). 청산은 execution_owner=llm 그대로(기존 규칙·off_intent_reason 프로토콜 유지).",
   "llm_role": "BUY 의도의 집행 기록(§2-PRE 게이트 통과 시) 또는 거부(vetoed — 검증 가능한 근거 필수)·게이트 만료(expired) 기입, 그리고 리포트. 의도에 없는 매수를 새로 만들지 않는다.",
   "criteria_note": "docs/plan_stage1.md §3 의 사전 등록 기준(adherence ≥ 80% 등)은 미충족 상태다(intent_scorecard adherence 50%). 기준을 채워서가 아니라 사용자 결정으로 매수만 먼저 전환했다. §3-6(하락장 방어)은 §2-PRE 게이트(deep_bear 진입 차단 포함)와 LLM 거부권을 그대로 두는 것으로 갈음한다. 전체 cutover(execution_owner=code)는 여전히 §3 심사 대상.",
-  "rollback": "entry_owner 를 \"llm\" 으로 되돌리면 게이트가 꺼진다(이 블록은 기록으로 남긴다)."
+  "rollback": "entry_owner 를 \"llm\" 으로 되돌리면 게이트가 꺼진다(이 블록은 기록으로 남긴다). 단 LLM 매수 발굴 지시(09시 A 후보 선정·C 신규 진입, 12시·15시 v2.2 경로)는 2026-12-14 에 프롬프트에서 은퇴했으므로, 되돌릴 때는 그 커밋도 git revert 해야 LLM 매수 경로가 복원된다."
  },
  "rebalance_anchor": "2026-09-02",
  "hard_exit_rules": [

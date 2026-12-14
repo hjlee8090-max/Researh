@@ -63,10 +63,10 @@
 9. `state/candidate_scores.json` — 0-B 단계의 후보 점수·진입 가능 여부 랭킹
 10. `config/catalysts.json` — **다가오는 촉매(실적발표·배당·매크로) 캘린더** (있으면). `generated_events`(법정기한 추정)+`manual_events`(웹검색 확정)를 합쳐 D-day 임박 이벤트를 1-4 에서 경보로 쓴다. 파일이 없으면 이 단계는 건너뛴다(옵셔널).
 11. `state/inference_checklist.md` — **선제 추론 직전 입력**(과거 빗나간 요인). 아래 §1-0 채점·예측 기록에 쓴다.
-12. `state/momentum_signal.json` — **수익형 전략 1순위 진입 엔진**(`policy.momentum_strategy`). `executable_allocation.orders` = 오늘 목표 바스켓. `state/pending_orders.json` 의 `strategy:"dual_momentum_w27"` 주문이 이 바스켓의 사전 체결 지시다.
+12. `state/momentum_signal.json` — **수익형 전략 1순위 진입 엔진**(`policy.momentum_strategy`). `executable_allocation.orders` = 오늘 목표 바스켓. 이 바스켓의 체결 지시는 `state/order_intents.json` 의 BUY 의도다(§0-I).
 
 ### §0-I. 주문 의도(order_intents) 처리 — Stage 1: 매수 결정권=코드, 청산은 dry-run (`state/stage.json`, docs/plan_stage1.md)
-- **매수 결정권은 코드다(`state/stage.json.entry_owner=code`, 2026-12-14~ · 사용자 결정)**: 신규·추가 매수는 오늘 `intents[]` 의 BUY 의도 종목을 `shares` 이하로만 booking 하고 `intent_id` 를 적는다. **BUY 의도가 없으면 오늘 매수는 없다** — §1-PO·§2-A·§2-B·§2-C 로 의도 밖 매수를 만들지 않는다(`off_intent_reason` 을 적어도 CI `check_trade_log_gate` 가 차단). 후보 발굴·점수·R/R 은 관측·리포트용이다. §2-PRE 게이트·거부권·청산 규칙은 그대로.
+- **매수 결정권은 코드다(`state/stage.json.entry_owner=code`, 2026-12-14~ · 사용자 결정)**: 신규·추가 매수는 오늘 `intents[]` 의 BUY 의도 종목을 `shares` 이하로만 booking 하고 `intent_id` 를 적는다. **BUY 의도가 없으면 오늘 매수는 없다**(의도 밖 매수는 `off_intent_reason` 을 적어도 CI `check_trade_log_gate` 가 차단). 후보 발굴·점수·R/R 은 관측·리포트용이다. §2-PRE 게이트·거부권·청산 규칙은 그대로.
 - **원칙**: 명세가 시키는 주문은 코드가 먼저 쓴다. §0-B 직후 `python scripts/build_order_intents.py` 로 `state/order_intents.json` 을 재산출하고 `intents[]` 를 오늘 매매의 1차 입력으로 삼는다(진입=검증 엔진 바스켓·리밸런스일·빈 슬롯, 청산=hard_stop·trend_break·rebalance_rotation). `shadow_signals` 는 관측용이지 주문 의도가 아니다 — 이를 근거로 매매하지 않는다.
 - **집행이 기본**: BUY 의도는 §2-PRE 게이트 통과 시 `shares` 이하로 체결, SELL 의도는 18시 종가 청산으로 넘긴다(장중 신규매매 금지 불변). 체결 라인에 `intent_id` 기록 + 의도 `disposition` 을 `{"action":"executed","trade_ts":…,"by":"09:00"}` 로 기입.
 - **거부는 예외**: `disposition` 에 `{"action":"vetoed","reason":"<검증 가능한 수치·출처 URL>","by":"09:00"}` 필수. 게이트 block 은 `"expired"`+게이트명. **무기입은 '무시'로 채점**된다(`score_order_intents.py`). 의도 밖 **청산**은 trade_log 라인에 `off_intent_reason` 필수(의도 밖 매수는 금지 — 위 첫 항목).
@@ -94,7 +94,6 @@
 - 판정 결과(`normal`/`caution`/`defensive`)는 내부 게이트 입력값이다 — 리포트에는 나열하지 않고, `caution`/`defensive` 로 오늘 행동이 제한될 때만 "오늘의 액션" 사유에 사람 말로 한 줄 녹인다 (예: "주간 손실 방어 모드라 신규 진입 보류").
 - `caution` 이면 종목당 비중 25% 상한·구조적 악재 매칭 진입 금지 적용 (진입 건수 할당 없음).
 - `defensive` 이면 신규 진입 중단(주간 -5% 드로다운 방어)·비중 15% 상한·후보 검색 일시 정지 적용.
-- ※ 일일 진입 건수 할당(1건/일 등)은 정책에서 폐지됨 — 진입 가능 종목은 R/R≥1.2·신뢰도·max_positions·종목당 비중 상한으로만 통제한다.
 - 단계가 직전 routine 대비 변경됐다면 `state/lessons.md` 에 "회복 전략 단계 변경" 1줄 추가.
 
 ## 0-4. 시장 레짐 판정 (의무 — 신규 진입 전)
@@ -108,7 +107,7 @@
 `state/allocation.json` (= `compute_allocation.py` 산출) 을 읽어 **지수 성장세 tier → 목표 주식 비중 밴드**와 현재 비중·권고를 신규 진입·축소 판단에 쓴다. 리포트에는 tier·밴드·heat 수치를 나열하지 않고, deploy/trim 으로 오늘 매매가 생기거나 막혔을 때만 그 사유를 본문 산문에 녹인다.
 - `regime.tier`: `strong_bull`(주식 80~95%) / `bull`(65~80%) / `neutral`(45~60%) / `bear`(25~40%) / `deep_bear`(0~25%). 200일선 위치+기울기·60일선으로 산출.
 - `recommendation.action` 을 신규 진입·축소의 1차 기준으로 삼는다:
-  - `deploy`: `recommendation.krw` 한도 안에서 신규 진입·비중 확대(현금 하한 준수). **신규 1종목당 목표 금액 = `recommendation.per_new_position_krw`**(= deploy krw ÷ `vacant_slots`, 종목당 35% 캡). **목표 수량 = floor(per_new_position_krw ÷ 진입가)** 를 §2 공통 사이징의 '목표비중 기반 수량'으로 쓴다. R/R(레짐 적응)·entry_filter 통과 후보 우선. `vacant_slots`(빈 슬롯)가 여러 개면 점수 상위 후보로 **복수 종목 진입**해 deploy 한도를 소진한다 — 강세장에 현금만 들고 끝내지 않는다.
+  - `deploy`: `recommendation.krw` 한도 안에서 신규 진입·비중 확대(현금 하한 준수). **신규 1종목당 목표 금액 = `recommendation.per_new_position_krw`**(= deploy krw ÷ `vacant_slots`, 종목당 35% 캡). **목표 수량 = floor(per_new_position_krw ÷ 진입가)** 를 §2 공통 사이징의 '목표비중 기반 수량'으로 쓴다. 종목·건수는 BUY 의도가 정한다(§0-I).
   - `trim`: 주식 비중이 목표 상한 초과 — 익절·트레일링스톱 우선 종목부터 약 `krw` 만큼 축소.
   - `hold`: 목표 밴드 안 — 신규 진입은 교체(가장 약한 보유 대비 우월할 때)만.
   - `advisory_only`(tier=unknown·stale): 동적 비중 보류, 정책 default 사이징 사용.
@@ -143,7 +142,7 @@
 ### 1-PO. 선제 커밋(pending_orders) 점검·집행 (proactive inference loop — `policy.proactive_inference`)
 `state/pending_orders.json` 의 `active` 주문을 읽고, **`python scripts/check_intraday_alerts.py` 를 직접 실행해** 트리거 충족분(`state/intraday_alert.json.pending_signals`)을 재산출한다(kill_switch=true 면 전체 건너뜀). 이 파일은 gitignored 라 원격 fresh clone 에는 존재하지 않는다 — **파일 읽기에 의존하지 말고 반드시 스크립트로 재산출**(진단 P9 데드 입력). KAKAO env 없는 세션에서는 경보 발송 없이 상태만 기록되므로 안전하다:
 - **트리거 충족 + 미체결 주문**: §2-PRE 게이트(`pre_trade_check.py`) 통과 후 집행한다 — 가격 fresh 또는 web_verified 만, 묵은 가격 선체결 금지(기존 원칙 그대로). 체결 시 `trade_log` 에 평소 필드 + `inference_id`·`preemption_tier` 를 함께 기록하고, 해당 주문 status=`triggered` 로 갱신.
-- **Tier 2(공격·신규매수)**: `action_ladder.tier2_probe.enabled=false` 인 동안 **자동 체결 금지** — 대화창/카톡으로 사용자 승인을 요청하고, 승인 전이면 status 유지·"승인 대기" 메모만(반자동).
+- **매수 주문(Tier 2 포함)**: 집행하지 않는다 — 매수는 §0-I BUY 의도만. status 유지·메모만.
 - **만료**: `valid_until` 지난 주문은 status=`expired` 로 정리(미체결 사유 1줄).
 - 트리거 미충족 주문은 그대로 둔다(장중 모니터가 계속 평가). 집행/만료 내역은 "📝 오늘의 이야기" 1줄로 사람 말로 남긴다(운영 로그 나열 금지).
 
@@ -195,7 +194,6 @@
 - **모멘텀 점수**: `components.momentum`(5일 추세+60일 모멘텀+52주 고점 근접 블렌드)과 `pct_of_52w_high` 를 채택 사유에 함께 적는다. 52주 고점 70% 미만이면 신중.
 - snapshot 의 `entry_filter.passes = false` 또는 `confidence = "low"` → **진입 보류**.
 - snapshot 양쪽 출처가 모두 실패한 경우에 한해 백업으로 웹검색 ("[종목명] 최근 5거래일 주가")으로 보강하되, 사용한 출처를 명시한다.
-- **(v2.15) 비과열 후보 발굴 의무** (`policy.valuation_anchor.non_overheat_candidate_mandate`): 보유·상위 후보가 overheat_entry(밸류에이션 밴드 상단 초과)로 묶이고 `allocation.recommendation=deploy` 이거나 현금 비중 > 40% 이면, overheat 종목 외 **비과열 후보(valuation verdict=ok/deep_value)를 최소 1회 명시적으로 발굴·평가**한다. `state/valuation_check.json`·`candidate_scores.json.ranked` 에서 overheat 가 아닌 tradable 후보를 가려내 R/R·추세필터로 검토하고, 통과 후보가 0건이면 "비과열 후보 0건 — 사유" 1줄을 리포트에 남긴다(0건은 정상 — 자본보존 우선, 추격 진입 금지). 만성 미배치(W25 cash 86% 사례) 방지용 — overheat 3종에만 매달려 랠리를 놓치지 않게 비과열 대안을 매일 한 번은 들여다본다.
 
 ### 1-6. 구조적 악재 키워드 스캔 (신규 매수 전 의무)
 각 후보 종목의 **최근 30일 뉴스**에서 `policy.entry_filters.structural_bear_keywords` 매칭 여부 확인:
@@ -206,12 +204,12 @@
 
 ## 2. 분기 처리
 
-> **(v2.0) 신규 진입 사이징·R/R 공통 규칙** — A/B/C 어느 경로든 신규 매수는 이 규칙을 따른다:
+> **(v2.0) 신규 진입 사이징·R/R 공통 규칙** — BUY 의도를 체결할 때 이 규칙을 따른다(수량은 의도 `shares` 이하):
 > - **수량 = min(리스크상한, 목표비중, 히트잔여)** — 단일거래 리스크 상한·포트폴리오 히트 예산이 하드 천장 (`policy.position_sizing.sizing_method` = risk_capped_target_weight):
 >   - (a) 리스크상한 = floor((equity × 2.0% =`max_single_trade_risk_pct_of_equity`) ÷ (진입가 − 동적손절가)) — **절대 초과 불가**(`single_trade_risk_cap.is_hard_ceiling`).
 >   - (b) 목표비중 = floor(target_krw ÷ 진입가), `target_krw = min(allocation.recommendation.per_new_position_krw, equity × entry_weight_pct/100)` (entry_weight_pct = default 30%, medium·구조적악재 시 reduced 20%)
 >   - (c) 히트잔여상한 = floor(`allocation.portfolio_heat.remaining_krw` ÷ (진입가 − 동적손절가)) — 진입 후 전 포지션 합산 손절위험이 `portfolio_heat_budget_pct_of_equity`(6.0%)를 넘지 않게 한다. **잔여가 0 이면 신규 진입 보류**(기존 리스크가 빠질 때까지).
->   - **최종 수량 = min((a),(b),(c))**, 추가로 종목당 35%·deploy krw·deployable_cash(현금 하한)로 캡. `deploy`(주식 비중 < 목표 하한)에서 현금을 소진하는 방법은 한 종목을 (a)·(c) 위로 키우는 게 아니라 **빈 슬롯에 다른 종목을 추가 진입(breadth)**하는 것이다. 합산 heat 가 예산을 채우거나 통과 후보가 부족하면 현금을 남긴다(자본보존 > 완전배치).
+>   - **최종 수량 = min((a),(b),(c))**, 추가로 종목당 35%·deploy krw·deployable_cash(현금 하한)로 캡. 한 종목을 (a)·(c) 위로 키우지 않는다 — 남는 현금은 그대로 둔다(자본보존 > 완전배치).
 > - **고가주 floor 보정**: 산출 수량 × 진입가가 target_krw 의 70%(`min_fill_ratio_of_target`) 미만이면 +1주를 검토하되, **+1주 후에도 (a) 리스크 상한·(c) 히트잔여·35% 비중을 모두 지킬 때만** 허용한다(위반 시 +1 안 함).
 > - **R/R 하한은 레짐 적응형**(`reward_risk_management.regime_adaptive_rr.min_rr_by_tier`): strong_bull 1.0 / bull 1.1 / neutral 1.2 / bear 1.4 / deep_bear 1.6. tier 미확정이면 1.2. **data confidence=medium 이면 +0.1**.
 > - **목표가는 강세 tier 에서 상향**(`dynamic_exit_model.target_price_rule`): max(진입가×1.12, 진입가+2.5×ATR14, 직전 52주 고점) — reward 확보로 R/R 정상화(손절가 완화는 금지).
@@ -235,15 +233,8 @@
 4. **(v2.22 추격 필터)** 신규 매수 전 `python scripts/pre_trade_check.py --tickers <매수예정,쉼표구분>` 로 `ticker_gates` 를 확인 — `chase_blocked=true`(직전 5거래일 +10% 초과 급등) 종목은 **진입 금지**. 예외 진입은 명확한 사유를 trade_log BUY 라인의 `chase_exception` 에 기록하고 계획 비중의 50% 이하로 축소한다 (`policy.risk.chase_entry_filter` — 6/4 삼성전자·6/30 LS ELECTRIC 급등 추격 즉시 손실 재발 방지. CI `check_trade_log_gate` 가 사후 하드 차단).
 5. **(v2.22 판단 카드 — 의무)** 모든 BUY 라인에 `decision_card` 객체를 기록한다: `thesis`(왜 '지금' 이 종목인가, 한 문단) · `evidence`(근거 리스트 ≥2, 각각 데이터/출처) · `invalidation`(이 판단이 틀렸다고 인정할 구체 조건 — 손절가와 별개의 thesis 무효화) · `horizon_days`(정수). SELL 라인에는 `trigger`(발동 룰+수치) · `human_summary`(사람에게 설명하는 한 문단 — 홀드 대안과 비교). 누락 시 CI FAIL (`policy.price_data_quality.decision_card_gate`). 카드는 `scripts/render_trade_cards.py` 가 `state/trade_cards.md` 로 렌더링해 사람이 검토한다 — **네가 쓰는 카드의 독자는 기계가 아니라 사람이다.**
 
-### A. watchlist가 비어있는 경우 (첫 가동)
-1. 위 매크로 뉴스 + 시총 상위 30위 종목 중심으로 **후보 3~4종목을 선정**한다 (`policy.position_sizing.max_positions`=4 이내).
-2. 선정 기준:
-   - KOSPI 시총 상위 100위 이내, 관리종목·신규상장 1년 미만 제외
-   - 섹터 분산 (여러 종목이 같은 섹터에 몰리지 않도록)
-   - 중장기 호재 1개 이상 (실적 모멘텀 / 산업 사이클 / 정책 수혜 등)
-   - **미래 산업 테마 노출 우대** (`config/themes.json`): 같은 섹터라도 메가트렌드 노출이 큰 종목 우선. 노출은 뉴스·IR 근거로 판단.
-   - lessons.md에 반복 손실 패턴 누적된 섹터·종목은 회피
-3. 각 종목에 대해 다음을 산출 (애널리스트 관점, 냉정하게):
+### A. BUY 의도를 체결할 때 (의도가 있는 날만 — 구 '첫 가동 후보 3~4종목 선정' 은퇴: 종목은 BUY 의도가 정한다)
+1. 의도 종목마다 다음을 산출 (애널리스트 관점, 냉정하게):
    - **티커 / 종목명**
    - **현재가 추정** (검색 기반, 정확하지 않을 수 있음을 명시)
    - **최근 5거래일 누적 수익률 추정** (추세 필터 통과 여부 명시) — §1-5 결과
@@ -258,8 +249,8 @@
    - **리스크 2개** (Bear case) — §1-6에서 구조적 키워드 매칭됐다면 첫 항목으로 우선 기재
    - **컨빅션 점수** 1~5 (5가 가장 강함) — 구조적 악재 매칭 시 -1 자동 조정
    - **Pre-mortem 한 줄**: "이 거래가 망한다면 가장 가능성 높은 시나리오는?" (강제 기록, 정책 `require_pre_mortem_one_liner`). **(v2.29)** 진입 R/R 이 tier 하한 턱걸이(하한~+0.2, `policy.reward_risk_management.entry_rr_projection_requirement`)면 "목표 진행률 40% 도달 시 예상 R/R"도 함께 계산해 적는다.
-4. `config/watchlist.json` 업데이트 (`entry_filter_blocks`, `structural_bear_flags`, `pre_mortem` 필드 포함). 후보를 `config/candidates.json` 에 추가·갱신할 때 `theme_exposure`(근거 URL 포함)도 함께 기록해 다음 routine 의 `score_candidates.py` thematic 점수에 반영되게 한다.
-5. **가상 매수 체결**: **체결 직전 §2-PRE 게이트 통과 필수.** 수량은 **§2 공통 사이징**을 따른다. 구조적 악재 매칭 시 `reduced_entry_weight_pct(20%)` 축소. 추세 필터 위배·`risk_off` 차단 설정·`deep_bear`(entry_mode=block) 시 매수 금지. **실적 발표 D-1~당일 신규 진입 보류**(`policy.fundamentals.earnings_blackout`).
+2. `config/watchlist.json` 업데이트 (`entry_filter_blocks`, `structural_bear_flags`, `pre_mortem` 필드 포함). 후보를 `config/candidates.json` 에 추가·갱신할 때 `theme_exposure`(근거 URL 포함)도 함께 기록해 다음 routine 의 `score_candidates.py` thematic 점수에 반영되게 한다.
+3. **가상 매수 체결**: **체결 직전 §2-PRE 게이트 통과 필수.** 수량은 **§2 공통 사이징**을 따른다. 구조적 악재 매칭 시 `reduced_entry_weight_pct(20%)` 축소. 추세 필터 위배·`risk_off` 차단 설정·`deep_bear`(entry_mode=block) 시 매수 금지. **실적 발표 D-1~당일 신규 진입 보류**(`policy.fundamentals.earnings_blackout`).
    - 슬리피지 0.2% + 수수료 0.015% 반영해 진입가 산정
    - `config/portfolio.json`의 cash, positions, trade_count 갱신
    - `state/trade_log.jsonl`에 라인 추가:
@@ -286,20 +277,14 @@
 6. watchlist.json의 `comments` 필드에 09:00 코멘트 추가 (어제 결론과의 연결성 한 줄 포함)
 7. 어제 `next_day_plan.candidate_sectors` 에 메모된 후보 섹터가 있으면 → 신규 진입 후보 발굴 시 우선 검토
 
-### C. 신규 진입 — 비중 미달 + 빈 슬롯 (v2.0, A/B 경로와 함께 매 영업일 의무 점검 · `entry_owner=code` 동안 관측 전용 — §0-I)
-보유 여부와 무관하게, **다음 조건이면 신규 진입을 적극 검토**한다 (강세장 미배치 방지):
-1. `state/allocation.json.recommendation.action == "deploy"` (주식 비중 < 목표 하한) **그리고** `recommendation.vacant_slots ≥ 1`.
-2. `state/candidate_scores.json.ranked` 에서 `tradable=true` 후보를 점수 내림차순으로 본다 (`tradable` = 추세필터 통과 + confidence **medium 이상** + 구조적 악재 미매칭 — v2.0 에서 medium 도 진입 허용).
-3. 각 tradable 후보에 §2 공통 규칙으로 진입가·동적손절가·목표가(강세 tier 상향)·R/R(레짐 적응 하한) 산출. R/R 통과 시 **목표 수량 = §2 공통 사이징**으로 가상 매수 체결(trade_log + portfolio 갱신, `weekly_thesis_id` 기록).
-4. `vacant_slots` 와 deploy krw 한도가 남는 한 다음 순위 후보로 **반복(복수 종목 진입)**. 종목당 35%·현금 하한 5% 준수.
-5. tradable 후보가 **2건 미만**이면: (a) `python scripts/screen_universe.py` 실행 → `promote_suggestions`(상대강도 상위 주도주)·`rotate_out_suggestions`(만성 후행주) 확인. 승격 제안은 web_verify(출처 URL)·구조적악재 점검 후 `config/candidates.json` 에 thesis·`theme_exposure`(근거 URL)와 함께 추가(**근거 없는 추가 금지**). 회전아웃 제안은 강등·교체 후보로 검토. (b) 그래도 tradable 0건이면 "후보 부족으로 배치 보류" 를 리포트에 명시. **빈 슬롯이 있는데 현금만 들고 끝내지 않는다.**
+### C. 후보군 관리 (매 영업일 — 구 '비중 미달 + 빈 슬롯 신규 진입' 1~4·6 은퇴: 매수는 §0-I BUY 의도만. 번호 5·5-1 은 타 문서 참조용으로 유지)
+5. tradable 후보가 **2건 미만**이면: (a) `python scripts/screen_universe.py` 실행 → `promote_suggestions`(상대강도 상위 주도주)·`rotate_out_suggestions`(만성 후행주) 확인. 승격 제안은 web_verify(출처 URL)·구조적악재 점검 후 `config/candidates.json` 에 thesis·`theme_exposure`(근거 URL)와 함께 추가(**근거 없는 추가 금지**). 회전아웃 제안은 강등·교체 후보로 검토. (b) 그래도 tradable 0건이면 "후보 부족" 1줄을 리포트에 명시.
 5-1. **avoid 섹터 재진입 점검 (§C-5-1 — 범용, 호재+몰입, `policy.sector_rotation_reentry`)**: `screen_universe.py` 산출 `state/universe_screen.json` 의 `avoid_reentry`(avoid 섹터별 몰입)·`sector_rotation`(전 섹터 몰입)을 읽는다. **조선 전용이 아니라 avoid 에 오른 모든 섹터에 동일 적용.**
    - **민감도 자동(v2.10)**: `screen_universe` 가 레짐 tier 로 민감도(요구 몰입 신호 수)를 정한다 — `state/universe_screen.json.sensitivity_basis` 확인(strong_bull=aggressive 1신호 … bull/neutral=medium 2 … bear/deep_bear=conservative 3, `policy.sector_rotation_reentry.sensitivity_by_tier`). **회복 단계가 caution/defensive 면 한 단계 더 보수적으로**(더 보수적인 쪽) 적용해 드로다운 중 바닥낚시를 막는다.
-   - 어떤 avoid 섹터의 `immersion_met=true`(자금 유입 발자국 ≥ min_signals: rs_inflection·volume_surge·sector_breadth)이면 → 그 섹터 **호재(촉매)를 web_verify** 한다(출처 URL+게재일 오늘~D-3, `web_verify_guard.source_date_verification`). **촉매 확인 AND 몰입 충족 둘 다**면 `config/watchlist.json.avoid_sectors` 에서 해당 항목 제거(또는 강등)하고, 섹터 최상위 종목을 **probe 진입**(비중 절반·ATR 타이트 손절, R/R·entry_filter·heat 통과)으로 §2 사이징해 체결.
+   - 어떤 avoid 섹터의 `immersion_met=true`(자금 유입 발자국 ≥ min_signals: rs_inflection·volume_surge·sector_breadth)이면 → 그 섹터 **호재(촉매)를 web_verify** 한다(출처 URL+게재일 오늘~D-3, `web_verify_guard.source_date_verification`). **촉매 확인 AND 몰입 충족 둘 다**면 `config/watchlist.json.avoid_sectors` 에서 해당 항목 제거(또는 강등)한다(구 'probe 진입' 은퇴 — 매수는 §0-I BUY 의도만).
    - **촉매 없이 몰입만, 또는 몰입 없이 헤드라인만으론 해제 금지**(스토리≠자금 — lessons v2.8). 가격 변동 단독·무출처 '기대감 추정'은 촉매 불인정.
-   - 비-avoid 섹터라도 `sector_rotation.immersion_met=true` + 촉매 확인이면 그 섹터 리더를 후보 승격·진입 우선순위로 둔다(범용 로테이션 포착).
-   - 해제·probe 근거(촉매 URL+몰입 신호)를 리포트·`lessons.md` 에 1줄 기록. probe 가 이후 손절되면 `avoid_sectors` 재무장(re-arm)+cooldown(`policy.sector_rotation_reentry.on_fail`).
-6. `caution`/`defensive` 회복 단계, `risk_off`(차단 설정 시), `deep_bear`(entry_mode=block) 이면 이 경로보다 보수 단계가 우선(더 보수적인 쪽 적용).
+   - 비-avoid 섹터라도 `sector_rotation.immersion_met=true` + 촉매 확인이면 그 섹터 리더를 후보로 승격한다(범용 로테이션 포착).
+   - 해제 근거(촉매 URL+몰입 신호)를 리포트·`lessons.md` 에 1줄 기록. 해제 섹터 종목이 이후 손절되면 `avoid_sectors` 재무장(re-arm)+cooldown(`policy.sector_rotation_reentry.on_fail`).
 
 ## 3. 대화창 출력 (카톡과 별개 — Claude 대답란)
 사용자에게 다음을 markdown으로 출력 (한국어, 초보자 친화):

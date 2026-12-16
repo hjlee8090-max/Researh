@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-12-16T18:06:28+09:00",
-  "snapshot_as_of": "2026-12-16T18:06:05+09:00",
+  "as_of": "2026-12-16T19:09:19+09:00",
+  "snapshot_as_of": "2026-12-16T19:09:16+09:00",
   "horizon_months": 12,
   "formula": "추정목표가 = 기준가(밸류밴드·컨센 평균, 결측 시 현재가) × (1 + 추세게이트×(테마P(호라이즌할인) + 양뉴스P(시간감쇠·확률·기반영차감)) + 음뉴스P + 섹터활발성P + 모멘텀틸트(초과수익+52주고점)) → min(컨센×1.15, 밸류천장) 캡 [v1.1 백테스트 보정]",
   "kospi_ret_60d_pct": -24.98,
@@ -9,43 +9,43 @@
       "ticker": "035720",
       "name": "카카오",
       "sector": "인터넷/AI",
-      "current_price": 29650.0,
-      "anchor_price": 50000.0,
-      "anchor_basis": "PER 밴드 중앙값 적정가 70,367 + 현재가 29,650 평균",
+      "current_price": 29750.0,
+      "anchor_price": 50100.0,
+      "anchor_basis": "PER 밴드 중앙값 적정가 70,367 + 현재가 29,750 평균",
       "consensus_rejected": null,
       "premium_pct": {
         "theme": 2.16,
-        "news": 1.11,
-        "sector": 0.61,
+        "news": 1.93,
+        "sector": 0.4,
         "momentum": 1.0,
-        "total": 4.88
+        "total": 5.49
       },
       "trend_gate": {
         "factor": 1.0,
-        "excess60_vs_kospi_pct": 12.7,
-        "pct_of_52w_high": 45.97,
+        "excess60_vs_kospi_pct": 13.0,
+        "pct_of_52w_high": 46.12,
         "ungated": {
           "theme": 2.16,
-          "news": 1.11
+          "news": 1.93
         }
       },
-      "raw_estimate": 52400.0,
+      "raw_estimate": 52800.0,
       "cap_applied": null,
-      "estimate": 52400.0,
-      "expected_return_pct": 76.7,
-      "entry_cap_price": 45900.0,
+      "estimate": 52800.0,
+      "expected_return_pct": 77.5,
+      "entry_cap_price": 46300.0,
       "entry_cap_basis": {
         "min_rr": 1.6,
         "min_rr_tier": "deep_bear",
-        "stop_frac_pct": 8.9,
-        "stop_basis": "ATR 4.4%×2≈손절 8.9%",
+        "stop_frac_pct": 8.8,
+        "stop_basis": "ATR 4.4%×2≈손절 8.8%",
         "formula": "목표가 / (1 + min_rr × 손절%)"
       },
       "in_buy_zone": true,
-      "entry_cap_gap_pct": 54.8,
+      "entry_cap_gap_pct": 55.6,
       "entry_cap_note": null,
       "entry_cap_caution": null,
-      "sector_activation": "휴면 — 자금 발자국 없음 — 다음 촉매 2027-03-31(earnings_report, D+105) 전후 재평가 · 섹터값 0.15(집중도 평소 0.87배·heat 0.089)",
+      "sector_activation": "휴면 — 자금 발자국 없음 — 다음 촉매 2027-03-31(earnings_report, D+105) 전후 재평가 · 섹터값 0.10(집중도 평소 0.91배·heat 0.142)",
       "sector_signals": {
         "group": "internet_ai_platform",
         "median_excess_60d": 8.155,
@@ -53,16 +53,16 @@
         "min_signals": 3,
         "immersion_met": false,
         "sector_value": {
-          "sector_value": 0.152,
-          "heat": 0.089,
-          "rs": 0.299,
-          "conc_ratio": 0.87,
-          "median_excess_20d": -0.52,
+          "sector_value": 0.1,
+          "heat": 0.142,
+          "rs": 0.0,
+          "conc_ratio": 0.91,
+          "median_excess_20d": -6.48,
           "members": [
             "035420",
             "035720"
           ],
-          "as_of": "2026-12-15",
+          "as_of": "2026-12-16",
           "group": "internet_ai_platform"
         }
       },
@@ -70,17 +70,17 @@
       "grade_capped_by_band": true,
       "band_freshness": {
         "metric": "PER",
-        "current_multiple": 22.53,
+        "current_multiple": 22.61,
         "band": [
           40.02,
           66.92
         ],
-        "position": -0.65,
+        "position": -0.647,
         "detached": true,
         "direction": "below",
-        "days_outside": 184,
+        "days_outside": 185,
         "reseed_required": true,
-        "note": "현재 PER 22.5가 밴드(40.0~66.9) 아래로 이탈(184거래일째) — 밴드 창(약 2.5년)이 이 종목의 현재 레짐을 설명하지 못한다. 주간 루틴 재시드 대상"
+        "note": "현재 PER 22.6가 밴드(40.0~66.9) 아래로 이탈(185거래일째) — 밴드 창(약 2.5년)이 이 종목의 현재 레짐을 설명하지 못한다. 주간 루틴 재시드 대상"
       },
       "data_layers": {
         "valuation_band": true,
@@ -104,31 +104,17 @@
         "news_parts": [
           {
             "kind": "news_global",
-            "type": "global_rate_shock",
-            "date": "2026-12-02",
-            "impact_pct": -6.0,
-            "channel": "macro",
-            "transmission": 0.25,
-            "decay": 0.84,
-            "auto_factor": 0.6,
-            "realized_since_event_pct": 7.78,
-            "contrib_pct": -0.76,
-            "note": "French and Belgian borrowing costs surge - Brussels Signal",
-            "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNN0hmQnlvU2F6WXhEYnZHeXZVSEhLTHVtQ0xuUmp4cG9LQWZZb25jMkhPX2lMcVRwWmoxVDl6N3ljc3AyZmUycVI3NDJsSGNXRXlPNmphZFFDZXFCVmdXZzBVUV9LZjg4SWJsMHFiU25reHRmVE1adnVwWFZ0M2VxVQ?oc=5"
-          },
-          {
-            "kind": "news_global",
             "type": "global_risk_off",
-            "date": "2026-12-12",
+            "date": "2026-12-03",
             "impact_pct": -4.0,
             "channel": "macro",
             "transmission": 0.25,
-            "decay": 0.96,
+            "decay": 0.86,
             "auto_factor": 0.6,
-            "realized_since_event_pct": 4.17,
-            "contrib_pct": -0.57,
-            "note": "FTSE 100 sinks as global stock market rout dashes hopes of Santa rally - This is Money",
-            "source_url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxNQ3ptQm40R05tb2VJNWpFVkRsTEZPVGNBSDVMVmRSWUhLZVFJMUhNSHNxVWtkZERrMHpwV1pVZEdOMG4zdVZlcDd5NUJvdmRORlRGZnlsemhVc2F0M2FCekFyOUtfUGpyX2pGdGdMbVcwaGkxSVc0X3BIcUFPallEbE44ZDRwM0l2NV9uTGItZ3hfdVFIR2JSSlpwNTBfZE52OWcxb05DY0VuTUtXVnlaak9NSHJtUURGaFJvY2FUSU85ZG5YcW1DRm9hWEtkY2pJOWZBOG5qWkVXc3dlaENmbHpReHUxYnkzWFJsQVVXVDYtSl8ya2tzSl9nM0hkM256aGVlZHZBOG1hclR4QkpYbEVaZw?oc=5"
+            "realized_since_event_pct": 2.67,
+            "contrib_pct": -0.51,
+            "note": "Stocks Pressured as Bitcoin Rout Spurs Risk-Off in Asset Markets - Nasdaq",
+            "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQRjZrWDdWbS1QTEhDZGF2ZWk1U1VlSjY5aXNPWmllcFdzWjJ6Vzk1Uzh2Mnk2S2lyY3dyRmtyMklpRHRuLXdPNmhBMXpsM1dHME1JOXpyQ21ISUN5cmtvQjdFTERWSHd5NTJReVU5ZnhZSVQxOGhBYlBZWVd6NjR3d1dJUnNzanREU3hPYXhxdw?oc=5"
           },
           {
             "kind": "catalyst",
@@ -156,7 +142,7 @@
           }
         ],
         "earnings_signal": "growth",
-        "ret_60d_pct": -12.28,
+        "ret_60d_pct": -11.98,
         "next_catalyst": {
           "kind": "catalyst",
           "type": "earnings_report",
@@ -174,44 +160,53 @@
         "prev_estimate": 52400.0,
         "prev_as_of": "2026-12-16T15:05:21+09:00",
         "prev_slot": "2026-12-16-15",
-        "estimate_delta_krw": 0.0,
-        "entry_cap_delta_krw": 0.0,
-        "news_pct_delta": 0.0,
-        "expected_return_delta_pct": -0.9
+        "estimate_delta_krw": 400.0,
+        "entry_cap_delta_krw": 400.0,
+        "news_pct_delta": 0.82,
+        "expected_return_delta_pct": -0.1
       },
-      "new_news_since_prev": [],
-      "news_target_line": "뉴스 반영 추정 목표 매도가 **52,400원**(+76.7%, 등급 B · ⚠밴드이탈) · 직전 대비 변동 없음 · 프리미엄 테마+2/뉴스+1/섹터+1/모멘텀+1%",
-      "entry_cap_line": "뉴스 반영 신규진입 상한가 **45,900원**(R/R≥1.6·ATR 4.4%×2≈손절 8.9% 기준) · 현재가 29,650원 🟢진입 가능(현재가가 상한가보다 54.8% 낮음)"
+      "new_news_since_prev": [
+        {
+          "kind": "news_global",
+          "type": "global_risk_off",
+          "date": "2026-12-03",
+          "contrib_pct": -0.51,
+          "note": "Stocks Pressured as Bitcoin Rout Spurs Risk-Off in Asset Markets - Nasdaq",
+          "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQRjZrWDdWbS1QTEhDZGF2ZWk1U1VlSjY5aXNPWmllcFdzWjJ6Vzk1Uzh2Mnk2S2lyY3dyRmtyMklpRHRuLXdPNmhBMXpsM1dHME1JOXpyQ21ISUN5cmtvQjdFTERWSHd5NTJReVU5ZnhZSVQxOGhBYlBZWVd6NjR3d1dJUnNzanREU3hPYXhxdw?oc=5"
+        }
+      ],
+      "news_target_line": "뉴스 반영 추정 목표 매도가 **52,800원**(+77.5%, 등급 B · ⚠밴드이탈) · 직전 리포트 대비 ▲400원 · 프리미엄 테마+2/뉴스+2/섹터+0/모멘텀+1% · 📰 원인 뉴스: global_risk_off(해외) -0.5%",
+      "entry_cap_line": "뉴스 반영 신규진입 상한가 **46,300원**(R/R≥1.6·ATR 4.4%×2≈손절 8.8% 기준) · 현재가 29,750원 🟢진입 가능(현재가가 상한가보다 55.6% 낮음) · 직전 리포트 대비 ▲400원"
     },
     {
       "ticker": "267260",
       "name": "HD현대일렉트릭",
       "sector": "전력기기",
-      "current_price": 531000.0,
-      "anchor_price": 830600.0,
-      "anchor_basis": "PER 밴드 중앙값 적정가 1,130,144(밴드 폭 3.3배 → 상단 3.0배로 캡) + 현재가 531,000 평균",
+      "current_price": 532000.0,
+      "anchor_price": 831100.0,
+      "anchor_basis": "PER 밴드 중앙값 적정가 1,130,144(밴드 폭 3.3배 → 상단 3.0배로 캡) + 현재가 532,000 평균",
       "consensus_rejected": null,
       "premium_pct": {
         "theme": 0.9,
-        "news": 1.41,
-        "sector": 4.52,
+        "news": 2.17,
+        "sector": 4.57,
         "momentum": -3.5,
-        "total": 3.33
+        "total": 4.14
       },
       "trend_gate": {
         "factor": 0.3,
-        "excess60_vs_kospi_pct": -0.86,
-        "pct_of_52w_high": 37.13,
+        "excess60_vs_kospi_pct": -0.72,
+        "pct_of_52w_high": 37.2,
         "ungated": {
           "theme": 3.0,
-          "news": 6.48
+          "news": 7.24
         }
       },
-      "raw_estimate": 858200.0,
+      "raw_estimate": 865500.0,
       "cap_applied": null,
-      "estimate": 858200.0,
-      "expected_return_pct": 61.6,
-      "entry_cap_price": 666300.0,
+      "estimate": 865500.0,
+      "expected_return_pct": 62.7,
+      "entry_cap_price": 672100.0,
       "entry_cap_basis": {
         "min_rr": 1.6,
         "min_rr_tier": "deep_bear",
@@ -220,10 +215,10 @@
         "formula": "목표가 / (1 + min_rr × 손절%)"
       },
       "in_buy_zone": true,
-      "entry_cap_gap_pct": 25.5,
+      "entry_cap_gap_pct": 26.3,
       "entry_cap_note": null,
       "entry_cap_caution": "falling knife(60일 -26%) — 추격 금지(추세 약세)",
-      "sector_activation": "부분 몰입(2/3) — 약 2~4개월 내 회복 가능성 · 섹터값 0.63(집중도 평소 1.18배·heat 0.472)",
+      "sector_activation": "부분 몰입(2/3) — 약 2~4개월 내 회복 가능성 · 섹터값 0.64(집중도 평소 1.19배·heat 0.488)",
       "sector_signals": {
         "group": "power_grid_ai",
         "median_excess_60d": -3.005,
@@ -231,18 +226,18 @@
         "min_signals": 3,
         "immersion_met": false,
         "sector_value": {
-          "sector_value": 0.631,
-          "heat": 0.472,
+          "sector_value": 0.642,
+          "heat": 0.488,
           "rs": 1.0,
-          "conc_ratio": 1.18,
-          "median_excess_20d": 27.8,
+          "conc_ratio": 1.19,
+          "median_excess_20d": 26.81,
           "members": [
             "267260",
             "010120",
             "034020",
             "015760"
           ],
-          "as_of": "2026-12-15",
+          "as_of": "2026-12-16",
           "group": "power_grid_ai"
         }
       },
@@ -250,12 +245,12 @@
       "grade_capped_by_band": false,
       "band_freshness": {
         "metric": "PER",
-        "current_multiple": 20.22,
+        "current_multiple": 20.26,
         "band": [
           21.52,
           71.89
         ],
-        "position": -0.026,
+        "position": -0.025,
         "detached": false,
         "direction": null,
         "days_outside": 0,
@@ -291,10 +286,11 @@
             "auto_factor": 0.6,
             "realized_since_event_pct": 0.0,
             "contrib_pct": 1.8,
-            "note": "한투證 \"HD현대일렉 공장 증설, 성장성 우려 완화·수주 다변화\" - 뉴스1",
-            "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1JNUNOTDhvNUtJYjNRU0FubFo2WV9SMVpuSkVNcjIwWVBrdXg2RnRlUzlBWEJBMHZ6MW5OcEpIZ19URmt4RzZVMDNTX00zVngzcUg5VXVPRkVLamNOSTE4?oc=5",
+            "note": "HD현대일렉트릭, 5919억 설비 투자…韓·美 생산 거점 육성 - 서울경제TV",
+            "source_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBBMVcxWHkxUWwtRzZGY01kRlFHbk1zMk1uTzZnLUlxWUEyRVUyLVlsUUczaXZfWm5RT2lBbm1pMzJJSllkQ0NtX3FrTm5obnh1Y0tlMVFWTm94Qzdvazk0Q194ZGU?oc=5",
             "matched_keywords": [
-              "증설"
+              "설비투자",
+              "생산거점"
             ]
           },
           {
@@ -311,20 +307,6 @@
             "matched_keywords": [
               "수주확대"
             ]
-          },
-          {
-            "kind": "news_global",
-            "type": "global_rate_shock",
-            "date": "2026-12-02",
-            "impact_pct": -6.0,
-            "channel": "macro",
-            "transmission": 0.25,
-            "decay": 0.84,
-            "auto_factor": 0.6,
-            "realized_since_event_pct": 11.27,
-            "contrib_pct": -0.76,
-            "note": "French and Belgian borrowing costs surge - Brussels Signal",
-            "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNN0hmQnlvU2F6WXhEYnZHeXZVSEhLTHVtQ0xuUmp4cG9LQWZZb25jMkhPX2lMcVRwWmoxVDl6N3ljc3AyZmUycVI3NDJsSGNXRXlPNmphZFFDZXFCVmdXZzBVUV9LZjg4SWJsMHFiU25reHRmVE1adnVwWFZ0M2VxVQ?oc=5"
           },
           {
             "kind": "catalyst",
@@ -352,7 +334,7 @@
           }
         ],
         "earnings_signal": "growth",
-        "ret_60d_pct": -25.84,
+        "ret_60d_pct": -25.7,
         "next_catalyst": {
           "kind": "catalyst",
           "type": "earnings_report",
@@ -370,44 +352,44 @@
         "prev_estimate": 856200.0,
         "prev_as_of": "2026-12-16T15:05:21+09:00",
         "prev_slot": "2026-12-16-15",
-        "estimate_delta_krw": 2000.0,
-        "entry_cap_delta_krw": 2700.0,
-        "news_pct_delta": 0.0,
-        "expected_return_delta_pct": -0.9
+        "estimate_delta_krw": 9300.0,
+        "entry_cap_delta_krw": 8500.0,
+        "news_pct_delta": 0.76,
+        "expected_return_delta_pct": 0.2
       },
       "new_news_since_prev": [],
-      "news_target_line": "뉴스 반영 추정 목표 매도가 **858,200원**(+61.6%, 등급 A) · 직전 리포트 대비 ▲2,000원 · 프리미엄 테마+1/뉴스+1/섹터+5/모멘텀-4%",
-      "entry_cap_line": "뉴스 반영 신규진입 상한가 **666,300원**(R/R≥1.6·ATR 9.0%×2≈손절 18.0% 기준) · 현재가 531,000원 🟡진입 가능 구간이나 falling knife(60일 -26%) — 추격 금지(추세 약세)(상한가보다 25.5% 낮음) · 직전 리포트 대비 ▲2,700원"
+      "news_target_line": "뉴스 반영 추정 목표 매도가 **865,500원**(+62.7%, 등급 A) · 직전 리포트 대비 ▲9,300원 · 프리미엄 테마+1/뉴스+2/섹터+5/모멘텀-4%",
+      "entry_cap_line": "뉴스 반영 신규진입 상한가 **672,100원**(R/R≥1.6·ATR 9.0%×2≈손절 18.0% 기준) · 현재가 532,000원 🟡진입 가능 구간이나 falling knife(60일 -26%) — 추격 금지(추세 약세)(상한가보다 26.3% 낮음) · 직전 리포트 대비 ▲8,500원"
     },
     {
       "ticker": "035420",
       "name": "NAVER",
       "sector": "인터넷/AI",
-      "current_price": 149100.0,
-      "anchor_price": 245300.0,
-      "anchor_basis": "PER 밴드 중앙값 적정가 341,408 + 현재가 149,100 평균",
+      "current_price": 149000.0,
+      "anchor_price": 245200.0,
+      "anchor_basis": "PER 밴드 중앙값 적정가 341,408 + 현재가 149,000 평균",
       "consensus_rejected": null,
       "premium_pct": {
         "theme": 1.04,
-        "news": -3.04,
-        "sector": 0.61,
+        "news": -2.29,
+        "sector": 0.4,
         "momentum": -3.5,
-        "total": -4.89
+        "total": -4.35
       },
       "trend_gate": {
         "factor": 0.3,
-        "excess60_vs_kospi_pct": -0.66,
-        "pct_of_52w_high": 49.05,
+        "excess60_vs_kospi_pct": -0.71,
+        "pct_of_52w_high": 49.01,
         "ungated": {
           "theme": 3.46,
-          "news": 1.12
+          "news": 1.88
         }
       },
-      "raw_estimate": 233300.0,
+      "raw_estimate": 234500.0,
       "cap_applied": null,
-      "estimate": 233300.0,
-      "expected_return_pct": 56.5,
-      "entry_cap_price": 207500.0,
+      "estimate": 234500.0,
+      "expected_return_pct": 57.4,
+      "entry_cap_price": 208600.0,
       "entry_cap_basis": {
         "min_rr": 1.6,
         "min_rr_tier": "deep_bear",
@@ -416,10 +398,10 @@
         "formula": "목표가 / (1 + min_rr × 손절%)"
       },
       "in_buy_zone": true,
-      "entry_cap_gap_pct": 39.2,
+      "entry_cap_gap_pct": 40.0,
       "entry_cap_note": null,
       "entry_cap_caution": "falling knife(60일 -26%) — 추격 금지(추세 약세)",
-      "sector_activation": "휴면 — 자금 발자국 없음 — 다음 촉매 2027-03-31(earnings_report, D+105) 전후 재평가 · 섹터값 0.15(집중도 평소 0.87배·heat 0.089)",
+      "sector_activation": "휴면 — 자금 발자국 없음 — 다음 촉매 2027-03-31(earnings_report, D+105) 전후 재평가 · 섹터값 0.10(집중도 평소 0.91배·heat 0.142)",
       "sector_signals": {
         "group": "internet_ai_platform",
         "median_excess_60d": 8.155,
@@ -427,16 +409,16 @@
         "min_signals": 3,
         "immersion_met": false,
         "sector_value": {
-          "sector_value": 0.152,
-          "heat": 0.089,
-          "rs": 0.299,
-          "conc_ratio": 0.87,
-          "median_excess_20d": -0.52,
+          "sector_value": 0.1,
+          "heat": 0.142,
+          "rs": 0.0,
+          "conc_ratio": 0.91,
+          "median_excess_20d": -6.48,
           "members": [
             "035420",
             "035720"
           ],
-          "as_of": "2026-12-15",
+          "as_of": "2026-12-16",
           "group": "internet_ai_platform"
         }
       },
@@ -444,7 +426,7 @@
       "grade_capped_by_band": true,
       "band_freshness": {
         "metric": "PER",
-        "current_multiple": 12.17,
+        "current_multiple": 12.16,
         "band": [
           16.03,
           39.71
@@ -452,9 +434,9 @@
         "position": -0.163,
         "detached": true,
         "direction": "below",
-        "days_outside": 24,
+        "days_outside": 25,
         "reseed_required": true,
-        "note": "현재 PER 12.2가 밴드(16.0~39.7) 아래로 이탈(24거래일째) — 밴드 창(약 2.5년)이 이 종목의 현재 레짐을 설명하지 못한다. 주간 루틴 재시드 대상"
+        "note": "현재 PER 12.2가 밴드(16.0~39.7) 아래로 이탈(25거래일째) — 밴드 창(약 2.5년)이 이 종목의 현재 레짐을 설명하지 못한다. 주간 루틴 재시드 대상"
       },
       "data_layers": {
         "valuation_band": true,
@@ -483,7 +465,7 @@
             "impact_pct": 4.0,
             "decay": 0.99,
             "auto_factor": 0.6,
-            "realized_since_event_pct": 0.0,
+            "realized_since_event_pct": -5.02,
             "contrib_pct": 2.37,
             "note": "SK하이닉스 | HBM4 공급 확대에도 2027년 메모리 가격과 주주환원이 관건 - 네이버 프리미엄콘텐츠",
             "source_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNMm02RGpwLVhYT1Vma0tKelZndnNEOERGSjR0QTNSNWFlZEdFMS1ZTUJRZ1hYYjhIT2RGdG1uX1RhajhnNFg5MUdPdzRpSHZDSkN0QU9hVC1URkZqX1Y3Z0xOWkhuaV9lM3c0OEI2ZWhkTlEteWF2NGhZd1ZPMHJpMXE2cDlqV2dC?oc=5",
@@ -498,7 +480,7 @@
             "impact_pct": 3.0,
             "decay": 0.99,
             "auto_factor": 0.6,
-            "realized_since_event_pct": 0.0,
+            "realized_since_event_pct": -5.02,
             "contrib_pct": 1.78,
             "note": "반도체·반도체장비 | 중국 메모리 증설 제약, AI 투자 지속성은 자금조달이 관건 - 네이버 프리미엄콘텐츠",
             "source_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNNnlzanlrQWVEQklxRlkxWUxienk3WGVEaXYtSUZsdGVyLVRaR0VHeEtwQkVuS0ctNWkyTC00b2xicktJMFRTSDZHaVo2eEhLdWo5dWlmdl9uTGdYR0NpUEV3elF3bEFBbjlkRmd0RlpxVFYxeVFlZHYyWVFiNWtrQWVKVDE1dENG?oc=5",
@@ -516,24 +498,10 @@
             "realized_since_event_pct": 0.0,
             "contrib_pct": 1.8,
             "note": "월세 세액공제 한도 1,400만 원, 가상자산 과세는 2029년으로 미뤄졌다 - 네이버페이 머니스토리",
-            "source_url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5Nb3prZlhRa0RxM1o1Y0ZjUWpHaFJIeGVlb1lOdEJDX1FfblVMMVd6SWV3Z0FXWkVMcU9XTV9wNGpQVFh6VkI1elE5T0FIVFNnOGhzX0NPRm4?oc=5",
+            "source_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE4yMTJNakliZ2VhMldIRlVheUlnYTN1UHEzUnpWYWxZQXNBUGRfajV5Z2ExR2ItMzhnQzlKWDVydlhfMllQYkdwY2NidVJucmV3QlE?oc=5",
             "matched_keywords": [
               "세액공제"
             ]
-          },
-          {
-            "kind": "news_global",
-            "type": "global_rate_shock",
-            "date": "2026-12-02",
-            "impact_pct": -6.0,
-            "channel": "macro",
-            "transmission": 0.25,
-            "decay": 0.84,
-            "auto_factor": 0.6,
-            "realized_since_event_pct": 0.98,
-            "contrib_pct": -0.76,
-            "note": "French and Belgian borrowing costs surge - Brussels Signal",
-            "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNN0hmQnlvU2F6WXhEYnZHeXZVSEhLTHVtQ0xuUmp4cG9LQWZZb25jMkhPX2lMcVRwWmoxVDl6N3ljc3AyZmUycVI3NDJsSGNXRXlPNmphZFFDZXFCVmdXZzBVUV9LZjg4SWJsMHFiU25reHRmVE1adnVwWFZ0M2VxVQ?oc=5"
           },
           {
             "kind": "catalyst",
@@ -561,7 +529,7 @@
           }
         ],
         "earnings_signal": "sharp_decline",
-        "ret_60d_pct": -25.64,
+        "ret_60d_pct": -25.69,
         "next_catalyst": {
           "kind": "catalyst",
           "type": "earnings_report",
@@ -579,44 +547,44 @@
         "prev_estimate": 232500.0,
         "prev_as_of": "2026-12-16T15:05:21+09:00",
         "prev_slot": "2026-12-16-15",
-        "estimate_delta_krw": 800.0,
-        "entry_cap_delta_krw": 1000.0,
-        "news_pct_delta": 0.0,
-        "expected_return_delta_pct": -1.2
+        "estimate_delta_krw": 2000.0,
+        "entry_cap_delta_krw": 2100.0,
+        "news_pct_delta": 0.75,
+        "expected_return_delta_pct": -0.3
       },
       "new_news_since_prev": [],
-      "news_target_line": "뉴스 반영 추정 목표 매도가 **233,300원**(+56.5%, 등급 B · ⚠밴드이탈) · 직전 리포트 대비 ▲800원 · 프리미엄 테마+1/뉴스-3/섹터+1/모멘텀-4%",
-      "entry_cap_line": "뉴스 반영 신규진입 상한가 **207,500원**(R/R≥1.6·ATR 3.9%×2≈손절 7.8% 기준) · 현재가 149,100원 🟡진입 가능 구간이나 falling knife(60일 -26%) — 추격 금지(추세 약세)(상한가보다 39.2% 낮음) · 직전 리포트 대비 ▲1,000원"
+      "news_target_line": "뉴스 반영 추정 목표 매도가 **234,500원**(+57.4%, 등급 B · ⚠밴드이탈) · 직전 리포트 대비 ▲2,000원 · 프리미엄 테마+1/뉴스-2/섹터+0/모멘텀-4%",
+      "entry_cap_line": "뉴스 반영 신규진입 상한가 **208,600원**(R/R≥1.6·ATR 3.9%×2≈손절 7.8% 기준) · 현재가 149,000원 🟡진입 가능 구간이나 falling knife(60일 -26%) — 추격 금지(추세 약세)(상한가보다 40.0% 낮음) · 직전 리포트 대비 ▲2,100원"
     },
     {
       "ticker": "028260",
       "name": "삼성물산",
       "sector": "지주/건설",
-      "current_price": 284500.0,
-      "anchor_price": 392800.0,
-      "anchor_basis": "PBR 밴드 중앙값 적정가 501,078 + 현재가 284,500 평균",
+      "current_price": 285000.0,
+      "anchor_price": 393000.0,
+      "anchor_basis": "PBR 밴드 중앙값 적정가 501,078 + 현재가 285,000 평균",
       "consensus_rejected": null,
       "premium_pct": {
         "theme": 3.52,
-        "news": 5.22,
-        "sector": 3.38,
+        "news": 5.47,
+        "sector": 3.45,
         "momentum": -2.5,
-        "total": 9.62
+        "total": 9.94
       },
       "trend_gate": {
         "factor": 0.6,
-        "excess60_vs_kospi_pct": 4.56,
-        "pct_of_52w_high": 50.35,
+        "excess60_vs_kospi_pct": 4.7,
+        "pct_of_52w_high": 50.44,
         "ungated": {
           "theme": 5.87,
-          "news": 9.21
+          "news": 9.46
         }
       },
-      "raw_estimate": 430600.0,
+      "raw_estimate": 432100.0,
       "cap_applied": null,
-      "estimate": 430600.0,
-      "expected_return_pct": 51.4,
-      "entry_cap_price": 358000.0,
+      "estimate": 432100.0,
+      "expected_return_pct": 51.6,
+      "entry_cap_price": 359300.0,
       "entry_cap_basis": {
         "min_rr": 1.6,
         "min_rr_tier": "deep_bear",
@@ -625,10 +593,10 @@
         "formula": "목표가 / (1 + min_rr × 손절%)"
       },
       "in_buy_zone": true,
-      "entry_cap_gap_pct": 25.8,
+      "entry_cap_gap_pct": 26.1,
       "entry_cap_note": null,
       "entry_cap_caution": "falling knife(60일 -20%) — 추격 금지(추세 약세)",
-      "sector_activation": "부분 몰입(1/3) — 약 2~4개월 내 회복 가능성 · 섹터값 0.35(집중도 평소 1.2배·heat 0.495)",
+      "sector_activation": "부분 몰입(1/3) — 약 2~4개월 내 회복 가능성 · 섹터값 0.36(집중도 평소 1.21배·heat 0.517)",
       "sector_signals": {
         "group": "value_up",
         "median_excess_60d": 6.72,
@@ -636,11 +604,11 @@
         "min_signals": 3,
         "immersion_met": false,
         "sector_value": {
-          "sector_value": 0.346,
-          "heat": 0.495,
+          "sector_value": 0.362,
+          "heat": 0.517,
           "rs": 0.0,
-          "conc_ratio": 1.2,
-          "median_excess_20d": -8.74,
+          "conc_ratio": 1.21,
+          "median_excess_20d": -6.68,
           "members": [
             "105560",
             "055550",
@@ -648,7 +616,7 @@
             "005490",
             "028260"
           ],
-          "as_of": "2026-12-15",
+          "as_of": "2026-12-16",
           "group": "value_up"
         }
       },
@@ -661,12 +629,12 @@
           0.53,
           1.02
         ],
-        "position": -0.184,
+        "position": -0.182,
         "detached": true,
         "direction": "below",
-        "days_outside": 48,
+        "days_outside": 49,
         "reseed_required": true,
-        "note": "현재 PBR 0.4가 밴드(0.5~1.0) 아래로 이탈(48거래일째) — 밴드 창(약 2.5년)이 이 종목의 현재 레짐을 설명하지 못한다. 주간 루틴 재시드 대상"
+        "note": "현재 PBR 0.4가 밴드(0.5~1.0) 아래로 이탈(49거래일째) — 밴드 창(약 2.5년)이 이 종목의 현재 레짐을 설명하지 못한다. 주간 루틴 재시드 대상"
       },
       "data_layers": {
         "valuation_band": true,
@@ -703,7 +671,7 @@
             "impact_pct": 3.0,
             "decay": 0.94,
             "auto_factor": 0.6,
-            "realized_since_event_pct": -5.36,
+            "realized_since_event_pct": -5.78,
             "contrib_pct": 1.7,
             "note": "SK증권 \"지주사 재평가 국면…SK·삼성물산 최선호주\" - 뉴스1",
             "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE52T29JRGVhanlaZG40Y0pqU0hhRjdrMmZUSVg4ak5DTVpqczd6bjhQMUg2OVFZRjF5cGhEOTllNk5nSGVoenhmNk91S3pxQ2tDMUlIMVNoeHJIWkhDNjFr?oc=5",
@@ -718,7 +686,7 @@
             "impact_pct": 4.0,
             "decay": 0.94,
             "auto_factor": 0.6,
-            "realized_since_event_pct": -5.36,
+            "realized_since_event_pct": -5.78,
             "contrib_pct": 2.27,
             "note": "“상속세법 개정에 지주사 주주환원 확대 기대…SK·삼성물산 주목” - Chosunbiz",
             "source_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNTWRiY3dIZl9nME92M1RDdnZTOW1Wa29VZkJ2cldmendCZnZVLW9ia0V5bUcwNVpJWW1fbWlieEIyc1Z0Vms2ZVJPT3JaSmd3OVgyckdmZlBMWGktenpQX0RoZVdnQmR0cXFYVHVWcnE5c2szWVZSeUR0Ql9lbm0wN0ZUVmstYTNM0gGcAUFVX3lxTE54LXEteGk4SkM3ekNVckNWdkpRcmZIS2RqdWtPcVBRVFBMWlJPbmx0QTh4cXpPZ3lndHNJUkg3aGoyU01jTXhSbzFqcEtZYWxGZk9UQ3VtTjF4UklFR3JlZzVFSjNWTmdVWnlYWUctNlNSdzJGb2dkRkxjekpwSzBYQU9oZGhIVjZjV0RWbEJYSVR1YktfUVNRd3BibQ?oc=5",
@@ -734,7 +702,7 @@
             "impact_pct": 6.0,
             "decay": 0.99,
             "auto_factor": 0.6,
-            "realized_since_event_pct": 0.0,
+            "realized_since_event_pct": -0.42,
             "contrib_pct": 3.56,
             "note": "흥국證 \"삼성물산, 건설·바이오 실적 호조…저평가 여전해\" - 뉴시스",
             "source_url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5KbWRJMGEwUzFKTGNDQnJNWDVxbDhzRHh0Q0Ntem8xOExDRFdhWlI0MDU4VWFaMnJCVG5ZcG1jbnQ4dzFQemtmekx5OGdlaXVRalhZeXhSU3U3b3FoLUppQkxUMzJkWms4a3ByaUgtRGJUVUhoeUVVVdIBeEFVX3lxTE5KbWRJMGEwUzFKTGNDQnJNWDVxbDhzRHh0Q0Ntem8xOExDRFdhWlI0MDU4VWFaMnJCVG5ZcG1jbnQ4dzFQemtmekx5OGdlaXVRalhZeXhSU3U3b3FoLUppQkxUMzJkWms4a3ByaUgtRGJUVUhoeUVVVQ?oc=5",
@@ -744,17 +712,17 @@
           },
           {
             "kind": "news_global",
-            "type": "global_rate_shock",
-            "date": "2026-12-02",
-            "impact_pct": -6.0,
+            "type": "global_risk_off",
+            "date": "2026-12-03",
+            "impact_pct": -4.0,
             "channel": "macro",
             "transmission": 0.25,
-            "decay": 0.84,
+            "decay": 0.86,
             "auto_factor": 0.6,
-            "realized_since_event_pct": 5.11,
-            "contrib_pct": -0.76,
-            "note": "French and Belgian borrowing costs surge - Brussels Signal",
-            "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNN0hmQnlvU2F6WXhEYnZHeXZVSEhLTHVtQ0xuUmp4cG9LQWZZb25jMkhPX2lMcVRwWmoxVDl6N3ljc3AyZmUycVI3NDJsSGNXRXlPNmphZFFDZXFCVmdXZzBVUV9LZjg4SWJsMHFiU25reHRmVE1adnVwWFZ0M2VxVQ?oc=5"
+            "realized_since_event_pct": 2.87,
+            "contrib_pct": -0.51,
+            "note": "Stocks Pressured as Bitcoin Rout Spurs Risk-Off in Asset Markets - Nasdaq",
+            "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQRjZrWDdWbS1QTEhDZGF2ZWk1U1VlSjY5aXNPWmllcFdzWjJ6Vzk1Uzh2Mnk2S2lyY3dyRmtyMklpRHRuLXdPNmhBMXpsM1dHME1JOXpyQ21ISUN5cmtvQjdFTERWSHd5NTJReVU5ZnhZSVQxOGhBYlBZWVd6NjR3d1dJUnNzanREU3hPYXhxdw?oc=5"
           },
           {
             "kind": "catalyst",
@@ -782,7 +750,7 @@
           }
         ],
         "earnings_signal": "growth",
-        "ret_60d_pct": -20.42,
+        "ret_60d_pct": -20.28,
         "next_catalyst": {
           "kind": "catalyst",
           "type": "earnings_report",
@@ -800,44 +768,53 @@
         "prev_estimate": 430000.0,
         "prev_as_of": "2026-12-16T15:05:21+09:00",
         "prev_slot": "2026-12-16-15",
-        "estimate_delta_krw": 600.0,
-        "entry_cap_delta_krw": 700.0,
-        "news_pct_delta": 0.0,
-        "expected_return_delta_pct": -0.3
+        "estimate_delta_krw": 2100.0,
+        "entry_cap_delta_krw": 2000.0,
+        "news_pct_delta": 0.25,
+        "expected_return_delta_pct": -0.1
       },
-      "new_news_since_prev": [],
-      "news_target_line": "뉴스 반영 추정 목표 매도가 **430,600원**(+51.4%, 등급 B · ⚠밴드이탈) · 직전 리포트 대비 ▲600원 · 프리미엄 테마+4/뉴스+5/섹터+3/모멘텀-2%",
-      "entry_cap_line": "뉴스 반영 신규진입 상한가 **358,000원**(R/R≥1.6·ATR 6.3%×2≈손절 12.7% 기준) · 현재가 284,500원 🟡진입 가능 구간이나 falling knife(60일 -20%) — 추격 금지(추세 약세)(상한가보다 25.8% 낮음) · 직전 리포트 대비 ▲700원"
+      "new_news_since_prev": [
+        {
+          "kind": "news_global",
+          "type": "global_risk_off",
+          "date": "2026-12-03",
+          "contrib_pct": -0.51,
+          "note": "Stocks Pressured as Bitcoin Rout Spurs Risk-Off in Asset Markets - Nasdaq",
+          "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQRjZrWDdWbS1QTEhDZGF2ZWk1U1VlSjY5aXNPWmllcFdzWjJ6Vzk1Uzh2Mnk2S2lyY3dyRmtyMklpRHRuLXdPNmhBMXpsM1dHME1JOXpyQ21ISUN5cmtvQjdFTERWSHd5NTJReVU5ZnhZSVQxOGhBYlBZWVd6NjR3d1dJUnNzanREU3hPYXhxdw?oc=5"
+        }
+      ],
+      "news_target_line": "뉴스 반영 추정 목표 매도가 **432,100원**(+51.6%, 등급 B · ⚠밴드이탈) · 직전 리포트 대비 ▲2,100원 · 프리미엄 테마+4/뉴스+5/섹터+3/모멘텀-2% · 📰 원인 뉴스: global_risk_off(해외) -0.5%",
+      "entry_cap_line": "뉴스 반영 신규진입 상한가 **359,300원**(R/R≥1.6·ATR 6.3%×2≈손절 12.7% 기준) · 현재가 285,000원 🟡진입 가능 구간이나 falling knife(60일 -20%) — 추격 금지(추세 약세)(상한가보다 26.1% 낮음) · 직전 리포트 대비 ▲2,000원"
     },
     {
       "ticker": "079550",
       "name": "LIG넥스원(LIG D&A)",
       "sector": "방산",
-      "current_price": 401000.0,
-      "anchor_price": 600800.0,
-      "anchor_basis": "PER 밴드 중앙값 적정가 800,544(밴드 폭 3.2배 → 상단 3.0배로 캡) + 현재가 401,000 평균",
+      "current_price": 401500.0,
+      "anchor_price": 601000.0,
+      "anchor_basis": "PER 밴드 중앙값 적정가 800,544(밴드 폭 3.2배 → 상단 3.0배로 캡) + 현재가 401,500 평균",
       "consensus_rejected": null,
       "premium_pct": {
         "theme": 0.94,
         "news": -4.07,
-        "sector": 3.28,
+        "sector": 2.97,
         "momentum": -1.5,
-        "total": -1.35
+        "total": -1.66
       },
       "trend_gate": {
         "factor": 0.3,
-        "excess60_vs_kospi_pct": -18.62,
-        "pct_of_52w_high": 35.87,
+        "excess60_vs_kospi_pct": -18.55,
+        "pct_of_52w_high": 35.91,
         "ungated": {
           "theme": 3.15,
           "news": -4.07
         }
       },
-      "raw_estimate": 592700.0,
+      "raw_estimate": 591000.0,
       "cap_applied": null,
-      "estimate": 592700.0,
-      "expected_return_pct": 47.8,
-      "entry_cap_price": 483700.0,
+      "estimate": 591000.0,
+      "expected_return_pct": 47.2,
+      "entry_cap_price": 482300.0,
       "entry_cap_basis": {
         "min_rr": 1.6,
         "min_rr_tier": "deep_bear",
@@ -846,10 +823,10 @@
         "formula": "목표가 / (1 + min_rr × 손절%)"
       },
       "in_buy_zone": true,
-      "entry_cap_gap_pct": 20.6,
+      "entry_cap_gap_pct": 20.1,
       "entry_cap_note": null,
       "entry_cap_caution": "falling knife(60일 -44%) — 추격 금지(추세 약세)",
-      "sector_activation": "부분 몰입(2/3) — 약 2~4개월 내 회복 가능성 · 섹터값 0.32(집중도 평소 0.86배·heat 0.074)",
+      "sector_activation": "부분 몰입(2/3) — 약 2~4개월 내 회복 가능성 · 섹터값 0.24(집중도 평소 0.86배·heat 0.076)",
       "sector_signals": {
         "group": "defense_export",
         "median_excess_60d": -16.17,
@@ -857,17 +834,17 @@
         "min_signals": 3,
         "immersion_met": false,
         "sector_value": {
-          "sector_value": 0.32,
-          "heat": 0.074,
-          "rs": 0.892,
+          "sector_value": 0.243,
+          "heat": 0.076,
+          "rs": 0.633,
           "conc_ratio": 0.86,
-          "median_excess_20d": 8.39,
+          "median_excess_20d": 4.5,
           "members": [
             "012450",
             "064350",
             "079550"
           ],
-          "as_of": "2026-12-15",
+          "as_of": "2026-12-16",
           "group": "defense_export"
         }
       },
@@ -875,7 +852,7 @@
       "grade_capped_by_band": false,
       "band_freshness": {
         "metric": "PER",
-        "current_multiple": 24.58,
+        "current_multiple": 24.62,
         "band": [
           24.54,
           77.4
@@ -933,7 +910,7 @@
           }
         ],
         "earnings_signal": "sharp_decline",
-        "ret_60d_pct": -43.6,
+        "ret_60d_pct": -43.53,
         "next_catalyst": {
           "kind": "catalyst",
           "type": "earnings_report",
@@ -951,14 +928,14 @@
         "prev_estimate": 591400.0,
         "prev_as_of": "2026-12-16T15:05:21+09:00",
         "prev_slot": "2026-12-16-15",
-        "estimate_delta_krw": 1300.0,
-        "entry_cap_delta_krw": 1700.0,
+        "estimate_delta_krw": -400.0,
+        "entry_cap_delta_krw": 300.0,
         "news_pct_delta": 0.0,
-        "expected_return_delta_pct": -0.6
+        "expected_return_delta_pct": -1.2
       },
       "new_news_since_prev": [],
-      "news_target_line": "뉴스 반영 추정 목표 매도가 **592,700원**(+47.8%, 등급 A) · 직전 리포트 대비 ▲1,300원 · 프리미엄 테마+1/뉴스-4/섹터+3/모멘텀-2%",
-      "entry_cap_line": "뉴스 반영 신규진입 상한가 **483,700원**(R/R≥1.6·ATR 7.0%×2≈손절 14.1% 기준) · 현재가 401,000원 🟡진입 가능 구간이나 falling knife(60일 -44%) — 추격 금지(추세 약세)(상한가보다 20.6% 낮음) · 직전 리포트 대비 ▲1,700원"
+      "news_target_line": "뉴스 반영 추정 목표 매도가 **591,000원**(+47.2%, 등급 A) · 직전 리포트 대비 ▼400원 · 프리미엄 테마+1/뉴스-4/섹터+3/모멘텀-2%",
+      "entry_cap_line": "뉴스 반영 신규진입 상한가 **482,300원**(R/R≥1.6·ATR 7.0%×2≈손절 14.1% 기준) · 현재가 401,500원 🟡진입 가능 구간이나 falling knife(60일 -44%) — 추격 금지(추세 약세)(상한가보다 20.1% 낮음) · 직전 리포트 대비 ▲300원"
     },
     {
       "ticker": "012450",
@@ -970,10 +947,10 @@
       "consensus_rejected": null,
       "premium_pct": {
         "theme": 0.94,
-        "news": -3.47,
-        "sector": 3.28,
+        "news": -2.71,
+        "sector": 2.97,
         "momentum": -1.5,
-        "total": -0.75
+        "total": -0.3
       },
       "trend_gate": {
         "factor": 0.3,
@@ -981,14 +958,14 @@
         "pct_of_52w_high": 39.76,
         "ungated": {
           "theme": 3.15,
-          "news": -0.3
+          "news": 0.46
         }
       },
-      "raw_estimate": 951000.0,
+      "raw_estimate": 955400.0,
       "cap_applied": null,
-      "estimate": 951000.0,
-      "expected_return_pct": 44.5,
-      "entry_cap_price": 806500.0,
+      "estimate": 955400.0,
+      "expected_return_pct": 45.2,
+      "entry_cap_price": 810200.0,
       "entry_cap_basis": {
         "min_rr": 1.6,
         "min_rr_tier": "deep_bear",
@@ -997,10 +974,10 @@
         "formula": "목표가 / (1 + min_rr × 손절%)"
       },
       "in_buy_zone": true,
-      "entry_cap_gap_pct": 22.6,
+      "entry_cap_gap_pct": 23.1,
       "entry_cap_note": null,
       "entry_cap_caution": "falling knife(60일 -40%) — 추격 금지(추세 약세)",
-      "sector_activation": "부분 몰입(2/3) — 약 2~4개월 내 회복 가능성 · 섹터값 0.32(집중도 평소 0.86배·heat 0.074)",
+      "sector_activation": "부분 몰입(2/3) — 약 2~4개월 내 회복 가능성 · 섹터값 0.24(집중도 평소 0.86배·heat 0.076)",
       "sector_signals": {
         "group": "defense_export",
         "median_excess_60d": -16.17,
@@ -1008,17 +985,17 @@
         "min_signals": 3,
         "immersion_met": false,
         "sector_value": {
-          "sector_value": 0.32,
-          "heat": 0.074,
-          "rs": 0.892,
+          "sector_value": 0.243,
+          "heat": 0.076,
+          "rs": 0.633,
           "conc_ratio": 0.86,
-          "median_excess_20d": 8.39,
+          "median_excess_20d": 4.5,
           "members": [
             "012450",
             "064350",
             "079550"
           ],
-          "as_of": "2026-12-15",
+          "as_of": "2026-12-16",
           "group": "defense_export"
         }
       },
@@ -1065,27 +1042,13 @@
             "impact_pct": 8.0,
             "decay": 0.94,
             "auto_factor": 0.6,
-            "realized_since_event_pct": -3.32,
+            "realized_since_event_pct": -6.31,
             "contrib_pct": 4.53,
             "note": "[현장취재] 한화에어로스페이스, 노르웨이 물자청 K9자주포 시뮬레이터 공급 계약체결 - 디펜스투데이",
             "source_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE94T2wzeExBMG12TEd2RDhvUGZKOU5qNTlPbzBvVW9EbUpkcUhST2lVZGVsa18yZm1FaXRTcHRmVWhQb1BWZE9vNlZRMmRqNDBKdGd0ZUxyX2lrY1lGZlAtcmtOQUVSZjRZNlFvdVlB?oc=5",
             "matched_keywords": [
               "공급계약"
             ]
-          },
-          {
-            "kind": "news_global",
-            "type": "global_rate_shock",
-            "date": "2026-12-02",
-            "impact_pct": -6.0,
-            "channel": "macro",
-            "transmission": 0.25,
-            "decay": 0.84,
-            "auto_factor": 0.6,
-            "realized_since_event_pct": 3.88,
-            "contrib_pct": -0.76,
-            "note": "French and Belgian borrowing costs surge - Brussels Signal",
-            "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNN0hmQnlvU2F6WXhEYnZHeXZVSEhLTHVtQ0xuUmp4cG9LQWZZb25jMkhPX2lMcVRwWmoxVDl6N3ljc3AyZmUycVI3NDJsSGNXRXlPNmphZFFDZXFCVmdXZzBVUV9LZjg4SWJsMHFiU25reHRmVE1adnVwWFZ0M2VxVQ?oc=5"
           },
           {
             "kind": "catalyst",
@@ -1131,56 +1094,56 @@
         "prev_estimate": 949100.0,
         "prev_as_of": "2026-12-16T15:05:21+09:00",
         "prev_slot": "2026-12-16-15",
-        "estimate_delta_krw": 1900.0,
-        "entry_cap_delta_krw": 2500.0,
-        "news_pct_delta": 0.0,
-        "expected_return_delta_pct": -0.6
+        "estimate_delta_krw": 6300.0,
+        "entry_cap_delta_krw": 6200.0,
+        "news_pct_delta": 0.76,
+        "expected_return_delta_pct": 0.1
       },
       "new_news_since_prev": [],
-      "news_target_line": "뉴스 반영 추정 목표 매도가 **951,000원**(+44.5%, 등급 A) · 직전 리포트 대비 ▲1,900원 · 프리미엄 테마+1/뉴스-3/섹터+3/모멘텀-2%",
-      "entry_cap_line": "뉴스 반영 신규진입 상한가 **806,500원**(R/R≥1.6·ATR 5.6%×2≈손절 11.2% 기준) · 현재가 658,000원 🟡진입 가능 구간이나 falling knife(60일 -40%) — 추격 금지(추세 약세)(상한가보다 22.6% 낮음) · 직전 리포트 대비 ▲2,500원"
+      "news_target_line": "뉴스 반영 추정 목표 매도가 **955,400원**(+45.2%, 등급 A) · 직전 리포트 대비 ▲6,300원 · 프리미엄 테마+1/뉴스-3/섹터+3/모멘텀-2%",
+      "entry_cap_line": "뉴스 반영 신규진입 상한가 **810,200원**(R/R≥1.6·ATR 5.6%×2≈손절 11.2% 기준) · 현재가 658,000원 🟡진입 가능 구간이나 falling knife(60일 -40%) — 추격 금지(추세 약세)(상한가보다 23.1% 낮음) · 직전 리포트 대비 ▲6,200원"
     },
     {
       "ticker": "005380",
       "name": "현대차",
       "sector": "자동차",
-      "current_price": 266000.0,
-      "anchor_price": 338600.0,
-      "anchor_basis": "PBR 밴드 중앙값 적정가 411,113 + 현재가 266,000 평균",
+      "current_price": 266500.0,
+      "anchor_price": 338800.0,
+      "anchor_basis": "PBR 밴드 중앙값 적정가 411,113 + 현재가 266,500 평균",
       "consensus_rejected": null,
       "premium_pct": {
         "theme": 1.6,
-        "news": -3.49,
-        "sector": 6.08,
+        "news": -0.14,
+        "sector": 6.05,
         "momentum": -3.5,
-        "total": 0.69
+        "total": 4.01
       },
       "trend_gate": {
         "factor": 0.3,
-        "excess60_vs_kospi_pct": -2.04,
-        "pct_of_52w_high": 33.97,
+        "excess60_vs_kospi_pct": -1.91,
+        "pct_of_52w_high": 34.04,
         "ungated": {
           "theme": 5.35,
-          "news": 1.75
+          "news": 6.1
         }
       },
-      "raw_estimate": 340900.0,
+      "raw_estimate": 352400.0,
       "cap_applied": null,
-      "estimate": 340900.0,
-      "expected_return_pct": 28.2,
-      "entry_cap_price": 297300.0,
+      "estimate": 352400.0,
+      "expected_return_pct": 32.2,
+      "entry_cap_price": 307400.0,
       "entry_cap_basis": {
         "min_rr": 1.6,
         "min_rr_tier": "deep_bear",
-        "stop_frac_pct": 9.2,
-        "stop_basis": "ATR 4.6%×2≈손절 9.2%",
+        "stop_frac_pct": 9.1,
+        "stop_basis": "ATR 4.6%×2≈손절 9.1%",
         "formula": "목표가 / (1 + min_rr × 손절%)"
       },
       "in_buy_zone": true,
-      "entry_cap_gap_pct": 11.8,
+      "entry_cap_gap_pct": 15.3,
       "entry_cap_note": null,
       "entry_cap_caution": "falling knife(60일 -27%) — 추격 금지(추세 약세)",
-      "sector_activation": "몰입 신호 충족 — 약 1~2개월 내 본격화 추정 · 섹터값 0.72(집중도 평소 1.28배·heat 0.6)",
+      "sector_activation": "몰입 신호 충족 — 약 1~2개월 내 본격화 추정 · 섹터값 0.71(집중도 평소 1.3배·heat 0.63)",
       "sector_signals": {
         "group": "humanoid_robotics",
         "median_excess_60d": 7.88,
@@ -1188,18 +1151,18 @@
         "min_signals": 3,
         "immersion_met": true,
         "sector_value": {
-          "sector_value": 0.72,
-          "heat": 0.6,
-          "rs": 1.0,
-          "conc_ratio": 1.28,
-          "median_excess_20d": 20.38,
+          "sector_value": 0.713,
+          "heat": 0.63,
+          "rs": 0.907,
+          "conc_ratio": 1.3,
+          "median_excess_20d": 8.6,
           "members": [
             "005380",
             "000270",
             "454910",
             "277810"
           ],
-          "as_of": "2026-12-15",
+          "as_of": "2026-12-16",
           "group": "humanoid_robotics"
         }
       },
@@ -1212,7 +1175,7 @@
           0.46,
           1.31
         ],
-        "position": 0.132,
+        "position": 0.134,
         "detached": false,
         "direction": null,
         "days_outside": 0,
@@ -1254,8 +1217,8 @@
             "impact_pct": -3.0,
             "decay": 0.99,
             "auto_factor": 0.6,
-            "realized_since_event_pct": 0.0,
-            "contrib_pct": -1.78,
+            "realized_since_event_pct": -1.71,
+            "contrib_pct": -0.07,
             "note": "[단독] 현대차 노조, 사내 방송국 '타격' 투쟁…노사 갈등 격화 - 한국경제",
             "source_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB4ZEtaNHQtRzlIYmwzUkRCYVFjRVV1dWJLR3ZtdmxfV0M2a01pYWpYbDV3UE5UUjVyT1U5cWlMTU5rQUFwUGhBNkdaeEFadFBySFhvNHJJM3Fvdw?oc=5",
             "matched_keywords": [
@@ -1269,7 +1232,7 @@
             "impact_pct": 2.0,
             "decay": 0.97,
             "auto_factor": 0.6,
-            "realized_since_event_pct": -0.94,
+            "realized_since_event_pct": -2.62,
             "contrib_pct": 1.16,
             "note": "EU 의회 ‘유럽산’ 차 부품 잠정 합의... 체코 현대차·슬로바키아 기아 숨통 - 글로벌이코노믹",
             "source_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQbWVTVWs0ZjdkOXoxR1hxZzhwWjNLbFp6QnowUUhhcUMwbE9HQTJyUnF1SmVBdFFPRFRwNTZsNFFJdmRMNXpSb1JPcWRLRThzX2NHU2xsaTFpeW54VTF1dVZWOV9WdkhKSWNTMmozaEFQeUR1V3paY3pGTGhxR042WVBn?oc=5",
@@ -1284,8 +1247,8 @@
             "impact_pct": 3.0,
             "decay": 0.98,
             "auto_factor": 0.6,
-            "realized_since_event_pct": 1.44,
-            "contrib_pct": 0.32,
+            "realized_since_event_pct": -0.25,
+            "contrib_pct": 1.76,
             "note": "현대차·기아, 전기차 구매 부담 낮춘다…국내 생산세액공제 맞춰 지원책 모색 - 전남일보|진일보",
             "source_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBuRFUwU2MtVjBGV3BrM0tjQ0RuQWVXRnVLbGNqSlVVT1JHZmVIZlFub25oLUV0WXZVemtrQlp6MVJXMU1PZ0h5ZjVmYVo3MFVLTzFrSWY3dUxwNTRVallkSmptTlVqWkZ3eExYSmtZZw?oc=5",
             "matched_keywords": [
@@ -1300,7 +1263,7 @@
             "impact_pct": -4.0,
             "decay": 0.93,
             "auto_factor": 0.6,
-            "realized_since_event_pct": 3.48,
+            "realized_since_event_pct": 1.84,
             "contrib_pct": -2.24,
             "note": "[단독] 현대차그룹, 협력사 대미관세 보전…\"車산업 생태계 뿌리 지켜야\" - 한국경제",
             "source_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBzbnY3emFjcXM3aTNmVVlPSnA4cUdQbFVNdTF2NDdJYUl1T0pGOGZJUjVBRWQzSmdXRmxrMVRRN2xsRGlWMlpMQVh4ZnNQdlBub1ZXdThoVWNPQQ?oc=5",
@@ -1315,7 +1278,7 @@
             "impact_pct": 6.0,
             "decay": 0.99,
             "auto_factor": 0.6,
-            "realized_since_event_pct": 0.0,
+            "realized_since_event_pct": -1.71,
             "contrib_pct": 3.56,
             "note": "현대차, 튀르키예 공장서 신형 바이욘 양산 돌입…유연 생산체제로 中 저가 공세 돌파 - 더구루",
             "source_url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBWN3YzX3h6aGhVb3hwejNFa0RpdUdPSzBrZ0FGVk9ad0dnWVE0YTVOaEx2cjN2cmxvTXhJdmNaS19MM2gwVURic3RXVWw2aEJoRktPU3lJYi12aS1JZHVhU0JGUQ?oc=5",
@@ -1325,31 +1288,17 @@
           },
           {
             "kind": "news_global",
-            "type": "global_rate_shock",
-            "date": "2026-12-02",
-            "impact_pct": -6.0,
+            "type": "global_risk_off",
+            "date": "2026-12-03",
+            "impact_pct": -4.0,
             "channel": "macro",
             "transmission": 0.25,
-            "decay": 0.84,
+            "decay": 0.86,
             "auto_factor": 0.6,
-            "realized_since_event_pct": 5.6,
-            "contrib_pct": -0.76,
-            "note": "French and Belgian borrowing costs surge - Brussels Signal",
-            "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNN0hmQnlvU2F6WXhEYnZHeXZVSEhLTHVtQ0xuUmp4cG9LQWZZb25jMkhPX2lMcVRwWmoxVDl6N3ljc3AyZmUycVI3NDJsSGNXRXlPNmphZFFDZXFCVmdXZzBVUV9LZjg4SWJsMHFiU25reHRmVE1adnVwWFZ0M2VxVQ?oc=5"
-          },
-          {
-            "kind": "news_global",
-            "type": "global_tariff_trade",
-            "date": "2026-12-15",
-            "impact_pct": -4.0,
-            "channel": "policy",
-            "transmission": 0.4,
-            "decay": 0.99,
-            "auto_factor": 0.6,
-            "realized_since_event_pct": 0.0,
-            "contrib_pct": -0.95,
-            "note": "Korean trade minister seeks talks on possible US tariff hikes - Chosunbiz",
-            "source_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1RQlA2c2JSSVNnR1JCNUFUYUNpNFpPcm05anlCQi01Y29nLWNpX1BlTnVTQnVTeHJZQ0FFRUc5eDQzRWg1dTI0UUxIV2xETmRScmFrT0MyU2MzRE1LVlR3VHh5NG1keXIwUkJpNHA1NDFpYjZwQzNWMUtSOUk1cU3SAZMBQVVfeXFMTThLSGxURkN0THRHSVI5blBOd0JUWlo2MzFPRkFwWG5zYmVBelZMeTBqUVJPai1RVTZxVFh4UjBGS2c0RXQxbVN5QVpDWWROcDh1WlE2WWxFOE5rd185cGd2alRMQVNwMkRnYlhDMmJweGJfaG9GVTBiOXpUQVBWeTR6V3N2clhRNEpVZTZQbWRPeV9J?oc=5"
+            "realized_since_event_pct": 3.83,
+            "contrib_pct": -0.51,
+            "note": "Stocks Pressured as Bitcoin Rout Spurs Risk-Off in Asset Markets - Nasdaq",
+            "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQRjZrWDdWbS1QTEhDZGF2ZWk1U1VlSjY5aXNPWmllcFdzWjJ6Vzk1Uzh2Mnk2S2lyY3dyRmtyMklpRHRuLXdPNmhBMXpsM1dHME1JOXpyQ21ISUN5cmtvQjdFTERWSHd5NTJReVU5ZnhZSVQxOGhBYlBZWVd6NjR3d1dJUnNzanREU3hPYXhxdw?oc=5"
           },
           {
             "kind": "catalyst",
@@ -1377,7 +1326,7 @@
           }
         ],
         "earnings_signal": "growth",
-        "ret_60d_pct": -27.02,
+        "ret_60d_pct": -26.89,
         "next_catalyst": {
           "kind": "catalyst",
           "type": "earnings_report",
@@ -1395,14 +1344,39 @@
         "prev_estimate": 340400.0,
         "prev_as_of": "2026-12-16T15:05:21+09:00",
         "prev_slot": "2026-12-16-15",
-        "estimate_delta_krw": 500.0,
-        "entry_cap_delta_krw": 600.0,
-        "news_pct_delta": 0.0,
-        "expected_return_delta_pct": -0.3
+        "estimate_delta_krw": 12000.0,
+        "entry_cap_delta_krw": 10700.0,
+        "news_pct_delta": 3.35,
+        "expected_return_delta_pct": 3.7
       },
-      "new_news_since_prev": [],
-      "news_target_line": "뉴스 반영 추정 목표 매도가 **340,900원**(+28.2%, 등급 A) · 직전 리포트 대비 ▲500원 · 프리미엄 테마+2/뉴스-3/섹터+6/모멘텀-4%",
-      "entry_cap_line": "뉴스 반영 신규진입 상한가 **297,300원**(R/R≥1.6·ATR 4.6%×2≈손절 9.2% 기준) · 현재가 266,000원 🟡진입 가능 구간이나 falling knife(60일 -27%) — 추격 금지(추세 약세)(상한가보다 11.8% 낮음) · 직전 리포트 대비 ▲600원"
+      "new_news_since_prev": [
+        {
+          "kind": "news_auto",
+          "type": "labor_dispute",
+          "date": "2026-12-15",
+          "contrib_pct": -0.07,
+          "note": "[단독] 현대차 노조, 사내 방송국 '타격' 투쟁…노사 갈등 격화 - 한국경제",
+          "source_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB4ZEtaNHQtRzlIYmwzUkRCYVFjRVV1dWJLR3ZtdmxfV0M2a01pYWpYbDV3UE5UUjVyT1U5cWlMTU5rQUFwUGhBNkdaeEFadFBySFhvNHJJM3Fvdw?oc=5"
+        },
+        {
+          "kind": "news_auto",
+          "type": "policy_support",
+          "date": "2026-12-14",
+          "contrib_pct": 1.76,
+          "note": "현대차·기아, 전기차 구매 부담 낮춘다…국내 생산세액공제 맞춰 지원책 모색 - 전남일보|진일보",
+          "source_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBuRFUwU2MtVjBGV3BrM0tjQ0RuQWVXRnVLbGNqSlVVT1JHZmVIZlFub25oLUV0WXZVemtrQlp6MVJXMU1PZ0h5ZjVmYVo3MFVLTzFrSWY3dUxwNTRVallkSmptTlVqWkZ3eExYSmtZZw?oc=5"
+        },
+        {
+          "kind": "news_global",
+          "type": "global_risk_off",
+          "date": "2026-12-03",
+          "contrib_pct": -0.51,
+          "note": "Stocks Pressured as Bitcoin Rout Spurs Risk-Off in Asset Markets - Nasdaq",
+          "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQRjZrWDdWbS1QTEhDZGF2ZWk1U1VlSjY5aXNPWmllcFdzWjJ6Vzk1Uzh2Mnk2S2lyY3dyRmtyMklpRHRuLXdPNmhBMXpsM1dHME1JOXpyQ21ISUN5cmtvQjdFTERWSHd5NTJReVU5ZnhZSVQxOGhBYlBZWVd6NjR3d1dJUnNzanREU3hPYXhxdw?oc=5"
+        }
+      ],
+      "news_target_line": "뉴스 반영 추정 목표 매도가 **352,400원**(+32.2%, 등급 A) · 직전 리포트 대비 ▲12,000원 · 프리미엄 테마+2/뉴스-0/섹터+6/모멘텀-4% · 📰 원인 뉴스: policy_support(자동) +1.8%; global_risk_off(해외) -0.5%",
+      "entry_cap_line": "뉴스 반영 신규진입 상한가 **307,400원**(R/R≥1.6·ATR 4.6%×2≈손절 9.1% 기준) · 현재가 266,500원 🟡진입 가능 구간이나 falling knife(60일 -27%) — 추격 금지(추세 약세)(상한가보다 15.3% 낮음) · 직전 리포트 대비 ▲10,700원"
     },
     {
       "ticker": "105560",
@@ -1414,10 +1388,10 @@
       "consensus_rejected": null,
       "premium_pct": {
         "theme": 2.94,
-        "news": 6.05,
-        "sector": 3.38,
+        "news": 4.73,
+        "sector": 3.45,
         "momentum": -2.5,
-        "total": 9.87
+        "total": 8.62
       },
       "trend_gate": {
         "factor": 0.6,
@@ -1425,14 +1399,14 @@
         "pct_of_52w_high": 69.77,
         "ungated": {
           "theme": 4.9,
-          "news": 10.09
+          "news": 7.88
         }
       },
-      "raw_estimate": 172300.0,
+      "raw_estimate": 170400.0,
       "cap_applied": null,
-      "estimate": 172300.0,
-      "expected_return_pct": 27.0,
-      "entry_cap_price": 151500.0,
+      "estimate": 170400.0,
+      "expected_return_pct": 25.6,
+      "entry_cap_price": 149800.0,
       "entry_cap_basis": {
         "min_rr": 1.6,
         "min_rr_tier": "deep_bear",
@@ -1441,10 +1415,10 @@
         "formula": "목표가 / (1 + min_rr × 손절%)"
       },
       "in_buy_zone": true,
-      "entry_cap_gap_pct": 11.6,
+      "entry_cap_gap_pct": 10.4,
       "entry_cap_note": null,
       "entry_cap_caution": "falling knife(60일 -24%) — 추격 금지(추세 약세)",
-      "sector_activation": "부분 몰입(1/3) — 약 2~4개월 내 회복 가능성 · 섹터값 0.35(집중도 평소 1.2배·heat 0.495)",
+      "sector_activation": "부분 몰입(1/3) — 약 2~4개월 내 회복 가능성 · 섹터값 0.36(집중도 평소 1.21배·heat 0.517)",
       "sector_signals": {
         "group": "value_up",
         "median_excess_60d": 6.72,
@@ -1452,11 +1426,11 @@
         "min_signals": 3,
         "immersion_met": false,
         "sector_value": {
-          "sector_value": 0.346,
-          "heat": 0.495,
+          "sector_value": 0.362,
+          "heat": 0.517,
           "rs": 0.0,
-          "conc_ratio": 1.2,
-          "median_excess_20d": -8.74,
+          "conc_ratio": 1.21,
+          "median_excess_20d": -6.68,
           "members": [
             "105560",
             "055550",
@@ -1464,7 +1438,7 @@
             "005490",
             "028260"
           ],
-          "as_of": "2026-12-15",
+          "as_of": "2026-12-16",
           "group": "value_up"
         }
       },
@@ -1506,28 +1480,13 @@
         "news_parts": [
           {
             "kind": "news_auto",
-            "type": "analyst_target_upgrade",
-            "date": "2026-12-14",
-            "impact_pct": 3.0,
-            "decay": 0.98,
-            "auto_factor": 0.6,
-            "realized_since_event_pct": -4.57,
-            "contrib_pct": 1.76,
-            "note": "연준의 매파 변신에 은행주 흔들…KB금융·우리금융 저평가 매력은? - 핀포인트뉴스",
-            "source_url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5zUHVHSHcxcDV4MmZyVW93YVJMbE5SaWF5bzBkd0NUcHBrRl9iMS10N3NzYms5eUJCZzA0ZUZxS2k3UGV3TWtrMmlDMXp1Z3FkeGRiX0RnTDBwaTFvWXdsVXBjb0VtdDNmYWxqVTUwaTNIeTTSAXdBVV95cUxQS3BXQnFhZDIxVlVaaEF6LTktOGlZcnB5UXl2VXEtRHFnVjA3RXBaUVRVc1ZZT19GYUhrOEt1WmdBZWItS2ZzWGVORGUzNUgtTXBORDhxTXd3RGp1UFVWeHp4LURuc0F6Q3RSaS1VcHl6MGRVSE1sQQ?oc=5",
-            "matched_keywords": [
-              "저평가매력"
-            ]
-          },
-          {
-            "kind": "news_auto",
             "type": "buyback_cancellation",
             "date": "2026-12-15",
             "impact_pct": 4.0,
             "decay": 0.99,
             "auto_factor": 0.6,
-            "realized_since_event_pct": 0.0,
-            "contrib_pct": 2.37,
+            "realized_since_event_pct": 0.45,
+            "contrib_pct": 1.92,
             "note": "\"KB금융, 악재 대부분은 단기 이슈…내년 주주환원 기대\"-NH - 머니투데이",
             "source_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBTbFZldWxaQ2YzX3E3MjFpSUxZdTVRT2pyY1pzc2QwcXVDb3hSZTBpdXJFQ1ZjWURMbXRmUjI3VS1aVUFoZEZnanlwVUhaSXBrUnZfYU9zbXdYRi1OWGJkUTVtUVJUX0pU0gFuQVVfeXFMTUVoTU42U3QwTHMxWnkzLXRtSC1wbGJNYWw3QWlWbEcybUlLb1ZQNmRDUmJUa3BwazdIeW9IUi1faU9YUTRrZmFWQWdvWllMSDF2RW5jblBleEpNREJXY1kxRm96Zjd0dm9pYVV3alE?oc=5",
             "matched_keywords": [
@@ -1541,7 +1500,7 @@
             "impact_pct": 6.0,
             "decay": 0.98,
             "auto_factor": 0.6,
-            "realized_since_event_pct": -4.57,
+            "realized_since_event_pct": -4.18,
             "contrib_pct": 3.52,
             "note": "KB금융, 스타트업 혁신 기술 금융 현장에 접목…AI 등 기술 실증 31건 추진 - 인공지능신문",
             "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFA4TnpkMEg0VHVYR3hvYlBJdkFjcklLY0s5VWN0NXk0NnpIVW9RRUpGUWpHR2hSWGJtODRWYmdBa0JEZklrUFVFSHNsRXFMMXh3OHpxNEc2N2xOejc0MVdEMG4yLVhaR1E?oc=5",
@@ -1593,225 +1552,53 @@
         "prev_estimate": 172300.0,
         "prev_as_of": "2026-12-16T15:05:21+09:00",
         "prev_slot": "2026-12-16-15",
-        "estimate_delta_krw": 0.0,
-        "entry_cap_delta_krw": 0.0,
-        "news_pct_delta": 0.0,
-        "expected_return_delta_pct": 0.0
+        "estimate_delta_krw": -1900.0,
+        "entry_cap_delta_krw": -1700.0,
+        "news_pct_delta": -1.32,
+        "expected_return_delta_pct": -1.4
       },
-      "new_news_since_prev": [],
-      "news_target_line": "뉴스 반영 추정 목표 매도가 **172,300원**(+27.0%, 등급 A) · 직전 대비 변동 없음 · 프리미엄 테마+3/뉴스+6/섹터+3/모멘텀-2%",
-      "entry_cap_line": "뉴스 반영 신규진입 상한가 **151,500원**(R/R≥1.6·ATR 4.3%×2≈손절 8.6% 기준) · 현재가 135,700원 🟡진입 가능 구간이나 falling knife(60일 -24%) — 추격 금지(추세 약세)(상한가보다 11.6% 낮음)"
-    },
-    {
-      "ticker": "068270",
-      "name": "셀트리온",
-      "sector": "바이오",
-      "current_price": 212500.0,
-      "anchor_price": 212500.0,
-      "anchor_basis": "현재가 폴백(밸류 밴드·컨센서스 미시드 — sunday_strategy 주간 시드 필요)",
-      "consensus_rejected": null,
-      "premium_pct": {
-        "theme": 1.71,
-        "news": 11.52,
-        "sector": 7.0,
-        "momentum": 1.5,
-        "total": 21.73
-      },
-      "trend_gate": {
-        "factor": 1.0,
-        "excess60_vs_kospi_pct": 42.19,
-        "pct_of_52w_high": 88.82,
-        "ungated": {
-          "theme": 1.71,
-          "news": 11.52
+      "new_news_since_prev": [
+        {
+          "kind": "news_auto",
+          "type": "buyback_cancellation",
+          "date": "2026-12-15",
+          "contrib_pct": 1.92,
+          "note": "\"KB금융, 악재 대부분은 단기 이슈…내년 주주환원 기대\"-NH - 머니투데이",
+          "source_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBTbFZldWxaQ2YzX3E3MjFpSUxZdTVRT2pyY1pzc2QwcXVDb3hSZTBpdXJFQ1ZjWURMbXRmUjI3VS1aVUFoZEZnanlwVUhaSXBrUnZfYU9zbXdYRi1OWGJkUTVtUVJUX0pU0gFuQVVfeXFMTUVoTU42U3QwTHMxWnkzLXRtSC1wbGJNYWw3QWlWbEcybUlLb1ZQNmRDUmJUa3BwazdIeW9IUi1faU9YUTRrZmFWQWdvWllMSDF2RW5jblBleEpNREJXY1kxRm96Zjd0dm9pYVV3alE?oc=5"
         }
-      },
-      "raw_estimate": 258700.0,
-      "cap_applied": null,
-      "estimate": 258700.0,
-      "expected_return_pct": 21.7,
-      "entry_cap_price": 232000.0,
-      "entry_cap_basis": {
-        "min_rr": 1.6,
-        "min_rr_tier": "deep_bear",
-        "stop_frac_pct": 7.2,
-        "stop_basis": "ATR 3.6%×2≈손절 7.2%",
-        "formula": "목표가 / (1 + min_rr × 손절%)"
-      },
-      "in_buy_zone": true,
-      "entry_cap_gap_pct": 9.2,
-      "entry_cap_note": null,
-      "entry_cap_caution": null,
-      "sector_activation": "현재 활발 — 주도 섹터(KOSPI 대비 60일 +38%p) · 섹터값 0.75(집중도 평소 1.52배·heat 0.9)",
-      "sector_signals": {
-        "group": "bio_cdmo",
-        "median_excess_60d": 38.04,
-        "signals_met": 2,
-        "min_signals": 3,
-        "immersion_met": false,
-        "sector_value": {
-          "sector_value": 0.749,
-          "heat": 0.9,
-          "rs": 0.397,
-          "conc_ratio": 1.52,
-          "median_excess_20d": 0.95,
-          "members": [
-            "207940",
-            "068270"
-          ],
-          "as_of": "2026-12-15",
-          "group": "bio_cdmo"
-        }
-      },
-      "grade": "B",
-      "grade_capped_by_band": false,
-      "band_freshness": null,
-      "data_layers": {
-        "valuation_band": false,
-        "consensus_target": false,
-        "price_snapshot": true,
-        "theme_exposure": true,
-        "sector_group": true,
-        "earnings_signal": true
-      },
-      "detail": {
-        "theme_parts": [
-          {
-            "theme": "bio_cdmo",
-            "exposure": 0.7,
-            "strength": 0.55,
-            "horizon": "3-6y",
-            "horizon_discount": 0.222,
-            "contrib_pct": 1.71
-          }
-        ],
-        "news_parts": [
-          {
-            "kind": "news_auto",
-            "type": "supply_contract_major",
-            "date": "2026-12-14",
-            "impact_pct": 8.0,
-            "decay": 0.98,
-            "auto_factor": 0.6,
-            "realized_since_event_pct": -2.94,
-            "contrib_pct": 4.69,
-            "note": "셀트리온, 예산 바이오의약품 공장 부지 확보…충남 예산군과 용지공급계약 - 더바이오",
-            "source_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1CYk5PTjFQdWF6cmFVUDNGbXlRNU1HNDFXVTNuNkF5RzF6ZmU0OC1zQ3hWODkyQ3luekw3OG0teXA3V3NrMmluVGxjY3BHa3lPM2xqN0hhS3NwUkNPbWpfSC1CVVQ2OVNQcndoaNIBcEFVX3lxTE1ENUlZbzlMMXNVNU1vYUdOR08xSzVYcEdnSFlfRWliaXJkWFc1MDkwRVNMNjNpVF9DSmNRcVBpRWVqUWgtN1VWUjlMNURFRzFWUjZGVEJxOTZHRGxNWjRVUjFGOGI0Nmo2UWVMYkNfdVo?oc=5",
-            "matched_keywords": [
-              "공급계약"
-            ]
-          },
-          {
-            "kind": "news_auto",
-            "type": "tech_breakthrough",
-            "date": "2026-12-14",
-            "impact_pct": 6.0,
-            "decay": 0.98,
-            "auto_factor": 0.6,
-            "realized_since_event_pct": -2.94,
-            "contrib_pct": 3.52,
-            "note": "셀트리온, 세계 세번째 피하주사 기술 상용화 길 열었다 - 비즈워치",
-            "source_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5GSm9XbnN6TmwxY1lZUy1KaTZmYlJsUWJReGZuaXlkd3RvalctXy1LWXJLWDdfQjJtcElpWVVFVWtPRDFLenBZZ3FmV25PWTl0LTZET0dSWXJqQTQzX3Q5N0tOX2VVREQ5YXhzc0trMA?oc=5",
-            "matched_keywords": [
-              "상용화"
-            ]
-          },
-          {
-            "kind": "news_global",
-            "type": "global_rate_shock",
-            "date": "2026-12-02",
-            "impact_pct": -6.0,
-            "channel": "macro",
-            "transmission": 0.25,
-            "decay": 0.84,
-            "auto_factor": 0.6,
-            "realized_since_event_pct": 2.96,
-            "contrib_pct": -0.76,
-            "note": "French and Belgian borrowing costs surge - Brussels Signal",
-            "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNN0hmQnlvU2F6WXhEYnZHeXZVSEhLTHVtQ0xuUmp4cG9LQWZZb25jMkhPX2lMcVRwWmoxVDl6N3ljc3AyZmUycVI3NDJsSGNXRXlPNmphZFFDZXFCVmdXZzBVUV9LZjg4SWJsMHFiU25reHRmVE1adnVwWFZ0M2VxVQ?oc=5"
-          },
-          {
-            "kind": "catalyst",
-            "type": "earnings_report",
-            "date": "2027-03-31",
-            "d_day": 105,
-            "impact_pct": 6.0,
-            "direction": 1.0,
-            "time_weight": 0.79,
-            "probability": 0.6,
-            "contrib_pct": 2.86,
-            "id": "068270-2026FY-earnings"
-          },
-          {
-            "kind": "catalyst",
-            "type": "earnings_report",
-            "date": "2027-05-15",
-            "d_day": 150,
-            "impact_pct": 3.0,
-            "direction": 1.0,
-            "time_weight": 0.67,
-            "probability": 0.6,
-            "contrib_pct": 1.21,
-            "id": "068270-20271Q-earnings"
-          }
-        ],
-        "earnings_signal": "strong_growth",
-        "ret_60d_pct": 17.21,
-        "next_catalyst": {
-          "kind": "catalyst",
-          "type": "earnings_report",
-          "date": "2027-03-31",
-          "d_day": 105,
-          "impact_pct": 6.0,
-          "direction": 1.0,
-          "time_weight": 0.79,
-          "probability": 0.6,
-          "contrib_pct": 2.86,
-          "id": "068270-2026FY-earnings"
-        }
-      },
-      "delta_vs_prev": {
-        "prev_estimate": 258100.0,
-        "prev_as_of": "2026-12-16T15:05:21+09:00",
-        "prev_slot": "2026-12-16-15",
-        "estimate_delta_krw": 600.0,
-        "entry_cap_delta_krw": 600.0,
-        "news_pct_delta": 0.0,
-        "expected_return_delta_pct": 0.0
-      },
-      "new_news_since_prev": [],
-      "news_target_line": "뉴스 반영 추정 목표 매도가 **258,700원**(+21.7%, 등급 B) · 직전 리포트 대비 ▲600원 · 프리미엄 테마+2/뉴스+12/섹터+7/모멘텀+2%",
-      "entry_cap_line": "뉴스 반영 신규진입 상한가 **232,000원**(R/R≥1.6·ATR 3.6%×2≈손절 7.2% 기준) · 현재가 212,500원 🟢진입 가능(현재가가 상한가보다 9.2% 낮음) · 직전 리포트 대비 ▲600원"
+      ],
+      "news_target_line": "뉴스 반영 추정 목표 매도가 **170,400원**(+25.6%, 등급 A) · 직전 리포트 대비 ▼1,900원 · 프리미엄 테마+3/뉴스+5/섹터+3/모멘텀-2% · 📰 원인 뉴스: buyback_cancellation(자동) +1.9%",
+      "entry_cap_line": "뉴스 반영 신규진입 상한가 **149,800원**(R/R≥1.6·ATR 4.3%×2≈손절 8.6% 기준) · 현재가 135,700원 🟡진입 가능 구간이나 falling knife(60일 -24%) — 추격 금지(추세 약세)(상한가보다 10.4% 낮음) · 직전 리포트 대비 ▼1,700원"
     },
     {
       "ticker": "010140",
       "name": "삼성중공업",
       "sector": "조선",
-      "current_price": 15300.0,
+      "current_price": 15320.0,
       "anchor_price": 18000.0,
-      "anchor_basis": "PBR 밴드 중앙값 적정가 20,754(밴드 폭 3.2배 → 상단 3.0배로 캡) + 현재가 15,300 평균",
+      "anchor_basis": "PBR 밴드 중앙값 적정가 20,754(밴드 폭 3.2배 → 상단 3.0배로 캡) + 현재가 15,320 평균",
       "consensus_rejected": null,
       "premium_pct": {
         "theme": 0.77,
-        "news": 1.53,
-        "sector": 4.48,
+        "news": 2.56,
+        "sector": 4.38,
         "momentum": -3.5,
-        "total": 3.28
+        "total": 4.21
       },
       "trend_gate": {
         "factor": 0.3,
-        "excess60_vs_kospi_pct": -4.02,
-        "pct_of_52w_high": 43.28,
+        "excess60_vs_kospi_pct": -3.93,
+        "pct_of_52w_high": 43.34,
         "ungated": {
           "theme": 2.56,
-          "news": 7.74
+          "news": 9.73
         }
       },
-      "raw_estimate": 18600.0,
+      "raw_estimate": 18800.0,
       "cap_applied": null,
-      "estimate": 18600.0,
-      "expected_return_pct": 21.6,
-      "entry_cap_price": 16100.0,
+      "estimate": 18800.0,
+      "expected_return_pct": 22.7,
+      "entry_cap_price": 16300.0,
       "entry_cap_basis": {
         "min_rr": 1.6,
         "min_rr_tier": "deep_bear",
@@ -1820,10 +1607,10 @@
         "formula": "목표가 / (1 + min_rr × 손절%)"
       },
       "in_buy_zone": true,
-      "entry_cap_gap_pct": 5.2,
+      "entry_cap_gap_pct": 6.4,
       "entry_cap_note": null,
       "entry_cap_caution": "falling knife(60일 -29%) — 추격 금지(추세 약세)",
-      "sector_activation": "몰입 신호 충족 — 약 1~2개월 내 본격화 추정 · 섹터값 0.32(집중도 평소 0.82배·heat 0.03)",
+      "sector_activation": "몰입 신호 충족 — 약 1~2개월 내 본격화 추정 · 섹터값 0.29(집중도 평소 0.82배·heat 0.021)",
       "sector_signals": {
         "group": "shipbuilding_supercycle",
         "median_excess_60d": -10.31,
@@ -1831,18 +1618,18 @@
         "min_signals": 3,
         "immersion_met": true,
         "sector_value": {
-          "sector_value": 0.321,
-          "heat": 0.03,
-          "rs": 1.0,
+          "sector_value": 0.295,
+          "heat": 0.021,
+          "rs": 0.933,
           "conc_ratio": 0.82,
-          "median_excess_20d": 11.77,
+          "median_excess_20d": 8.99,
           "members": [
             "009540",
             "010140",
             "042660",
             "329180"
           ],
-          "as_of": "2026-12-15",
+          "as_of": "2026-12-16",
           "group": "shipbuilding_supercycle"
         }
       },
@@ -1850,12 +1637,12 @@
       "grade_capped_by_band": false,
       "band_freshness": {
         "metric": "PBR",
-        "current_multiple": 2.74,
+        "current_multiple": 2.75,
         "band": [
           1.86,
           6.04
         ],
-        "position": 0.211,
+        "position": 0.212,
         "detached": false,
         "direction": null,
         "days_outside": 0,
@@ -1889,27 +1676,12 @@
             "impact_pct": 3.0,
             "decay": 0.91,
             "auto_factor": 0.6,
-            "realized_since_event_pct": 3.28,
-            "contrib_pct": 0.0,
+            "realized_since_event_pct": 1.46,
+            "contrib_pct": 0.18,
             "note": "리딩투자 \"삼성중공업 주식 매수의견 제시, 높은 가격의 선박 비중 커지고 해양 실적 개선\" - 비즈니스포스트",
             "source_url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1aOVcxRFpZVk16ZUxsVW1KNHVzQmgzaFBJVDhmcXRWMDlxQWVQNUgxRFFSWW9rRXg3elhYVDk1a3pQc1FwazFHTjBhZmNBWmE1VHA4OHQwdFloczhTZmJrMmRsQWF2cUtESUxBdC02S0h0N2M?oc=5",
             "matched_keywords": [
               "매수의견"
-            ]
-          },
-          {
-            "kind": "news_auto",
-            "type": "buyback_cancellation",
-            "date": "2026-12-02",
-            "impact_pct": 4.0,
-            "decay": 0.84,
-            "auto_factor": 0.6,
-            "realized_since_event_pct": 2.97,
-            "contrib_pct": 0.0,
-            "note": "'조선업 턴어라운드' 증명…삼성중공업, 대규모 자사주 소각 - nbn 시사경제",
-            "source_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1GTVBqb0w2Mm4xM0V3S2FocmU5eWl0bk1SYjNpb0lQOTdqdGY4NzlsZmJnX2tBLU1iaHBQcXNYbGJVdE5NM3NGS1JtTHNCTXExc2FKZWt5UzVRcUpHN3B2SkR6MEU0Ym5fTkE?oc=5",
-            "matched_keywords": [
-              "자사주소각"
             ]
           },
           {
@@ -1934,10 +1706,10 @@
             "impact_pct": 6.0,
             "decay": 0.93,
             "auto_factor": 0.6,
-            "realized_since_event_pct": 3.98,
-            "contrib_pct": 0.0,
+            "realized_since_event_pct": 2.17,
+            "contrib_pct": 1.19,
             "note": "[단독] 삼성중공업 '원자력 LNG선' 상용화 장애물 제거...美 파트너사 군사 수출통제 제외 - 더구루",
-            "source_url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBEVU9WR2NYZFJGdTlaeHpITUpwR0F1NG51eVFHQ0VsRFlQTUE3VE1WVlpLLXF2LWNvQXhIZ3U3WGhvVlhNQWxXNmktb1JGSmozWktIYTY0elo5cVgtd1VVWkZFbw?oc=5",
+            "source_url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFB1RmstLVNuUnpZSVRuWHdUdnRfd2Rmal85S2JQaEtyY3lIYzdRajdoOTFrb2w3LUo0bzBLRWlKQ196ZW1yZ2FBY1BnelphemdaVTB2VGRxNUttcGp0Wnc?oc=5",
             "matched_keywords": [
               "상용화"
             ]
@@ -1958,31 +1730,17 @@
           },
           {
             "kind": "news_global",
-            "type": "global_rate_shock",
-            "date": "2026-12-02",
-            "impact_pct": -6.0,
-            "channel": "macro",
-            "transmission": 0.25,
-            "decay": 0.84,
-            "auto_factor": 0.6,
-            "realized_since_event_pct": 2.97,
-            "contrib_pct": -0.76,
-            "note": "French and Belgian borrowing costs surge - Brussels Signal",
-            "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNN0hmQnlvU2F6WXhEYnZHeXZVSEhLTHVtQ0xuUmp4cG9LQWZZb25jMkhPX2lMcVRwWmoxVDl6N3ljc3AyZmUycVI3NDJsSGNXRXlPNmphZFFDZXFCVmdXZzBVUV9LZjg4SWJsMHFiU25reHRmVE1adnVwWFZ0M2VxVQ?oc=5"
-          },
-          {
-            "kind": "news_global",
             "type": "global_risk_off",
-            "date": "2026-12-12",
+            "date": "2026-12-03",
             "impact_pct": -4.0,
             "channel": "macro",
             "transmission": 0.25,
-            "decay": 0.96,
+            "decay": 0.86,
             "auto_factor": 0.6,
-            "realized_since_event_pct": -0.2,
-            "contrib_pct": -0.37,
-            "note": "FTSE 100 sinks as global stock market rout dashes hopes of Santa rally - This is Money",
-            "source_url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxNQ3ptQm40R05tb2VJNWpFVkRsTEZPVGNBSDVMVmRSWUhLZVFJMUhNSHNxVWtkZERrMHpwV1pVZEdOMG4zdVZlcDd5NUJvdmRORlRGZnlsemhVc2F0M2FCekFyOUtfUGpyX2pGdGdMbVcwaGkxSVc0X3BIcUFPallEbE44ZDRwM0l2NV9uTGItZ3hfdVFIR2JSSlpwNTBfZE52OWcxb05DY0VuTUtXVnlaak9NSHJtUURGaFJvY2FUSU85ZG5YcW1DRm9hWEtkY2pJOWZBOG5qWkVXc3dlaENmbHpReHUxYnkzWFJsQVVXVDYtSl8ya2tzSl9nM0hkM256aGVlZHZBOG1hclR4QkpYbEVaZw?oc=5"
+            "realized_since_event_pct": 1.01,
+            "contrib_pct": -0.51,
+            "note": "Stocks Pressured as Bitcoin Rout Spurs Risk-Off in Asset Markets - Nasdaq",
+            "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQRjZrWDdWbS1QTEhDZGF2ZWk1U1VlSjY5aXNPWmllcFdzWjJ6Vzk1Uzh2Mnk2S2lyY3dyRmtyMklpRHRuLXdPNmhBMXpsM1dHME1JOXpyQ21ISUN5cmtvQjdFTERWSHd5NTJReVU5ZnhZSVQxOGhBYlBZWVd6NjR3d1dJUnNzanREU3hPYXhxdw?oc=5"
           },
           {
             "kind": "catalyst",
@@ -2010,7 +1768,7 @@
           }
         ],
         "earnings_signal": "strong_growth",
-        "ret_60d_pct": -29.0,
+        "ret_60d_pct": -28.91,
         "next_catalyst": {
           "kind": "catalyst",
           "type": "earnings_report",
@@ -2028,56 +1786,317 @@
         "prev_estimate": 18600.0,
         "prev_as_of": "2026-12-16T15:05:21+09:00",
         "prev_slot": "2026-12-16-15",
-        "estimate_delta_krw": 0.0,
-        "entry_cap_delta_krw": 0.0,
-        "news_pct_delta": 0.0,
-        "expected_return_delta_pct": -0.4
+        "estimate_delta_krw": 200.0,
+        "entry_cap_delta_krw": 200.0,
+        "news_pct_delta": 1.03,
+        "expected_return_delta_pct": 0.7
       },
-      "new_news_since_prev": [],
-      "news_target_line": "뉴스 반영 추정 목표 매도가 **18,600원**(+21.6%, 등급 A) · 직전 대비 변동 없음 · 프리미엄 테마+1/뉴스+2/섹터+4/모멘텀-4%",
-      "entry_cap_line": "뉴스 반영 신규진입 상한가 **16,100원**(R/R≥1.6·ATR 4.9%×2≈손절 9.7% 기준) · 현재가 15,300원 🟡진입 가능 구간이나 falling knife(60일 -29%) — 추격 금지(추세 약세)(상한가보다 5.2% 낮음)"
+      "new_news_since_prev": [
+        {
+          "kind": "news_auto",
+          "type": "analyst_target_upgrade",
+          "date": "2026-12-08",
+          "contrib_pct": 0.18,
+          "note": "리딩투자 \"삼성중공업 주식 매수의견 제시, 높은 가격의 선박 비중 커지고 해양 실적 개선\" - 비즈니스포스트",
+          "source_url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1aOVcxRFpZVk16ZUxsVW1KNHVzQmgzaFBJVDhmcXRWMDlxQWVQNUgxRFFSWW9rRXg3elhYVDk1a3pQc1FwazFHTjBhZmNBWmE1VHA4OHQwdFloczhTZmJrMmRsQWF2cUtESUxBdC02S0h0N2M?oc=5"
+        },
+        {
+          "kind": "news_auto",
+          "type": "tech_breakthrough",
+          "date": "2026-12-10",
+          "contrib_pct": 1.19,
+          "note": "[단독] 삼성중공업 '원자력 LNG선' 상용화 장애물 제거...美 파트너사 군사 수출통제 제외 - 더구루",
+          "source_url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFB1RmstLVNuUnpZSVRuWHdUdnRfd2Rmal85S2JQaEtyY3lIYzdRajdoOTFrb2w3LUo0bzBLRWlKQ196ZW1yZ2FBY1BnelphemdaVTB2VGRxNUttcGp0Wnc?oc=5"
+        },
+        {
+          "kind": "news_global",
+          "type": "global_risk_off",
+          "date": "2026-12-03",
+          "contrib_pct": -0.51,
+          "note": "Stocks Pressured as Bitcoin Rout Spurs Risk-Off in Asset Markets - Nasdaq",
+          "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQRjZrWDdWbS1QTEhDZGF2ZWk1U1VlSjY5aXNPWmllcFdzWjJ6Vzk1Uzh2Mnk2S2lyY3dyRmtyMklpRHRuLXdPNmhBMXpsM1dHME1JOXpyQ21ISUN5cmtvQjdFTERWSHd5NTJReVU5ZnhZSVQxOGhBYlBZWVd6NjR3d1dJUnNzanREU3hPYXhxdw?oc=5"
+        }
+      ],
+      "news_target_line": "뉴스 반영 추정 목표 매도가 **18,800원**(+22.7%, 등급 A) · 직전 리포트 대비 ▲200원 · 프리미엄 테마+1/뉴스+3/섹터+4/모멘텀-4% · 📰 원인 뉴스: tech_breakthrough(자동) +1.2%; global_risk_off(해외) -0.5%",
+      "entry_cap_line": "뉴스 반영 신규진입 상한가 **16,300원**(R/R≥1.6·ATR 4.9%×2≈손절 9.7% 기준) · 현재가 15,320원 🟡진입 가능 구간이나 falling knife(60일 -29%) — 추격 금지(추세 약세)(상한가보다 6.4% 낮음) · 직전 리포트 대비 ▲200원"
+    },
+    {
+      "ticker": "068270",
+      "name": "셀트리온",
+      "sector": "바이오",
+      "current_price": 212000.0,
+      "anchor_price": 212000.0,
+      "anchor_basis": "현재가 폴백(밸류 밴드·컨센서스 미시드 — sunday_strategy 주간 시드 필요)",
+      "consensus_rejected": null,
+      "premium_pct": {
+        "theme": 1.71,
+        "news": 12.0,
+        "sector": 7.16,
+        "momentum": 1.5,
+        "total": 22.37
+      },
+      "trend_gate": {
+        "factor": 1.0,
+        "excess60_vs_kospi_pct": 41.91,
+        "pct_of_52w_high": 88.61,
+        "ungated": {
+          "theme": 1.71,
+          "news": 12.0
+        }
+      },
+      "raw_estimate": 259400.0,
+      "cap_applied": null,
+      "estimate": 259400.0,
+      "expected_return_pct": 22.4,
+      "entry_cap_price": 232500.0,
+      "entry_cap_basis": {
+        "min_rr": 1.6,
+        "min_rr_tier": "deep_bear",
+        "stop_frac_pct": 7.2,
+        "stop_basis": "ATR 3.6%×2≈손절 7.2%",
+        "formula": "목표가 / (1 + min_rr × 손절%)"
+      },
+      "in_buy_zone": true,
+      "entry_cap_gap_pct": 9.7,
+      "entry_cap_note": null,
+      "entry_cap_caution": null,
+      "sector_activation": "현재 활발 — 주도 섹터(KOSPI 대비 60일 +38%p) · 섹터값 0.79(집중도 평소 1.52배·heat 0.901)",
+      "sector_signals": {
+        "group": "bio_cdmo",
+        "median_excess_60d": 38.04,
+        "signals_met": 2,
+        "min_signals": 3,
+        "immersion_met": false,
+        "sector_value": {
+          "sector_value": 0.79,
+          "heat": 0.901,
+          "rs": 0.53,
+          "conc_ratio": 1.52,
+          "median_excess_20d": 2.96,
+          "members": [
+            "207940",
+            "068270"
+          ],
+          "as_of": "2026-12-16",
+          "group": "bio_cdmo"
+        }
+      },
+      "grade": "B",
+      "grade_capped_by_band": false,
+      "band_freshness": null,
+      "data_layers": {
+        "valuation_band": false,
+        "consensus_target": false,
+        "price_snapshot": true,
+        "theme_exposure": true,
+        "sector_group": true,
+        "earnings_signal": true
+      },
+      "detail": {
+        "theme_parts": [
+          {
+            "theme": "bio_cdmo",
+            "exposure": 0.7,
+            "strength": 0.55,
+            "horizon": "3-6y",
+            "horizon_discount": 0.222,
+            "contrib_pct": 1.71
+          }
+        ],
+        "news_parts": [
+          {
+            "kind": "news_auto",
+            "type": "capex_expansion",
+            "date": "2026-12-16",
+            "impact_pct": 3.0,
+            "decay": 1.0,
+            "auto_factor": 0.6,
+            "realized_since_event_pct": 0.0,
+            "contrib_pct": 1.8,
+            "note": "[특징주] 셀트리온(068270), 신약 개발·생산 거점 확대…글로벌 성장세 가속 - 인천일보",
+            "source_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBfZnlrSlRvSVlET0kxUlJ2Q0pFUnpvVkNYNWwwLUF2NWdoNjZGb1ZBY243U1A1T3M0c2VRTDhpS3ExdFFjWlJaQmxuSzhmeEQxRUE5SGlNcWwtUGdYWXg0dV93Q0tESVJVdGJNMEFuLXk?oc=5",
+            "matched_keywords": [
+              "생산거점"
+            ]
+          },
+          {
+            "kind": "news_auto",
+            "type": "policy_support",
+            "date": "2026-12-16",
+            "impact_pct": 3.0,
+            "decay": 1.0,
+            "auto_factor": 0.6,
+            "realized_since_event_pct": 0.0,
+            "contrib_pct": 1.8,
+            "note": "美 바이오시밀러 규제 완화 가시화…셀트리온·삼성바이오에피스 득실은 - 오피니언뉴스",
+            "source_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5FekY0aXhRUWpIVFlCR1gwMTc3NnNUeXFJX3VIR0lHWEFhb2x6RHdnWkdmZ2I5d1dONXpxSFFJYzYwa1F6aTBJbS0wcjlZNE1UalItRTdIc3VzZldNV1ZfMXhwcF9sTHMyOWFnTmNIb25zdw?oc=5",
+            "matched_keywords": [
+              "규제완화"
+            ]
+          },
+          {
+            "kind": "news_auto",
+            "type": "supply_contract_major",
+            "date": "2026-12-14",
+            "impact_pct": 8.0,
+            "decay": 0.98,
+            "auto_factor": 0.6,
+            "realized_since_event_pct": -4.4,
+            "contrib_pct": 4.69,
+            "note": "셀트리온, 예산 바이오의약품 공장 부지 확보…충남 예산군과 용지공급계약 - 더바이오",
+            "source_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1CYk5PTjFQdWF6cmFVUDNGbXlRNU1HNDFXVTNuNkF5RzF6ZmU0OC1zQ3hWODkyQ3luekw3OG0teXA3V3NrMmluVGxjY3BHa3lPM2xqN0hhS3NwUkNPbWpfSC1CVVQ2OVNQcndoaNIBcEFVX3lxTE1ENUlZbzlMMXNVNU1vYUdOR08xSzVYcEdnSFlfRWliaXJkWFc1MDkwRVNMNjNpVF9DSmNRcVBpRWVqUWgtN1VWUjlMNURFRzFWUjZGVEJxOTZHRGxNWjRVUjFGOGI0Nmo2UWVMYkNfdVo?oc=5",
+            "matched_keywords": [
+              "공급계약"
+            ]
+          },
+          {
+            "kind": "news_auto",
+            "type": "tech_breakthrough",
+            "date": "2026-12-14",
+            "impact_pct": 6.0,
+            "decay": 0.98,
+            "auto_factor": 0.6,
+            "realized_since_event_pct": -4.4,
+            "contrib_pct": 3.52,
+            "note": "셀트리온, 세계 세번째 피하주사 기술 상용화 길 열었다 - 비즈워치",
+            "source_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5GSm9XbnN6TmwxY1lZUy1KaTZmYlJsUWJReGZuaXlkd3RvalctXy1LWXJLWDdfQjJtcElpWVVFVWtPRDFLenBZZ3FmV25PWTl0LTZET0dSWXJqQTQzX3Q5N0tOX2VVREQ5YXhzc0trMA?oc=5",
+            "matched_keywords": [
+              "상용화"
+            ]
+          },
+          {
+            "kind": "news_global",
+            "type": "global_risk_off",
+            "date": "2026-12-03",
+            "impact_pct": -4.0,
+            "channel": "macro",
+            "transmission": 0.25,
+            "decay": 0.86,
+            "auto_factor": 0.6,
+            "realized_since_event_pct": 6.15,
+            "contrib_pct": -0.51,
+            "note": "Stocks Pressured as Bitcoin Rout Spurs Risk-Off in Asset Markets - Nasdaq",
+            "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQRjZrWDdWbS1QTEhDZGF2ZWk1U1VlSjY5aXNPWmllcFdzWjJ6Vzk1Uzh2Mnk2S2lyY3dyRmtyMklpRHRuLXdPNmhBMXpsM1dHME1JOXpyQ21ISUN5cmtvQjdFTERWSHd5NTJReVU5ZnhZSVQxOGhBYlBZWVd6NjR3d1dJUnNzanREU3hPYXhxdw?oc=5"
+          },
+          {
+            "kind": "catalyst",
+            "type": "earnings_report",
+            "date": "2027-03-31",
+            "d_day": 105,
+            "impact_pct": 6.0,
+            "direction": 1.0,
+            "time_weight": 0.79,
+            "probability": 0.6,
+            "contrib_pct": 2.86,
+            "id": "068270-2026FY-earnings"
+          },
+          {
+            "kind": "catalyst",
+            "type": "earnings_report",
+            "date": "2027-05-15",
+            "d_day": 150,
+            "impact_pct": 3.0,
+            "direction": 1.0,
+            "time_weight": 0.67,
+            "probability": 0.6,
+            "contrib_pct": 1.21,
+            "id": "068270-20271Q-earnings"
+          }
+        ],
+        "earnings_signal": "strong_growth",
+        "ret_60d_pct": 16.93,
+        "next_catalyst": {
+          "kind": "catalyst",
+          "type": "earnings_report",
+          "date": "2027-03-31",
+          "d_day": 105,
+          "impact_pct": 6.0,
+          "direction": 1.0,
+          "time_weight": 0.79,
+          "probability": 0.6,
+          "contrib_pct": 2.86,
+          "id": "068270-2026FY-earnings"
+        }
+      },
+      "delta_vs_prev": {
+        "prev_estimate": 258100.0,
+        "prev_as_of": "2026-12-16T15:05:21+09:00",
+        "prev_slot": "2026-12-16-15",
+        "estimate_delta_krw": 1300.0,
+        "entry_cap_delta_krw": 1100.0,
+        "news_pct_delta": 0.48,
+        "expected_return_delta_pct": 0.7
+      },
+      "new_news_since_prev": [
+        {
+          "kind": "news_auto",
+          "type": "capex_expansion",
+          "date": "2026-12-16",
+          "contrib_pct": 1.8,
+          "note": "[특징주] 셀트리온(068270), 신약 개발·생산 거점 확대…글로벌 성장세 가속 - 인천일보",
+          "source_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBfZnlrSlRvSVlET0kxUlJ2Q0pFUnpvVkNYNWwwLUF2NWdoNjZGb1ZBY243U1A1T3M0c2VRTDhpS3ExdFFjWlJaQmxuSzhmeEQxRUE5SGlNcWwtUGdYWXg0dV93Q0tESVJVdGJNMEFuLXk?oc=5"
+        },
+        {
+          "kind": "news_auto",
+          "type": "policy_support",
+          "date": "2026-12-16",
+          "contrib_pct": 1.8,
+          "note": "美 바이오시밀러 규제 완화 가시화…셀트리온·삼성바이오에피스 득실은 - 오피니언뉴스",
+          "source_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5FekY0aXhRUWpIVFlCR1gwMTc3NnNUeXFJX3VIR0lHWEFhb2x6RHdnWkdmZ2I5d1dONXpxSFFJYzYwa1F6aTBJbS0wcjlZNE1UalItRTdIc3VzZldNV1ZfMXhwcF9sTHMyOWFnTmNIb25zdw?oc=5"
+        },
+        {
+          "kind": "news_global",
+          "type": "global_risk_off",
+          "date": "2026-12-03",
+          "contrib_pct": -0.51,
+          "note": "Stocks Pressured as Bitcoin Rout Spurs Risk-Off in Asset Markets - Nasdaq",
+          "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQRjZrWDdWbS1QTEhDZGF2ZWk1U1VlSjY5aXNPWmllcFdzWjJ6Vzk1Uzh2Mnk2S2lyY3dyRmtyMklpRHRuLXdPNmhBMXpsM1dHME1JOXpyQ21ISUN5cmtvQjdFTERWSHd5NTJReVU5ZnhZSVQxOGhBYlBZWVd6NjR3d1dJUnNzanREU3hPYXhxdw?oc=5"
+        }
+      ],
+      "news_target_line": "뉴스 반영 추정 목표 매도가 **259,400원**(+22.4%, 등급 B) · 직전 리포트 대비 ▲1,300원 · 프리미엄 테마+2/뉴스+12(캡)/섹터+7/모멘텀+2% · 📰 원인 뉴스: capex_expansion(자동) +1.8%; policy_support(자동) +1.8%",
+      "entry_cap_line": "뉴스 반영 신규진입 상한가 **232,500원**(R/R≥1.6·ATR 3.6%×2≈손절 7.2% 기준) · 현재가 212,000원 🟢진입 가능(현재가가 상한가보다 9.7% 낮음) · 직전 리포트 대비 ▲1,100원"
     },
     {
       "ticker": "009540",
       "name": "HD한국조선해양",
       "sector": "조선",
-      "current_price": 250000.0,
-      "anchor_price": 297500.0,
-      "anchor_basis": "PBR 밴드 중앙값 적정가 345,060 + 현재가 250,000 평균",
+      "current_price": 251000.0,
+      "anchor_price": 298000.0,
+      "anchor_basis": "PBR 밴드 중앙값 적정가 345,060 + 현재가 251,000 평균",
       "consensus_rejected": null,
       "premium_pct": {
         "theme": 0.86,
-        "news": 0.25,
-        "sector": 4.48,
+        "news": 1.07,
+        "sector": 4.38,
         "momentum": -3.5,
-        "total": 2.09
+        "total": 2.81
       },
       "trend_gate": {
         "factor": 0.3,
-        "excess60_vs_kospi_pct": -3.28,
-        "pct_of_52w_high": 51.23,
+        "excess60_vs_kospi_pct": -3.0,
+        "pct_of_52w_high": 51.43,
         "ungated": {
           "theme": 2.88,
-          "news": 3.94
+          "news": 4.76
         }
       },
-      "raw_estimate": 303700.0,
+      "raw_estimate": 306400.0,
       "cap_applied": null,
-      "estimate": 303700.0,
-      "expected_return_pct": 21.5,
-      "entry_cap_price": 262700.0,
+      "estimate": 306400.0,
+      "expected_return_pct": 22.1,
+      "entry_cap_price": 265200.0,
       "entry_cap_basis": {
         "min_rr": 1.6,
         "min_rr_tier": "deep_bear",
-        "stop_frac_pct": 9.8,
-        "stop_basis": "ATR 4.9%×2≈손절 9.8%",
+        "stop_frac_pct": 9.7,
+        "stop_basis": "ATR 4.9%×2≈손절 9.7%",
         "formula": "목표가 / (1 + min_rr × 손절%)"
       },
       "in_buy_zone": true,
-      "entry_cap_gap_pct": 5.1,
+      "entry_cap_gap_pct": 5.7,
       "entry_cap_note": null,
       "entry_cap_caution": "falling knife(60일 -28%) — 추격 금지(추세 약세)",
-      "sector_activation": "몰입 신호 충족 — 약 1~2개월 내 본격화 추정 · 섹터값 0.32(집중도 평소 0.82배·heat 0.03)",
+      "sector_activation": "몰입 신호 충족 — 약 1~2개월 내 본격화 추정 · 섹터값 0.29(집중도 평소 0.82배·heat 0.021)",
       "sector_signals": {
         "group": "shipbuilding_supercycle",
         "median_excess_60d": -10.31,
@@ -2085,18 +2104,18 @@
         "min_signals": 3,
         "immersion_met": true,
         "sector_value": {
-          "sector_value": 0.321,
-          "heat": 0.03,
-          "rs": 1.0,
+          "sector_value": 0.295,
+          "heat": 0.021,
+          "rs": 0.933,
           "conc_ratio": 0.82,
-          "median_excess_20d": 11.77,
+          "median_excess_20d": 8.99,
           "members": [
             "009540",
             "010140",
             "042660",
             "329180"
           ],
-          "as_of": "2026-12-15",
+          "as_of": "2026-12-16",
           "group": "shipbuilding_supercycle"
         }
       },
@@ -2104,12 +2123,12 @@
       "grade_capped_by_band": false,
       "band_freshness": {
         "metric": "PBR",
-        "current_multiple": 1.19,
+        "current_multiple": 1.2,
         "band": [
           0.84,
           2.45
         ],
-        "position": 0.219,
+        "position": 0.221,
         "detached": false,
         "direction": null,
         "days_outside": 0,
@@ -2143,7 +2162,7 @@
             "impact_pct": 8.0,
             "decay": 0.87,
             "auto_factor": 0.6,
-            "realized_since_event_pct": 10.78,
+            "realized_since_event_pct": 6.73,
             "contrib_pct": 0.0,
             "note": "HD한국조선해양, 한 달 새 가스운반선 11척 수주…2.2조원 규모 - 스트레이트뉴스",
             "source_url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBjQWhiUzdqMExwb2Z2SXBxaXBsajZUNG5aNHZNMVR5cTcydGk1RW0xMWtHRmF1XzBGV2xwd0h5a2VNWElSUS16Y3NxZS1rWHpZd05ScVpUbFdSTVcyVm9OQkR5dG9nSUk4TmEwSkEzUnJuNE3SAXdBVV95cUxPVlBwRG9DTWg2bEVPc0dvZmEyRmxsdkFac2N6dGpwU1RDMUJldjBiR3E1djhuWlR5NVNKSU5jeUpqV2Y5OXBiWFNZTHFtdG55dEFOajktbExJRVM1bjNpMG52NHc1TVJ1V0xvWlNSaHA5aDJuWlRIUQ?oc=5",
@@ -2167,31 +2186,17 @@
           },
           {
             "kind": "news_global",
-            "type": "global_rate_shock",
-            "date": "2026-12-02",
-            "impact_pct": -6.0,
-            "channel": "macro",
-            "transmission": 0.25,
-            "decay": 0.84,
-            "auto_factor": 0.6,
-            "realized_since_event_pct": 13.36,
-            "contrib_pct": -0.76,
-            "note": "French and Belgian borrowing costs surge - Brussels Signal",
-            "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNN0hmQnlvU2F6WXhEYnZHeXZVSEhLTHVtQ0xuUmp4cG9LQWZZb25jMkhPX2lMcVRwWmoxVDl6N3ljc3AyZmUycVI3NDJsSGNXRXlPNmphZFFDZXFCVmdXZzBVUV9LZjg4SWJsMHFiU25reHRmVE1adnVwWFZ0M2VxVQ?oc=5"
-          },
-          {
-            "kind": "news_global",
             "type": "global_risk_off",
-            "date": "2026-12-12",
+            "date": "2026-12-03",
             "impact_pct": -4.0,
             "channel": "macro",
             "transmission": 0.25,
-            "decay": 0.96,
+            "decay": 0.86,
             "auto_factor": 0.6,
-            "realized_since_event_pct": 1.85,
-            "contrib_pct": -0.57,
-            "note": "FTSE 100 sinks as global stock market rout dashes hopes of Santa rally - This is Money",
-            "source_url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxNQ3ptQm40R05tb2VJNWpFVkRsTEZPVGNBSDVMVmRSWUhLZVFJMUhNSHNxVWtkZERrMHpwV1pVZEdOMG4zdVZlcDd5NUJvdmRORlRGZnlsemhVc2F0M2FCekFyOUtfUGpyX2pGdGdMbVcwaGkxSVc0X3BIcUFPallEbE44ZDRwM0l2NV9uTGItZ3hfdVFIR2JSSlpwNTBfZE52OWcxb05DY0VuTUtXVnlaak9NSHJtUURGaFJvY2FUSU85ZG5YcW1DRm9hWEtkY2pJOWZBOG5qWkVXc3dlaENmbHpReHUxYnkzWFJsQVVXVDYtSl8ya2tzSl9nM0hkM256aGVlZHZBOG1hclR4QkpYbEVaZw?oc=5"
+            "realized_since_event_pct": 7.29,
+            "contrib_pct": -0.51,
+            "note": "Stocks Pressured as Bitcoin Rout Spurs Risk-Off in Asset Markets - Nasdaq",
+            "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQRjZrWDdWbS1QTEhDZGF2ZWk1U1VlSjY5aXNPWmllcFdzWjJ6Vzk1Uzh2Mnk2S2lyY3dyRmtyMklpRHRuLXdPNmhBMXpsM1dHME1JOXpyQ21ISUN5cmtvQjdFTERWSHd5NTJReVU5ZnhZSVQxOGhBYlBZWVd6NjR3d1dJUnNzanREU3hPYXhxdw?oc=5"
           },
           {
             "kind": "catalyst",
@@ -2219,7 +2224,7 @@
           }
         ],
         "earnings_signal": "strong_growth",
-        "ret_60d_pct": -28.26,
+        "ret_60d_pct": -27.98,
         "next_catalyst": {
           "kind": "catalyst",
           "type": "earnings_report",
@@ -2237,14 +2242,23 @@
         "prev_estimate": 302700.0,
         "prev_as_of": "2026-12-16T15:05:21+09:00",
         "prev_slot": "2026-12-16-15",
-        "estimate_delta_krw": 1000.0,
-        "entry_cap_delta_krw": 1200.0,
-        "news_pct_delta": 0.0,
-        "expected_return_delta_pct": -0.6
+        "estimate_delta_krw": 3700.0,
+        "entry_cap_delta_krw": 3700.0,
+        "news_pct_delta": 0.82,
+        "expected_return_delta_pct": 0.0
       },
-      "new_news_since_prev": [],
-      "news_target_line": "뉴스 반영 추정 목표 매도가 **303,700원**(+21.5%, 등급 A) · 직전 리포트 대비 ▲1,000원 · 프리미엄 테마+1/뉴스+0/섹터+4/모멘텀-4%",
-      "entry_cap_line": "뉴스 반영 신규진입 상한가 **262,700원**(R/R≥1.6·ATR 4.9%×2≈손절 9.8% 기준) · 현재가 250,000원 🟡진입 가능 구간이나 falling knife(60일 -28%) — 추격 금지(추세 약세)(상한가보다 5.1% 낮음) · 직전 리포트 대비 ▲1,200원"
+      "new_news_since_prev": [
+        {
+          "kind": "news_global",
+          "type": "global_risk_off",
+          "date": "2026-12-03",
+          "contrib_pct": -0.51,
+          "note": "Stocks Pressured as Bitcoin Rout Spurs Risk-Off in Asset Markets - Nasdaq",
+          "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQRjZrWDdWbS1QTEhDZGF2ZWk1U1VlSjY5aXNPWmllcFdzWjJ6Vzk1Uzh2Mnk2S2lyY3dyRmtyMklpRHRuLXdPNmhBMXpsM1dHME1JOXpyQ21ISUN5cmtvQjdFTERWSHd5NTJReVU5ZnhZSVQxOGhBYlBZWVd6NjR3d1dJUnNzanREU3hPYXhxdw?oc=5"
+        }
+      ],
+      "news_target_line": "뉴스 반영 추정 목표 매도가 **306,400원**(+22.1%, 등급 A) · 직전 리포트 대비 ▲3,700원 · 프리미엄 테마+1/뉴스+1/섹터+4/모멘텀-4% · 📰 원인 뉴스: global_risk_off(해외) -0.5%",
+      "entry_cap_line": "뉴스 반영 신규진입 상한가 **265,200원**(R/R≥1.6·ATR 4.9%×2≈손절 9.7% 기준) · 현재가 251,000원 🟡진입 가능 구간이나 falling knife(60일 -28%) — 추격 금지(추세 약세)(상한가보다 5.7% 낮음) · 직전 리포트 대비 ▲3,700원"
     },
     {
       "ticker": "373220",
@@ -2256,10 +2270,10 @@
       "consensus_rejected": null,
       "premium_pct": {
         "theme": 3.04,
-        "news": 0.58,
-        "sector": 7.79,
+        "news": 1.4,
+        "sector": 7.78,
         "momentum": 2.0,
-        "total": 13.41
+        "total": 14.22
       },
       "trend_gate": {
         "factor": 1.0,
@@ -2267,14 +2281,14 @@
         "pct_of_52w_high": 71.96,
         "ungated": {
           "theme": 3.04,
-          "news": 0.58
+          "news": 1.4
         }
       },
-      "raw_estimate": 430400.0,
+      "raw_estimate": 433500.0,
       "cap_applied": null,
-      "estimate": 430400.0,
-      "expected_return_pct": 20.2,
-      "entry_cap_price": 377600.0,
+      "estimate": 433500.0,
+      "expected_return_pct": 21.1,
+      "entry_cap_price": 380300.0,
       "entry_cap_basis": {
         "min_rr": 1.6,
         "min_rr_tier": "deep_bear",
@@ -2283,10 +2297,10 @@
         "formula": "목표가 / (1 + min_rr × 손절%)"
       },
       "in_buy_zone": true,
-      "entry_cap_gap_pct": 5.5,
+      "entry_cap_gap_pct": 6.2,
       "entry_cap_note": null,
       "entry_cap_caution": null,
-      "sector_activation": "현재 활발 — 주도 섹터(KOSPI 대비 60일 +19%p) · 섹터값 0.95(집중도 평소 1.54배·heat 0.925)",
+      "sector_activation": "현재 활발 — 주도 섹터(KOSPI 대비 60일 +19%p) · 섹터값 0.94(집중도 평소 1.54배·heat 0.922)",
       "sector_signals": {
         "group": "ev_battery",
         "median_excess_60d": 18.78,
@@ -2294,18 +2308,18 @@
         "min_signals": 3,
         "immersion_met": false,
         "sector_value": {
-          "sector_value": 0.947,
-          "heat": 0.925,
+          "sector_value": 0.945,
+          "heat": 0.922,
           "rs": 1.0,
           "conc_ratio": 1.54,
-          "median_excess_20d": 12.96,
+          "median_excess_20d": 17.0,
           "members": [
             "373220",
             "006400",
             "051910",
             "003670"
           ],
-          "as_of": "2026-12-15",
+          "as_of": "2026-12-16",
           "group": "ev_battery"
         }
       },
@@ -2360,7 +2374,7 @@
             "impact_pct": -4.0,
             "decay": 0.9,
             "auto_factor": 0.6,
-            "realized_since_event_pct": 17.89,
+            "realized_since_event_pct": 20.93,
             "contrib_pct": -2.16,
             "note": "과기정통부, LG엔솔 '사이버 침해 사고' 현장 조사 착수 - 뉴시스",
             "source_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE96NmpkMHlVdHBBRTZDQzJPc05NbXAzRUN5SmhJYl9JelpWNXFkS25WU2FoYThHU2txRV9TLXR4MzU0M1E1cDNGQTZMMXYzMldjem9QLXFWTEZ2ZGhXazl6Q9IBeEFVX3lxTFBjMm1fQTY1NFRQRGFfdVVMMThoU3IxUDVwcEN5eW5DVV9OVXZZNEdObjN6V0RlQU5lZjN2a2w4S3RjMjZib2YzeURYNnBWNUtVcmM1YlBSV2pSaGtGbERFX0pzOFM5dTFuX3RPRDEyYlg2U0NWODBqYQ?oc=5",
@@ -2370,31 +2384,17 @@
           },
           {
             "kind": "news_global",
-            "type": "global_rate_shock",
-            "date": "2026-12-02",
-            "impact_pct": -6.0,
-            "channel": "macro",
-            "transmission": 0.25,
-            "decay": 0.84,
-            "auto_factor": 0.6,
-            "realized_since_event_pct": 15.13,
-            "contrib_pct": -0.76,
-            "note": "French and Belgian borrowing costs surge - Brussels Signal",
-            "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNN0hmQnlvU2F6WXhEYnZHeXZVSEhLTHVtQ0xuUmp4cG9LQWZZb25jMkhPX2lMcVRwWmoxVDl6N3ljc3AyZmUycVI3NDJsSGNXRXlPNmphZFFDZXFCVmdXZzBVUV9LZjg4SWJsMHFiU25reHRmVE1adnVwWFZ0M2VxVQ?oc=5"
-          },
-          {
-            "kind": "news_global",
             "type": "global_risk_off",
-            "date": "2026-12-12",
+            "date": "2026-12-03",
             "impact_pct": -4.0,
             "channel": "macro",
             "transmission": 0.25,
-            "decay": 0.96,
+            "decay": 0.86,
             "auto_factor": 0.6,
-            "realized_since_event_pct": 4.5,
-            "contrib_pct": -0.57,
-            "note": "FTSE 100 sinks as global stock market rout dashes hopes of Santa rally - This is Money",
-            "source_url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxNQ3ptQm40R05tb2VJNWpFVkRsTEZPVGNBSDVMVmRSWUhLZVFJMUhNSHNxVWtkZERrMHpwV1pVZEdOMG4zdVZlcDd5NUJvdmRORlRGZnlsemhVc2F0M2FCekFyOUtfUGpyX2pGdGdMbVcwaGkxSVc0X3BIcUFPallEbE44ZDRwM0l2NV9uTGItZ3hfdVFIR2JSSlpwNTBfZE52OWcxb05DY0VuTUtXVnlaak9NSHJtUURGaFJvY2FUSU85ZG5YcW1DRm9hWEtkY2pJOWZBOG5qWkVXc3dlaENmbHpReHUxYnkzWFJsQVVXVDYtSl8ya2tzSl9nM0hkM256aGVlZHZBOG1hclR4QkpYbEVaZw?oc=5"
+            "realized_since_event_pct": 18.5,
+            "contrib_pct": -0.51,
+            "note": "Stocks Pressured as Bitcoin Rout Spurs Risk-Off in Asset Markets - Nasdaq",
+            "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQRjZrWDdWbS1QTEhDZGF2ZWk1U1VlSjY5aXNPWmllcFdzWjJ6Vzk1Uzh2Mnk2S2lyY3dyRmtyMklpRHRuLXdPNmhBMXpsM1dHME1JOXpyQ21ISUN5cmtvQjdFTERWSHd5NTJReVU5ZnhZSVQxOGhBYlBZWVd6NjR3d1dJUnNzanREU3hPYXhxdw?oc=5"
           },
           {
             "kind": "catalyst",
@@ -2440,34 +2440,43 @@
         "prev_estimate": 431200.0,
         "prev_as_of": "2026-12-16T15:05:21+09:00",
         "prev_slot": "2026-12-16-15",
-        "estimate_delta_krw": -800.0,
-        "entry_cap_delta_krw": -900.0,
-        "news_pct_delta": 0.0,
-        "expected_return_delta_pct": 0.3
+        "estimate_delta_krw": 2300.0,
+        "entry_cap_delta_krw": 1800.0,
+        "news_pct_delta": 0.82,
+        "expected_return_delta_pct": 1.2
       },
-      "new_news_since_prev": [],
-      "news_target_line": "뉴스 반영 추정 목표 매도가 **430,400원**(+20.2%, 등급 A) · 직전 리포트 대비 ▼800원 · 프리미엄 테마+3/뉴스+1/섹터+8/모멘텀+2%",
-      "entry_cap_line": "뉴스 반영 신규진입 상한가 **377,600원**(R/R≥1.6·ATR 4.4%×2≈손절 8.7% 기준) · 현재가 358,000원 🟢진입 가능(현재가가 상한가보다 5.5% 낮음) · 직전 리포트 대비 ▼900원"
+      "new_news_since_prev": [
+        {
+          "kind": "news_global",
+          "type": "global_risk_off",
+          "date": "2026-12-03",
+          "contrib_pct": -0.51,
+          "note": "Stocks Pressured as Bitcoin Rout Spurs Risk-Off in Asset Markets - Nasdaq",
+          "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQRjZrWDdWbS1QTEhDZGF2ZWk1U1VlSjY5aXNPWmllcFdzWjJ6Vzk1Uzh2Mnk2S2lyY3dyRmtyMklpRHRuLXdPNmhBMXpsM1dHME1JOXpyQ21ISUN5cmtvQjdFTERWSHd5NTJReVU5ZnhZSVQxOGhBYlBZWVd6NjR3d1dJUnNzanREU3hPYXhxdw?oc=5"
+        }
+      ],
+      "news_target_line": "뉴스 반영 추정 목표 매도가 **433,500원**(+21.1%, 등급 A) · 직전 리포트 대비 ▲2,300원 · 프리미엄 테마+3/뉴스+1/섹터+8/모멘텀+2% · 📰 원인 뉴스: global_risk_off(해외) -0.5%",
+      "entry_cap_line": "뉴스 반영 신규진입 상한가 **380,300원**(R/R≥1.6·ATR 4.4%×2≈손절 8.7% 기준) · 현재가 358,000원 🟢진입 가능(현재가가 상한가보다 6.2% 낮음) · 직전 리포트 대비 ▲1,800원"
     },
     {
       "ticker": "086790",
       "name": "하나금융지주",
       "sector": "금융/은행",
-      "current_price": 106000.0,
-      "anchor_price": 111400.0,
-      "anchor_basis": "PER 밴드 중앙값 적정가 116,705 + 현재가 106,000 평균",
+      "current_price": 105800.0,
+      "anchor_price": 111300.0,
+      "anchor_basis": "PER 밴드 중앙값 적정가 116,705 + 현재가 105,800 평균",
       "consensus_rejected": null,
       "premium_pct": {
         "theme": 2.94,
         "news": 2.53,
-        "sector": 3.38,
+        "sector": 3.45,
         "momentum": -1.5,
-        "total": 7.35
+        "total": 7.42
       },
       "trend_gate": {
         "factor": 0.6,
-        "excess60_vs_kospi_pct": 1.51,
-        "pct_of_52w_high": 74.39,
+        "excess60_vs_kospi_pct": 1.37,
+        "pct_of_52w_high": 74.25,
         "ungated": {
           "theme": 4.9,
           "news": 4.22
@@ -2476,20 +2485,20 @@
       "raw_estimate": 119500.0,
       "cap_applied": null,
       "estimate": 119500.0,
-      "expected_return_pct": 12.7,
+      "expected_return_pct": 12.9,
       "entry_cap_price": 102800.0,
       "entry_cap_basis": {
         "min_rr": 1.6,
         "min_rr_tier": "deep_bear",
-        "stop_frac_pct": 10.1,
-        "stop_basis": "ATR 5.1%×2≈손절 10.1%",
+        "stop_frac_pct": 10.2,
+        "stop_basis": "ATR 5.1%×2≈손절 10.2%",
         "formula": "목표가 / (1 + min_rr × 손절%)"
       },
       "in_buy_zone": false,
-      "entry_cap_gap_pct": -3.0,
+      "entry_cap_gap_pct": -2.8,
       "entry_cap_note": null,
       "entry_cap_caution": null,
-      "sector_activation": "부분 몰입(1/3) — 약 2~4개월 내 회복 가능성 · 섹터값 0.35(집중도 평소 1.2배·heat 0.495)",
+      "sector_activation": "부분 몰입(1/3) — 약 2~4개월 내 회복 가능성 · 섹터값 0.36(집중도 평소 1.21배·heat 0.517)",
       "sector_signals": {
         "group": "value_up",
         "median_excess_60d": 6.72,
@@ -2497,11 +2506,11 @@
         "min_signals": 3,
         "immersion_met": false,
         "sector_value": {
-          "sector_value": 0.346,
-          "heat": 0.495,
+          "sector_value": 0.362,
+          "heat": 0.517,
           "rs": 0.0,
-          "conc_ratio": 1.2,
-          "median_excess_20d": -8.74,
+          "conc_ratio": 1.21,
+          "median_excess_20d": -6.68,
           "members": [
             "105560",
             "055550",
@@ -2509,7 +2518,7 @@
             "005490",
             "028260"
           ],
-          "as_of": "2026-12-15",
+          "as_of": "2026-12-16",
           "group": "value_up"
         }
       },
@@ -2517,12 +2526,12 @@
       "grade_capped_by_band": false,
       "band_freshness": {
         "metric": "PER",
-        "current_multiple": 6.24,
+        "current_multiple": 6.22,
         "band": [
           4.44,
           9.29
         ],
-        "position": 0.37,
+        "position": 0.368,
         "detached": false,
         "direction": null,
         "days_outside": 0,
@@ -2556,7 +2565,7 @@
             "impact_pct": 3.0,
             "decay": 0.99,
             "auto_factor": 0.6,
-            "realized_since_event_pct": 0.0,
+            "realized_since_event_pct": -0.78,
             "contrib_pct": 1.78,
             "note": "투자 고수 톱픽은 하나금융지주 [한경 프리미엄9 TODAY] - TradingView",
             "source_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9TUTMyQ0FqRm1GRXJkMkFCc2tmci1BbndjdEJPRUNScE1yeEZfbXZQblJ2eVItN0xyUUlGa09Fek9KaEpmS3AzR1lqRTlyZ25sZTlkTFhMdWxXeG9SUVdvLUFfSE1KNEgx?oc=5",
@@ -2590,7 +2599,7 @@
           }
         ],
         "earnings_signal": "growth",
-        "ret_60d_pct": -23.47,
+        "ret_60d_pct": -23.61,
         "next_catalyst": {
           "kind": "catalyst",
           "type": "earnings_report",
@@ -2611,41 +2620,41 @@
         "estimate_delta_krw": -100.0,
         "entry_cap_delta_krw": -100.0,
         "news_pct_delta": 0.0,
-        "expected_return_delta_pct": 0.0
+        "expected_return_delta_pct": 0.2
       },
       "new_news_since_prev": [],
-      "news_target_line": "뉴스 반영 추정 목표 매도가 **119,500원**(+12.7%, 등급 A) · 직전 리포트 대비 ▼100원 · 프리미엄 테마+3/뉴스+3/섹터+3/모멘텀-2%",
-      "entry_cap_line": "뉴스 반영 신규진입 상한가 **102,800원**(R/R≥1.6·ATR 5.1%×2≈손절 10.1% 기준) · 현재가 106,000원 🔴신규 진입 매력 낮음(상승여력<R/R×손절 — 상한가 3.0% 상회) · 직전 리포트 대비 ▼100원"
+      "news_target_line": "뉴스 반영 추정 목표 매도가 **119,500원**(+12.9%, 등급 A) · 직전 리포트 대비 ▼100원 · 프리미엄 테마+3/뉴스+3/섹터+3/모멘텀-2%",
+      "entry_cap_line": "뉴스 반영 신규진입 상한가 **102,800원**(R/R≥1.6·ATR 5.1%×2≈손절 10.2% 기준) · 현재가 105,800원 🔴신규 진입 매력 낮음(상승여력<R/R×손절 — 상한가 2.8% 상회) · 직전 리포트 대비 ▼100원"
     },
     {
       "ticker": "055550",
       "name": "신한지주",
       "sector": "금융/은행",
-      "current_price": 80900.0,
+      "current_price": 81000.0,
       "anchor_price": 90900.0,
-      "anchor_basis": "PER 밴드 중앙값 적정가 100,864 + 현재가 80,900 평균",
+      "anchor_basis": "PER 밴드 중앙값 적정가 100,864 + 현재가 81,000 평균",
       "consensus_rejected": null,
       "premium_pct": {
         "theme": 1.47,
-        "news": -1.82,
-        "sector": 3.38,
+        "news": -2.33,
+        "sector": 3.45,
         "momentum": -3.5,
-        "total": -0.47
+        "total": -0.91
       },
       "trend_gate": {
         "factor": 0.3,
-        "excess60_vs_kospi_pct": -4.12,
-        "pct_of_52w_high": 69.44,
+        "excess60_vs_kospi_pct": -4.03,
+        "pct_of_52w_high": 69.53,
         "ungated": {
           "theme": 4.9,
-          "news": -0.36
+          "news": -0.87
         }
       },
-      "raw_estimate": 90500.0,
+      "raw_estimate": 90100.0,
       "cap_applied": null,
-      "estimate": 90500.0,
-      "expected_return_pct": 11.9,
-      "entry_cap_price": 78600.0,
+      "estimate": 90100.0,
+      "expected_return_pct": 11.2,
+      "entry_cap_price": 78300.0,
       "entry_cap_basis": {
         "min_rr": 1.6,
         "min_rr_tier": "deep_bear",
@@ -2654,10 +2663,10 @@
         "formula": "목표가 / (1 + min_rr × 손절%)"
       },
       "in_buy_zone": false,
-      "entry_cap_gap_pct": -2.8,
+      "entry_cap_gap_pct": -3.3,
       "entry_cap_note": null,
       "entry_cap_caution": null,
-      "sector_activation": "부분 몰입(1/3) — 약 2~4개월 내 회복 가능성 · 섹터값 0.35(집중도 평소 1.2배·heat 0.495)",
+      "sector_activation": "부분 몰입(1/3) — 약 2~4개월 내 회복 가능성 · 섹터값 0.36(집중도 평소 1.21배·heat 0.517)",
       "sector_signals": {
         "group": "value_up",
         "median_excess_60d": 6.72,
@@ -2665,11 +2674,11 @@
         "min_signals": 3,
         "immersion_met": false,
         "sector_value": {
-          "sector_value": 0.346,
-          "heat": 0.495,
+          "sector_value": 0.362,
+          "heat": 0.517,
           "rs": 0.0,
-          "conc_ratio": 1.2,
-          "median_excess_20d": -8.74,
+          "conc_ratio": 1.21,
+          "median_excess_20d": -6.68,
           "members": [
             "105560",
             "055550",
@@ -2677,7 +2686,7 @@
             "005490",
             "028260"
           ],
-          "as_of": "2026-12-15",
+          "as_of": "2026-12-16",
           "group": "value_up"
         }
       },
@@ -2685,12 +2694,12 @@
       "grade_capped_by_band": false,
       "band_freshness": {
         "metric": "PER",
-        "current_multiple": 6.64,
+        "current_multiple": 6.65,
         "band": [
           5.1,
           11.45
         ],
-        "position": 0.242,
+        "position": 0.243,
         "detached": false,
         "direction": null,
         "days_outside": 0,
@@ -2724,7 +2733,7 @@
             "impact_pct": 4.0,
             "decay": 0.87,
             "auto_factor": 0.6,
-            "realized_since_event_pct": -3.91,
+            "realized_since_event_pct": -3.9,
             "contrib_pct": 2.08,
             "note": "S&P500 자사주 매입 사상 최대…KB금융·신한지주도 주주환원 주목 - 핀포인트뉴스",
             "source_url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5rbW9tTXlhUjBfSF9jQ3ZlOTl3dDk3WjIxTGdMQVhDY0R6Zzd6a0t1SHBOaUhHclcwa21UdEdZemdvZWFwUG5HeFdmRy0xMTV1NE8tUkNUaDlhV2lqTnEwMzMtYk1HUng3a1FPQXcxMDdfaW_SAXdBVV95cUxQT1BFZHEzSV8xNk5DRlpPdGhLRHBydnBKU2lyR0FOLTVJb2hFT2RPZENiVHZmdWZTX0VVZGtfTmUwXzhiVkM0SzJDUk9XZHB0UXFRU2dubGZ5X3V3VmJNQ1VuUWlXMmlsWFZXWG9HRnZnZkFXSWJnTQ?oc=5",
@@ -2732,6 +2741,20 @@
               "자사주매입",
               "주주환원"
             ]
+          },
+          {
+            "kind": "news_global",
+            "type": "global_risk_off",
+            "date": "2026-12-03",
+            "impact_pct": -4.0,
+            "channel": "macro",
+            "transmission": 0.25,
+            "decay": 0.86,
+            "auto_factor": 0.6,
+            "realized_since_event_pct": 1.13,
+            "contrib_pct": -0.51,
+            "note": "Stocks Pressured as Bitcoin Rout Spurs Risk-Off in Asset Markets - Nasdaq",
+            "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQRjZrWDdWbS1QTEhDZGF2ZWk1U1VlSjY5aXNPWmllcFdzWjJ6Vzk1Uzh2Mnk2S2lyY3dyRmtyMklpRHRuLXdPNmhBMXpsM1dHME1JOXpyQ21ISUN5cmtvQjdFTERWSHd5NTJReVU5ZnhZSVQxOGhBYlBZWVd6NjR3d1dJUnNzanREU3hPYXhxdw?oc=5"
           },
           {
             "kind": "catalyst",
@@ -2759,7 +2782,7 @@
           }
         ],
         "earnings_signal": "decline",
-        "ret_60d_pct": -29.1,
+        "ret_60d_pct": -29.01,
         "next_catalyst": {
           "kind": "catalyst",
           "type": "earnings_report",
@@ -2777,292 +2800,23 @@
         "prev_estimate": 90500.0,
         "prev_as_of": "2026-12-16T15:05:21+09:00",
         "prev_slot": "2026-12-16-15",
-        "estimate_delta_krw": 0.0,
-        "entry_cap_delta_krw": 0.0,
-        "news_pct_delta": 0.0,
-        "expected_return_delta_pct": 0.0
+        "estimate_delta_krw": -400.0,
+        "entry_cap_delta_krw": -300.0,
+        "news_pct_delta": -0.51,
+        "expected_return_delta_pct": -0.7
       },
-      "new_news_since_prev": [],
-      "news_target_line": "뉴스 반영 추정 목표 매도가 **90,500원**(+11.9%, 등급 A) · 직전 대비 변동 없음 · 프리미엄 테마+1/뉴스-2/섹터+3/모멘텀-4%",
-      "entry_cap_line": "뉴스 반영 신규진입 상한가 **78,600원**(R/R≥1.6·ATR 4.7%×2≈손절 9.5% 기준) · 현재가 80,900원 🔴신규 진입 매력 낮음(상승여력<R/R×손절 — 상한가 2.8% 상회)"
-    },
-    {
-      "ticker": "006400",
-      "name": "삼성SDI",
-      "sector": "2차전지",
-      "current_price": 484500.0,
-      "anchor_price": 451400.0,
-      "anchor_basis": "PBR 밴드 중앙값 적정가 418,219 + 현재가 484,500 평균",
-      "consensus_rejected": null,
-      "premium_pct": {
-        "theme": 3.92,
-        "news": 6.76,
-        "sector": 7.79,
-        "momentum": 1.0,
-        "total": 19.47
-      },
-      "trend_gate": {
-        "factor": 1.0,
-        "excess60_vs_kospi_pct": 13.88,
-        "pct_of_52w_high": 67.01,
-        "ungated": {
-          "theme": 3.92,
-          "news": 6.76
+      "new_news_since_prev": [
+        {
+          "kind": "news_global",
+          "type": "global_risk_off",
+          "date": "2026-12-03",
+          "contrib_pct": -0.51,
+          "note": "Stocks Pressured as Bitcoin Rout Spurs Risk-Off in Asset Markets - Nasdaq",
+          "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQRjZrWDdWbS1QTEhDZGF2ZWk1U1VlSjY5aXNPWmllcFdzWjJ6Vzk1Uzh2Mnk2S2lyY3dyRmtyMklpRHRuLXdPNmhBMXpsM1dHME1JOXpyQ21ISUN5cmtvQjdFTERWSHd5NTJReVU5ZnhZSVQxOGhBYlBZWVd6NjR3d1dJUnNzanREU3hPYXhxdw?oc=5"
         }
-      },
-      "raw_estimate": 539200.0,
-      "cap_applied": null,
-      "estimate": 539200.0,
-      "expected_return_pct": 11.3,
-      "entry_cap_price": 451700.0,
-      "entry_cap_basis": {
-        "min_rr": 1.6,
-        "min_rr_tier": "deep_bear",
-        "stop_frac_pct": 12.1,
-        "stop_basis": "ATR 6.0%×2≈손절 12.1%",
-        "formula": "목표가 / (1 + min_rr × 손절%)"
-      },
-      "in_buy_zone": false,
-      "entry_cap_gap_pct": -6.8,
-      "entry_cap_note": null,
-      "entry_cap_caution": null,
-      "sector_activation": "현재 활발 — 주도 섹터(KOSPI 대비 60일 +19%p) · 섹터값 0.95(집중도 평소 1.54배·heat 0.925)",
-      "sector_signals": {
-        "group": "ev_battery",
-        "median_excess_60d": 18.78,
-        "signals_met": 2,
-        "min_signals": 3,
-        "immersion_met": false,
-        "sector_value": {
-          "sector_value": 0.947,
-          "heat": 0.925,
-          "rs": 1.0,
-          "conc_ratio": 1.54,
-          "median_excess_20d": 12.96,
-          "members": [
-            "373220",
-            "006400",
-            "051910",
-            "003670"
-          ],
-          "as_of": "2026-12-15",
-          "group": "ev_battery"
-        }
-      },
-      "grade": "A",
-      "grade_capped_by_band": false,
-      "band_freshness": {
-        "metric": "PBR",
-        "current_multiple": 1.57,
-        "band": [
-          0.69,
-          2.02
-        ],
-        "position": 0.661,
-        "detached": false,
-        "direction": null,
-        "days_outside": 0,
-        "reseed_required": false,
-        "note": null
-      },
-      "data_layers": {
-        "valuation_band": true,
-        "consensus_target": false,
-        "price_snapshot": true,
-        "theme_exposure": true,
-        "sector_group": true,
-        "earnings_signal": true
-      },
-      "detail": {
-        "theme_parts": [
-          {
-            "theme": "ev_battery",
-            "exposure": 0.8,
-            "strength": 0.6,
-            "horizon": "3-7y",
-            "horizon_discount": 0.2,
-            "contrib_pct": 1.92
-          },
-          {
-            "theme": "power_grid_ai",
-            "exposure": 0.6,
-            "strength": 0.75,
-            "horizon": "3-6y",
-            "horizon_discount": 0.222,
-            "contrib_pct": 2.0
-          }
-        ],
-        "news_parts": [
-          {
-            "kind": "news_auto",
-            "type": "analyst_target_upgrade",
-            "date": "2026-12-13",
-            "impact_pct": 3.0,
-            "decay": 0.97,
-            "auto_factor": 0.6,
-            "realized_since_event_pct": 4.44,
-            "contrib_pct": 0.0,
-            "note": "\"삼성SDI, 전력 인프라 기업으로 재평가…목표가↑\"-iM - TradingView",
-            "source_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9SZjVRY1N6TkNpemZJb0swSkVJVHJlYjNPUGRoTFdoVmtsbWRHTlhqS2NHeDhCNkdndjVza3NrMXNPNTNkYzluc3lfOENtTThNUjlRQ0tJZ0pkUGdna3JSWGtVRnFWeXpQ?oc=5",
-            "matched_keywords": [
-              "목표가↑"
-            ]
-          },
-          {
-            "kind": "news_auto",
-            "type": "capex_expansion",
-            "date": "2026-12-16",
-            "impact_pct": 3.0,
-            "decay": 1.0,
-            "auto_factor": 0.6,
-            "realized_since_event_pct": 0.0,
-            "contrib_pct": 1.8,
-            "note": "삼성SDI, 헝가리 괴드 공장 증설 2028년 가동과 현지 인력 60% 초과 확대 - 글로벌이코노믹",
-            "source_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOclUzS01oUTNOWlFhVzVESFFPNF9tRFdCVzhBVHlaODc5Y3ZtTHBtZlE2SVpCRDUzUko1QmhFMi1fX3lDdHZINUZHX2x4XzRMSGQtdGlRYTNFNnVWMk5lQlF3Z1BOLWRlUG9TcEJnOFlZWDNfQ1diX2Y1STM0dDVKSWhR?oc=5",
-            "matched_keywords": [
-              "증설"
-            ]
-          },
-          {
-            "kind": "news_auto",
-            "type": "order_backlog_surprise",
-            "date": "2026-12-10",
-            "impact_pct": 5.0,
-            "decay": 0.93,
-            "auto_factor": 0.6,
-            "realized_since_event_pct": 6.9,
-            "contrib_pct": 0.0,
-            "note": "지에프아이, 삼성SDI 수주 확대로 ESS 안전시스템 공급 증가 기대 - 뉴스핌",
-            "source_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE96THY1b0VCRlFOb2VMRjh2d1JuaklVU1E2YlA1QXhXQk1kQWhPaWZGMU5meUdvbWI1dExXWHBsVFFIMUZVckRUY3VENXNjTzhjalBPeHBjWlF4YXlI?oc=5",
-            "matched_keywords": [
-              "수주확대"
-            ]
-          },
-          {
-            "kind": "news_auto",
-            "type": "policy_support",
-            "date": "2026-12-15",
-            "impact_pct": 3.0,
-            "decay": 0.99,
-            "auto_factor": 0.6,
-            "realized_since_event_pct": 0.0,
-            "contrib_pct": 1.78,
-            "note": "삼성SDI 美 LFP 사업, 세액공제 축소에 가격 경쟁 '딜레마' - 블로터",
-            "source_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1EblRtUndiaElSNUlXa0x4ZGpoSXNrUmZCZlRFdXBMQ0NKcHA2bV92ZUlFbnlWZDJxU05ILWJCdWsxOEJ4M21rblpMUGMzWjBiZ0FzenpFTFJWbkl3bDFYQ1dVeXh3c2ZQ0gFsQVVfeXFMTTU2Y2hueklTZ1A5dW5rSWFyel9aZEVGdm9md3dNNEpZTVItUnhwUWtpOWs1d2J2bXR0SWw5VTlJTVN2UUpMQTBUX2JxYnZ1UW9fREZtUkxxdmtnVDJHVDNNREhvQlF1M0R0MTRF?oc=5",
-            "matched_keywords": [
-              "세액공제"
-            ]
-          },
-          {
-            "kind": "news_auto",
-            "type": "regulation_or_tariff",
-            "date": "2026-12-11",
-            "impact_pct": -4.0,
-            "decay": 0.94,
-            "auto_factor": 0.6,
-            "realized_since_event_pct": 4.44,
-            "contrib_pct": -2.27,
-            "note": "삼성SDI·SK온, 헝가리 정부 규제 강화에도 \"공장 이전 계획 없다\" 선그어 By The Guru - Investing.com 한국어",
-            "source_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9wWnBWWG5pRlljN3NzSFl6VVByM3F0WTJfUXRGdUpjZDB1d1NDVm40YThZay0wd1hGWlBEbTJydGQ3ZjBoMkRGSEt4d29zeldBLVJ3UzU4S094clluYm1tR2M2MUVGWWlNcmNGQnRDZjU?oc=5",
-            "matched_keywords": [
-              "규제강화"
-            ]
-          },
-          {
-            "kind": "news_auto",
-            "type": "tech_breakthrough",
-            "date": "2026-12-14",
-            "impact_pct": 6.0,
-            "decay": 0.98,
-            "auto_factor": 0.6,
-            "realized_since_event_pct": 0.81,
-            "contrib_pct": 2.71,
-            "note": "[IB토마토]필에너지, 삼성SDI 의존도 99%…전고체 승부수에 유동성 복병 - 뉴스토마토",
-            "source_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE42ajNsc2lyRWFMbVpBcmFoeTRVdEpVZkhBcE10TXBMamRQaHJsMXJIRkJqeXMzSGtmZU5QajBET0xSdUJKMWw1dng4SnUxVTM4THlYbWpQSUxWZGdrQ2c2bw?oc=5",
-            "matched_keywords": [
-              "전고체"
-            ]
-          },
-          {
-            "kind": "news_global",
-            "type": "global_rate_shock",
-            "date": "2026-12-02",
-            "impact_pct": -6.0,
-            "channel": "macro",
-            "transmission": 0.25,
-            "decay": 0.84,
-            "auto_factor": 0.6,
-            "realized_since_event_pct": 9.7,
-            "contrib_pct": -0.76,
-            "note": "French and Belgian borrowing costs surge - Brussels Signal",
-            "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNN0hmQnlvU2F6WXhEYnZHeXZVSEhLTHVtQ0xuUmp4cG9LQWZZb25jMkhPX2lMcVRwWmoxVDl6N3ljc3AyZmUycVI3NDJsSGNXRXlPNmphZFFDZXFCVmdXZzBVUV9LZjg4SWJsMHFiU25reHRmVE1adnVwWFZ0M2VxVQ?oc=5"
-          },
-          {
-            "kind": "news_global",
-            "type": "global_risk_off",
-            "date": "2026-12-12",
-            "impact_pct": -4.0,
-            "channel": "macro",
-            "transmission": 0.25,
-            "decay": 0.96,
-            "auto_factor": 0.6,
-            "realized_since_event_pct": 4.44,
-            "contrib_pct": -0.57,
-            "note": "FTSE 100 sinks as global stock market rout dashes hopes of Santa rally - This is Money",
-            "source_url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxNQ3ptQm40R05tb2VJNWpFVkRsTEZPVGNBSDVMVmRSWUhLZVFJMUhNSHNxVWtkZERrMHpwV1pVZEdOMG4zdVZlcDd5NUJvdmRORlRGZnlsemhVc2F0M2FCekFyOUtfUGpyX2pGdGdMbVcwaGkxSVc0X3BIcUFPallEbE44ZDRwM0l2NV9uTGItZ3hfdVFIR2JSSlpwNTBfZE52OWcxb05DY0VuTUtXVnlaak9NSHJtUURGaFJvY2FUSU85ZG5YcW1DRm9hWEtkY2pJOWZBOG5qWkVXc3dlaENmbHpReHUxYnkzWFJsQVVXVDYtSl8ya2tzSl9nM0hkM256aGVlZHZBOG1hclR4QkpYbEVaZw?oc=5"
-          },
-          {
-            "kind": "catalyst",
-            "type": "earnings_report",
-            "date": "2027-03-31",
-            "d_day": 105,
-            "impact_pct": 6.0,
-            "direction": 1.0,
-            "time_weight": 0.79,
-            "probability": 0.6,
-            "contrib_pct": 2.86,
-            "id": "006400-2026FY-earnings"
-          },
-          {
-            "kind": "catalyst",
-            "type": "earnings_report",
-            "date": "2027-05-15",
-            "d_day": 150,
-            "impact_pct": 3.0,
-            "direction": 1.0,
-            "time_weight": 0.67,
-            "probability": 0.6,
-            "contrib_pct": 1.21,
-            "id": "006400-20271Q-earnings"
-          }
-        ],
-        "earnings_signal": "strong_growth",
-        "ret_60d_pct": -11.1,
-        "next_catalyst": {
-          "kind": "catalyst",
-          "type": "earnings_report",
-          "date": "2027-03-31",
-          "d_day": 105,
-          "impact_pct": 6.0,
-          "direction": 1.0,
-          "time_weight": 0.79,
-          "probability": 0.6,
-          "contrib_pct": 2.86,
-          "id": "006400-2026FY-earnings"
-        }
-      },
-      "delta_vs_prev": {
-        "prev_estimate": 538900.0,
-        "prev_as_of": "2026-12-16T15:05:21+09:00",
-        "prev_slot": "2026-12-16-15",
-        "estimate_delta_krw": 300.0,
-        "entry_cap_delta_krw": 300.0,
-        "news_pct_delta": 0.0,
-        "expected_return_delta_pct": 0.0
-      },
-      "new_news_since_prev": [],
-      "news_target_line": "뉴스 반영 추정 목표 매도가 **539,200원**(+11.3%, 등급 A) · 직전 리포트 대비 ▲300원 · 프리미엄 테마+4/뉴스+7/섹터+8/모멘텀+1%",
-      "entry_cap_line": "뉴스 반영 신규진입 상한가 **451,700원**(R/R≥1.6·ATR 6.0%×2≈손절 12.1% 기준) · 현재가 484,500원 🔴신규 진입 매력 낮음(상승여력<R/R×손절 — 상한가 6.8% 상회) · 직전 리포트 대비 ▲300원"
+      ],
+      "news_target_line": "뉴스 반영 추정 목표 매도가 **90,100원**(+11.2%, 등급 A) · 직전 리포트 대비 ▼400원 · 프리미엄 테마+1/뉴스-2/섹터+3/모멘텀-4% · 📰 원인 뉴스: global_risk_off(해외) -0.5%",
+      "entry_cap_line": "뉴스 반영 신규진입 상한가 **78,300원**(R/R≥1.6·ATR 4.7%×2≈손절 9.5% 기준) · 현재가 81,000원 🔴신규 진입 매력 낮음(상승여력<R/R×손절 — 상한가 3.3% 상회) · 직전 리포트 대비 ▼300원"
     },
     {
       "ticker": "042700",
@@ -3074,10 +2828,10 @@
       "consensus_rejected": null,
       "premium_pct": {
         "theme": 3.05,
-        "news": 2.92,
-        "sector": 2.76,
+        "news": 1.93,
+        "sector": 3.06,
         "momentum": -2.5,
-        "total": 6.23
+        "total": 5.54
       },
       "trend_gate": {
         "factor": 0.6,
@@ -3085,14 +2839,14 @@
         "pct_of_52w_high": 40.31,
         "ungated": {
           "theme": 5.09,
-          "news": 5.75
+          "news": 3.56
         }
       },
-      "raw_estimate": 190800.0,
+      "raw_estimate": 189600.0,
       "cap_applied": null,
-      "estimate": 190800.0,
-      "expected_return_pct": 11.1,
-      "entry_cap_price": 153000.0,
+      "estimate": 189600.0,
+      "expected_return_pct": 10.4,
+      "entry_cap_price": 152000.0,
       "entry_cap_basis": {
         "min_rr": 1.6,
         "min_rr_tier": "deep_bear",
@@ -3101,10 +2855,10 @@
         "formula": "목표가 / (1 + min_rr × 손절%)"
       },
       "in_buy_zone": false,
-      "entry_cap_gap_pct": -10.9,
+      "entry_cap_gap_pct": -11.5,
       "entry_cap_note": null,
       "entry_cap_caution": null,
-      "sector_activation": "부분 몰입(1/3) — 약 2~4개월 내 회복 가능성 · 섹터값 0.19(집중도 평소 0.95배·heat 0.19)",
+      "sector_activation": "부분 몰입(1/3) — 약 2~4개월 내 회복 가능성 · 섹터값 0.27(집중도 평소 0.95배·heat 0.187)",
       "sector_signals": {
         "group": "ai_memory_hbm",
         "median_excess_60d": -4.61,
@@ -3112,17 +2866,17 @@
         "min_signals": 3,
         "immersion_met": false,
         "sector_value": {
-          "sector_value": 0.189,
-          "heat": 0.19,
-          "rs": 0.184,
+          "sector_value": 0.266,
+          "heat": 0.187,
+          "rs": 0.452,
           "conc_ratio": 0.95,
-          "median_excess_20d": -2.24,
+          "median_excess_20d": 1.78,
           "members": [
             "005930",
             "000660",
             "042700"
           ],
-          "as_of": "2026-12-15",
+          "as_of": "2026-12-16",
           "group": "ai_memory_hbm"
         }
       },
@@ -3169,8 +2923,8 @@
             "impact_pct": 4.0,
             "decay": 0.98,
             "auto_factor": 0.6,
-            "realized_since_event_pct": 1.99,
-            "contrib_pct": 0.36,
+            "realized_since_event_pct": 7.44,
+            "contrib_pct": 0.0,
             "note": "[종목 브리핑] 한미반도체, 200억원 자사주 취득 추진 - 비건뉴스",
             "source_url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1kbkZycUUxYkRBaWNnc3hYa3RLSlhRTFZwLTZaTmk4Q1lQalN5Z3ZYd0ZwNm5NcVdPQkpVUFlTY3pxRUFXVXVOZ3F0VUJSbEM3RWh4ZmdzdWpGbF9mX1pDaVNQTFhOZw?oc=5",
             "matched_keywords": [
@@ -3184,8 +2938,8 @@
             "impact_pct": 8.0,
             "decay": 0.94,
             "auto_factor": 0.6,
-            "realized_since_event_pct": 1.88,
-            "contrib_pct": 2.65,
+            "realized_since_event_pct": 7.39,
+            "contrib_pct": 0.0,
             "note": "[12월 11일 주요공시] 에쓰오일 공급계약·한미반도체 자사주 취득 - 데이터포커스",
             "source_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBSZXV2aGhjUzJZcFNCRmU2a0FORFphWFFFVkptZDc1dmFnSjZ6Mjd5eDVtakcxV3N3MGF6MmRMVFJKVklSbjhSM2lEM09VUXg4OVZCakx1T3MzOWpuQnVNaDU3TE1MOTQ0U0RZWA?oc=5",
             "matched_keywords": [
@@ -3194,31 +2948,17 @@
           },
           {
             "kind": "news_global",
-            "type": "global_rate_shock",
-            "date": "2026-12-02",
-            "impact_pct": -6.0,
-            "channel": "macro",
-            "transmission": 0.25,
-            "decay": 0.84,
-            "auto_factor": 0.6,
-            "realized_since_event_pct": 0.63,
-            "contrib_pct": -0.76,
-            "note": "French and Belgian borrowing costs surge - Brussels Signal",
-            "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNN0hmQnlvU2F6WXhEYnZHeXZVSEhLTHVtQ0xuUmp4cG9LQWZZb25jMkhPX2lMcVRwWmoxVDl6N3ljc3AyZmUycVI3NDJsSGNXRXlPNmphZFFDZXFCVmdXZzBVUV9LZjg4SWJsMHFiU25reHRmVE1adnVwWFZ0M2VxVQ?oc=5"
-          },
-          {
-            "kind": "news_global",
             "type": "global_risk_off",
-            "date": "2026-12-12",
+            "date": "2026-12-03",
             "impact_pct": -4.0,
             "channel": "macro",
             "transmission": 0.25,
-            "decay": 0.96,
+            "decay": 0.86,
             "auto_factor": 0.6,
-            "realized_since_event_pct": 1.88,
-            "contrib_pct": -0.57,
-            "note": "FTSE 100 sinks as global stock market rout dashes hopes of Santa rally - This is Money",
-            "source_url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxNQ3ptQm40R05tb2VJNWpFVkRsTEZPVGNBSDVMVmRSWUhLZVFJMUhNSHNxVWtkZERrMHpwV1pVZEdOMG4zdVZlcDd5NUJvdmRORlRGZnlsemhVc2F0M2FCekFyOUtfUGpyX2pGdGdMbVcwaGkxSVc0X3BIcUFPallEbE44ZDRwM0l2NV9uTGItZ3hfdVFIR2JSSlpwNTBfZE52OWcxb05DY0VuTUtXVnlaak9NSHJtUURGaFJvY2FUSU85ZG5YcW1DRm9hWEtkY2pJOWZBOG5qWkVXc3dlaENmbHpReHUxYnkzWFJsQVVXVDYtSl8ya2tzSl9nM0hkM256aGVlZHZBOG1hclR4QkpYbEVaZw?oc=5"
+            "realized_since_event_pct": 2.86,
+            "contrib_pct": -0.51,
+            "note": "Stocks Pressured as Bitcoin Rout Spurs Risk-Off in Asset Markets - Nasdaq",
+            "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQRjZrWDdWbS1QTEhDZGF2ZWk1U1VlSjY5aXNPWmllcFdzWjJ6Vzk1Uzh2Mnk2S2lyY3dyRmtyMklpRHRuLXdPNmhBMXpsM1dHME1JOXpyQ21ISUN5cmtvQjdFTERWSHd5NTJReVU5ZnhZSVQxOGhBYlBZWVd6NjR3d1dJUnNzanREU3hPYXhxdw?oc=5"
           },
           {
             "kind": "catalyst",
@@ -3264,56 +3004,65 @@
         "prev_estimate": 190500.0,
         "prev_as_of": "2026-12-16T15:05:21+09:00",
         "prev_slot": "2026-12-16-15",
-        "estimate_delta_krw": 300.0,
-        "entry_cap_delta_krw": 100.0,
-        "news_pct_delta": 0.0,
-        "expected_return_delta_pct": -0.2
+        "estimate_delta_krw": -900.0,
+        "entry_cap_delta_krw": -900.0,
+        "news_pct_delta": -0.99,
+        "expected_return_delta_pct": -0.9
       },
-      "new_news_since_prev": [],
-      "news_target_line": "뉴스 반영 추정 목표 매도가 **190,800원**(+11.1%, 등급 A) · 직전 리포트 대비 ▲300원 · 프리미엄 테마+3/뉴스+3/섹터+3/모멘텀-2%",
-      "entry_cap_line": "뉴스 반영 신규진입 상한가 **153,000원**(R/R≥1.6·ATR 7.7%×2≈손절 15.5% 기준) · 현재가 171,700원 🔴신규 진입 매력 낮음(상승여력<R/R×손절 — 상한가 10.9% 상회) · 직전 리포트 대비 ▲100원"
+      "new_news_since_prev": [
+        {
+          "kind": "news_global",
+          "type": "global_risk_off",
+          "date": "2026-12-03",
+          "contrib_pct": -0.51,
+          "note": "Stocks Pressured as Bitcoin Rout Spurs Risk-Off in Asset Markets - Nasdaq",
+          "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQRjZrWDdWbS1QTEhDZGF2ZWk1U1VlSjY5aXNPWmllcFdzWjJ6Vzk1Uzh2Mnk2S2lyY3dyRmtyMklpRHRuLXdPNmhBMXpsM1dHME1JOXpyQ21ISUN5cmtvQjdFTERWSHd5NTJReVU5ZnhZSVQxOGhBYlBZWVd6NjR3d1dJUnNzanREU3hPYXhxdw?oc=5"
+        }
+      ],
+      "news_target_line": "뉴스 반영 추정 목표 매도가 **189,600원**(+10.4%, 등급 A) · 직전 리포트 대비 ▼900원 · 프리미엄 테마+3/뉴스+2/섹터+3/모멘텀-2% · 📰 원인 뉴스: global_risk_off(해외) -0.5%",
+      "entry_cap_line": "뉴스 반영 신규진입 상한가 **152,000원**(R/R≥1.6·ATR 7.7%×2≈손절 15.5% 기준) · 현재가 171,700원 🔴신규 진입 매력 낮음(상승여력<R/R×손절 — 상한가 11.5% 상회) · 직전 리포트 대비 ▼900원"
     },
     {
       "ticker": "010120",
       "name": "LS ELECTRIC",
       "sector": "전력기기",
-      "current_price": 147800.0,
-      "anchor_price": 158000.0,
-      "anchor_basis": "PER 밴드 중앙값 적정가 168,240(밴드 폭 4.9배 → 상단 3.0배로 캡) + 현재가 147,800 평균",
+      "current_price": 148200.0,
+      "anchor_price": 158200.0,
+      "anchor_basis": "PER 밴드 중앙값 적정가 168,240(밴드 폭 4.9배 → 상단 3.0배로 캡) + 현재가 148,200 평균",
       "consensus_rejected": null,
       "premium_pct": {
         "theme": 0.8,
-        "news": -0.11,
-        "sector": 4.52,
+        "news": 1.22,
+        "sector": 4.57,
         "momentum": -3.5,
-        "total": 1.71
+        "total": 3.09
       },
       "trend_gate": {
         "factor": 0.3,
-        "excess60_vs_kospi_pct": -2.21,
-        "pct_of_52w_high": 44.12,
+        "excess60_vs_kospi_pct": -2.02,
+        "pct_of_52w_high": 44.24,
         "ungated": {
           "theme": 2.66,
-          "news": 2.74
+          "news": 4.07
         }
       },
-      "raw_estimate": 160700.0,
+      "raw_estimate": 163100.0,
       "cap_applied": null,
-      "estimate": 160700.0,
-      "expected_return_pct": 8.7,
-      "entry_cap_price": 128400.0,
+      "estimate": 163100.0,
+      "expected_return_pct": 10.1,
+      "entry_cap_price": 130400.0,
       "entry_cap_basis": {
         "min_rr": 1.6,
         "min_rr_tier": "deep_bear",
         "stop_frac_pct": 15.7,
-        "stop_basis": "ATR 7.9%×2≈손절 15.7%",
+        "stop_basis": "ATR 7.8%×2≈손절 15.7%",
         "formula": "목표가 / (1 + min_rr × 손절%)"
       },
       "in_buy_zone": false,
-      "entry_cap_gap_pct": -13.1,
+      "entry_cap_gap_pct": -12.0,
       "entry_cap_note": null,
       "entry_cap_caution": null,
-      "sector_activation": "부분 몰입(2/3) — 약 2~4개월 내 회복 가능성 · 섹터값 0.63(집중도 평소 1.18배·heat 0.472)",
+      "sector_activation": "부분 몰입(2/3) — 약 2~4개월 내 회복 가능성 · 섹터값 0.64(집중도 평소 1.19배·heat 0.488)",
       "sector_signals": {
         "group": "power_grid_ai",
         "median_excess_60d": -3.005,
@@ -3321,18 +3070,18 @@
         "min_signals": 3,
         "immersion_met": false,
         "sector_value": {
-          "sector_value": 0.631,
-          "heat": 0.472,
+          "sector_value": 0.642,
+          "heat": 0.488,
           "rs": 1.0,
-          "conc_ratio": 1.18,
-          "median_excess_20d": 27.8,
+          "conc_ratio": 1.19,
+          "median_excess_20d": 26.81,
           "members": [
             "267260",
             "010120",
             "034020",
             "015760"
           ],
-          "as_of": "2026-12-15",
+          "as_of": "2026-12-16",
           "group": "power_grid_ai"
         }
       },
@@ -3340,12 +3089,12 @@
       "grade_capped_by_band": false,
       "band_freshness": {
         "metric": "PER",
-        "current_multiple": 41.34,
+        "current_multiple": 41.45,
         "band": [
           23.53,
           115.93
         ],
-        "position": 0.193,
+        "position": 0.194,
         "detached": false,
         "direction": null,
         "days_outside": 0,
@@ -3373,34 +3122,6 @@
         ],
         "news_parts": [
           {
-            "kind": "news_global",
-            "type": "global_rate_shock",
-            "date": "2026-12-02",
-            "impact_pct": -6.0,
-            "channel": "macro",
-            "transmission": 0.25,
-            "decay": 0.84,
-            "auto_factor": 0.6,
-            "realized_since_event_pct": 3.13,
-            "contrib_pct": -0.76,
-            "note": "French and Belgian borrowing costs surge - Brussels Signal",
-            "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNN0hmQnlvU2F6WXhEYnZHeXZVSEhLTHVtQ0xuUmp4cG9LQWZZb25jMkhPX2lMcVRwWmoxVDl6N3ljc3AyZmUycVI3NDJsSGNXRXlPNmphZFFDZXFCVmdXZzBVUV9LZjg4SWJsMHFiU25reHRmVE1adnVwWFZ0M2VxVQ?oc=5"
-          },
-          {
-            "kind": "news_global",
-            "type": "global_risk_off",
-            "date": "2026-12-12",
-            "impact_pct": -4.0,
-            "channel": "macro",
-            "transmission": 0.25,
-            "decay": 0.96,
-            "auto_factor": 0.6,
-            "realized_since_event_pct": 0.52,
-            "contrib_pct": -0.57,
-            "note": "FTSE 100 sinks as global stock market rout dashes hopes of Santa rally - This is Money",
-            "source_url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxNQ3ptQm40R05tb2VJNWpFVkRsTEZPVGNBSDVMVmRSWUhLZVFJMUhNSHNxVWtkZERrMHpwV1pVZEdOMG4zdVZlcDd5NUJvdmRORlRGZnlsemhVc2F0M2FCekFyOUtfUGpyX2pGdGdMbVcwaGkxSVc0X3BIcUFPallEbE44ZDRwM0l2NV9uTGItZ3hfdVFIR2JSSlpwNTBfZE52OWcxb05DY0VuTUtXVnlaak9NSHJtUURGaFJvY2FUSU85ZG5YcW1DRm9hWEtkY2pJOWZBOG5qWkVXc3dlaENmbHpReHUxYnkzWFJsQVVXVDYtSl8ya2tzSl9nM0hkM256aGVlZHZBOG1hclR4QkpYbEVaZw?oc=5"
-          },
-          {
             "kind": "catalyst",
             "type": "earnings_report",
             "date": "2027-03-31",
@@ -3426,7 +3147,7 @@
           }
         ],
         "earnings_signal": "strong_growth",
-        "ret_60d_pct": -27.19,
+        "ret_60d_pct": -27.0,
         "next_catalyst": {
           "kind": "catalyst",
           "type": "earnings_report",
@@ -3444,87 +3165,88 @@
         "prev_estimate": 160400.0,
         "prev_as_of": "2026-12-16T15:05:21+09:00",
         "prev_slot": "2026-12-16-15",
-        "estimate_delta_krw": 300.0,
-        "entry_cap_delta_krw": 400.0,
-        "news_pct_delta": 0.0,
-        "expected_return_delta_pct": -0.3
+        "estimate_delta_krw": 2700.0,
+        "entry_cap_delta_krw": 2400.0,
+        "news_pct_delta": 1.33,
+        "expected_return_delta_pct": 1.1
       },
       "new_news_since_prev": [],
-      "news_target_line": "뉴스 반영 추정 목표 매도가 **160,700원**(+8.7%, 등급 A) · 직전 리포트 대비 ▲300원 · 프리미엄 테마+1/뉴스-0/섹터+5/모멘텀-4%",
-      "entry_cap_line": "뉴스 반영 신규진입 상한가 **128,400원**(R/R≥1.6·ATR 7.9%×2≈손절 15.7% 기준) · 현재가 147,800원 🔴신규 진입 매력 낮음(상승여력<R/R×손절 — 상한가 13.1% 상회) · 직전 리포트 대비 ▲400원"
+      "news_target_line": "뉴스 반영 추정 목표 매도가 **163,100원**(+10.1%, 등급 A) · 직전 리포트 대비 ▲2,700원 · 프리미엄 테마+1/뉴스+1/섹터+5/모멘텀-4%",
+      "entry_cap_line": "뉴스 반영 신규진입 상한가 **130,400원**(R/R≥1.6·ATR 7.8%×2≈손절 15.7% 기준) · 현재가 148,200원 🔴신규 진입 매력 낮음(상승여력<R/R×손절 — 상한가 12.0% 상회) · 직전 리포트 대비 ▲2,400원"
     },
     {
-      "ticker": "000660",
-      "name": "SK하이닉스",
-      "sector": "IT/반도체",
-      "current_price": 1183000.0,
-      "anchor_price": 1236400.0,
-      "anchor_basis": "PBR 밴드 중앙값 적정가 1,289,785(밴드 폭 4.3배 → 상단 3.0배로 캡) + 현재가 1,183,000 평균",
+      "ticker": "006400",
+      "name": "삼성SDI",
+      "sector": "2차전지",
+      "current_price": 485000.0,
+      "anchor_price": 451600.0,
+      "anchor_basis": "PBR 밴드 중앙값 적정가 418,219 + 현재가 485,000 평균",
       "consensus_rejected": null,
       "premium_pct": {
-        "theme": 1.71,
-        "news": 2.93,
-        "sector": 2.76,
-        "momentum": -3.5,
-        "total": 3.9
+        "theme": 3.92,
+        "news": 4.78,
+        "sector": 7.78,
+        "momentum": 1.0,
+        "total": 17.48
       },
       "trend_gate": {
-        "factor": 0.3,
-        "excess60_vs_kospi_pct": -8.03,
-        "pct_of_52w_high": 39.6,
+        "factor": 1.0,
+        "excess60_vs_kospi_pct": 13.97,
+        "pct_of_52w_high": 67.08,
         "ungated": {
-          "theme": 5.69,
-          "news": 11.15
+          "theme": 3.92,
+          "news": 4.78
         }
       },
-      "raw_estimate": 1284600.0,
+      "raw_estimate": 530600.0,
       "cap_applied": null,
-      "estimate": 1284600.0,
-      "expected_return_pct": 8.6,
-      "entry_cap_price": 1032500.0,
+      "estimate": 530600.0,
+      "expected_return_pct": 9.4,
+      "entry_cap_price": 444500.0,
       "entry_cap_basis": {
         "min_rr": 1.6,
         "min_rr_tier": "deep_bear",
-        "stop_frac_pct": 15.3,
-        "stop_basis": "ATR 7.6%×2≈손절 15.3%",
+        "stop_frac_pct": 12.1,
+        "stop_basis": "ATR 6.0%×2≈손절 12.1%",
         "formula": "목표가 / (1 + min_rr × 손절%)"
       },
       "in_buy_zone": false,
-      "entry_cap_gap_pct": -12.7,
+      "entry_cap_gap_pct": -8.4,
       "entry_cap_note": null,
       "entry_cap_caution": null,
-      "sector_activation": "부분 몰입(1/3) — 약 2~4개월 내 회복 가능성 · 섹터값 0.19(집중도 평소 0.95배·heat 0.19)",
+      "sector_activation": "현재 활발 — 주도 섹터(KOSPI 대비 60일 +19%p) · 섹터값 0.94(집중도 평소 1.54배·heat 0.922)",
       "sector_signals": {
-        "group": "ai_memory_hbm",
-        "median_excess_60d": -4.61,
-        "signals_met": 1,
+        "group": "ev_battery",
+        "median_excess_60d": 18.78,
+        "signals_met": 2,
         "min_signals": 3,
         "immersion_met": false,
         "sector_value": {
-          "sector_value": 0.189,
-          "heat": 0.19,
-          "rs": 0.184,
-          "conc_ratio": 0.95,
-          "median_excess_20d": -2.24,
+          "sector_value": 0.945,
+          "heat": 0.922,
+          "rs": 1.0,
+          "conc_ratio": 1.54,
+          "median_excess_20d": 17.0,
           "members": [
-            "005930",
-            "000660",
-            "042700"
+            "373220",
+            "006400",
+            "051910",
+            "003670"
           ],
-          "as_of": "2026-12-15",
-          "group": "ai_memory_hbm"
+          "as_of": "2026-12-16",
+          "group": "ev_battery"
         }
       },
       "grade": "A",
       "grade_capped_by_band": false,
       "band_freshness": {
         "metric": "PBR",
-        "current_multiple": 3.19,
+        "current_multiple": 1.57,
         "band": [
-          1.74,
-          7.52
+          0.69,
+          2.02
         ],
-        "position": 0.251,
+        "position": 0.663,
         "detached": false,
         "direction": null,
         "days_outside": 0,
@@ -3542,43 +3264,96 @@
       "detail": {
         "theme_parts": [
           {
-            "theme": "ai_memory_hbm",
-            "exposure": 0.95,
-            "strength": 0.9,
-            "horizon": "2-4y",
-            "horizon_discount": 0.333,
-            "contrib_pct": 5.69
+            "theme": "ev_battery",
+            "exposure": 0.8,
+            "strength": 0.6,
+            "horizon": "3-7y",
+            "horizon_discount": 0.2,
+            "contrib_pct": 1.92
+          },
+          {
+            "theme": "power_grid_ai",
+            "exposure": 0.6,
+            "strength": 0.75,
+            "horizon": "3-6y",
+            "horizon_discount": 0.222,
+            "contrib_pct": 2.0
           }
         ],
         "news_parts": [
           {
             "kind": "news_auto",
-            "type": "buyback_cancellation",
-            "date": "2026-12-15",
-            "impact_pct": 4.0,
-            "decay": 0.99,
+            "type": "analyst_target_upgrade",
+            "date": "2026-12-13",
+            "impact_pct": 3.0,
+            "decay": 0.97,
             "auto_factor": 0.6,
-            "realized_since_event_pct": 0.0,
-            "contrib_pct": 2.37,
-            "note": "SK하이닉스 '20조 자사주 매입' 마무리 수순…관심은 증안펀드로 - 연합인포맥스",
-            "source_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9LTHU2bE9scUlqc1E1SURvanVuaGFJZEh6Q0kya2l5Q2J1d1N1SXY1TkRacWk0Qnp0Zm1NWHVPRURBY3BZcl9aNl9CVjlvck9tdWNka3VISWlsVHlHdjhGMnVyemFSOHdDd1BiTlB0cUo?oc=5",
+            "realized_since_event_pct": 5.92,
+            "contrib_pct": 0.0,
+            "note": "\"삼성SDI, 전력 인프라 기업으로 재평가…목표가↑\"-iM - TradingView",
+            "source_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9SZjVRY1N6TkNpemZJb0swSkVJVHJlYjNPUGRoTFdoVmtsbWRHTlhqS2NHeDhCNkdndjVza3NrMXNPNTNkYzluc3lfOENtTThNUjlRQ0tJZ0pkUGdna3JSWGtVRnFWeXpQ?oc=5",
             "matched_keywords": [
-              "자사주매입"
+              "목표가↑"
             ]
           },
           {
             "kind": "news_auto",
             "type": "capex_expansion",
+            "date": "2026-12-16",
+            "impact_pct": 3.0,
+            "decay": 1.0,
+            "auto_factor": 0.6,
+            "realized_since_event_pct": 0.0,
+            "contrib_pct": 1.8,
+            "note": "삼성SDI, 헝가리 괴드 공장 증설 2028년 가동과 현지 인력 60% 초과 확대 - 글로벌이코노믹",
+            "source_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOclUzS01oUTNOWlFhVzVESFFPNF9tRFdCVzhBVHlaODc5Y3ZtTHBtZlE2SVpCRDUzUko1QmhFMi1fX3lDdHZINUZHX2x4XzRMSGQtdGlRYTNFNnVWMk5lQlF3Z1BOLWRlUG9TcEJnOFlZWDNfQ1diX2Y1STM0dDVKSWhR?oc=5",
+            "matched_keywords": [
+              "증설"
+            ]
+          },
+          {
+            "kind": "news_auto",
+            "type": "order_backlog_surprise",
+            "date": "2026-12-10",
+            "impact_pct": 5.0,
+            "decay": 0.93,
+            "auto_factor": 0.6,
+            "realized_since_event_pct": 8.36,
+            "contrib_pct": 0.0,
+            "note": "지에프아이, 삼성SDI 수주 확대로 ESS 안전시스템 공급 증가 기대 - 뉴스핌",
+            "source_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE96THY1b0VCRlFOb2VMRjh2d1JuaklVU1E2YlA1QXhXQk1kQWhPaWZGMU5meUdvbWI1dExXWHBsVFFIMUZVckRUY3VENXNjTzhjalBPeHBjWlF4YXlI?oc=5",
+            "matched_keywords": [
+              "수주확대"
+            ]
+          },
+          {
+            "kind": "news_auto",
+            "type": "policy_support",
             "date": "2026-12-15",
             "impact_pct": 3.0,
             "decay": 0.99,
             "auto_factor": 0.6,
-            "realized_since_event_pct": 0.0,
-            "contrib_pct": 1.78,
-            "note": "\"SK하이닉스, 日미야기현에 반도체 후공정 공장 신설계획\"(종합) - 연합뉴스",
-            "source_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9pTXJKN0E0aTJremdQX1NUQk5rMl9BRDNkQWxQeThic2paSVBGRVQ3ZXlhQWpZdjU2aU1JQUowSU9DVFB5azNaenF1ZnkyZ3NCeXQ2NTU3RE1oUUk?oc=5",
+            "realized_since_event_pct": 1.41,
+            "contrib_pct": 0.37,
+            "note": "삼성SDI 美 LFP 사업, 세액공제 축소에 가격 경쟁 '딜레마' - 블로터",
+            "source_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1EblRtUndiaElSNUlXa0x4ZGpoSXNrUmZCZlRFdXBMQ0NKcHA2bV92ZUlFbnlWZDJxU05ILWJCdWsxOEJ4M21rblpMUGMzWjBiZ0FzenpFTFJWbkl3bDFYQ1dVeXh3c2ZQ0gFsQVVfeXFMTTU2Y2hueklTZ1A5dW5rSWFyel9aZEVGdm9md3dNNEpZTVItUnhwUWtpOWs1d2J2bXR0SWw5VTlJTVN2UUpMQTBUX2JxYnZ1UW9fREZtUkxxdmtnVDJHVDNNREhvQlF1M0R0MTRF?oc=5",
             "matched_keywords": [
-              "공장신설"
+              "세액공제"
+            ]
+          },
+          {
+            "kind": "news_auto",
+            "type": "regulation_or_tariff",
+            "date": "2026-12-11",
+            "impact_pct": -4.0,
+            "decay": 0.94,
+            "auto_factor": 0.6,
+            "realized_since_event_pct": 5.92,
+            "contrib_pct": -2.27,
+            "note": "삼성SDI·SK온, 헝가리 정부 규제 강화에도 \"공장 이전 계획 없다\" 선그어 By The Guru - Investing.com 한국어",
+            "source_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9wWnBWWG5pRlljN3NzSFl6VVByM3F0WTJfUXRGdUpjZDB1d1NDVm40YThZay0wd1hGWlBEbTJydGQ3ZjBoMkRGSEt4d29zeldBLVJ3UzU4S094clluYm1tR2M2MUVGWWlNcmNGQnRDZjU?oc=5",
+            "matched_keywords": [
+              "규제강화"
             ]
           },
           {
@@ -3588,27 +3363,27 @@
             "impact_pct": 6.0,
             "decay": 0.98,
             "auto_factor": 0.6,
-            "realized_since_event_pct": -0.76,
-            "contrib_pct": 3.52,
-            "note": "SK하이닉스, 美독점 이온주입 장비 국산화 추진…협력사 中의존도가 변수 - 디일렉",
-            "source_url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1ZV3ZFQXZQX3JfNnJjZlpySklrSzJ3WWJvWENiVHd6bmFxVVhGYTlDbENyQll0S0FveUFxalItLU4tVjRHSm5ISWZVX09pck1KTkQ1Y1J1RHBOTTEwSnB0eXFFUU1QZw?oc=5",
+            "realized_since_event_pct": 2.2,
+            "contrib_pct": 1.32,
+            "note": "[IB토마토]필에너지, 삼성SDI 의존도 99%…전고체 승부수에 유동성 복병 - 뉴스토마토",
+            "source_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE42ajNsc2lyRWFMbVpBcmFoeTRVdEpVZkhBcE10TXBMamRQaHJsMXJIRkJqeXMzSGtmZU5QajBET0xSdUJKMWw1dng4SnUxVTM4THlYbWpQSUxWZGdrQ2c2bw?oc=5",
             "matched_keywords": [
-              "국산화"
+              "전고체"
             ]
           },
           {
             "kind": "news_global",
-            "type": "global_tariff_trade",
-            "date": "2026-12-15",
+            "type": "global_risk_off",
+            "date": "2026-12-03",
             "impact_pct": -4.0,
-            "channel": "customer",
+            "channel": "macro",
             "transmission": 0.25,
-            "decay": 0.99,
+            "decay": 0.86,
             "auto_factor": 0.6,
-            "realized_since_event_pct": 0.0,
-            "contrib_pct": -0.59,
-            "note": "Unpacking Broadcom Earnings, Export Control Whack-a-Mole, and TSMC's November Softness｜The Circuit - BigGo Finance",
-            "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE4wRkUybkF5RU0zQk9GQ0pCYlJCWFg3d3lyc3ZBaGphemFLSW9nLVctWDJmTEgwZTVTTlhUdFZkelp1dTc2Uk1IM0lWRE9jMHJOaUkwcFcwa2NZVXMyREM0?oc=5"
+            "realized_since_event_pct": 10.35,
+            "contrib_pct": -0.51,
+            "note": "Stocks Pressured as Bitcoin Rout Spurs Risk-Off in Asset Markets - Nasdaq",
+            "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQRjZrWDdWbS1QTEhDZGF2ZWk1U1VlSjY5aXNPWmllcFdzWjJ6Vzk1Uzh2Mnk2S2lyY3dyRmtyMklpRHRuLXdPNmhBMXpsM1dHME1JOXpyQ21ISUN5cmtvQjdFTERWSHd5NTJReVU5ZnhZSVQxOGhBYlBZWVd6NjR3d1dJUnNzanREU3hPYXhxdw?oc=5"
           },
           {
             "kind": "catalyst",
@@ -3620,7 +3395,7 @@
             "time_weight": 0.79,
             "probability": 0.6,
             "contrib_pct": 2.86,
-            "id": "000660-2026FY-earnings"
+            "id": "006400-2026FY-earnings"
           },
           {
             "kind": "catalyst",
@@ -3632,11 +3407,11 @@
             "time_weight": 0.67,
             "probability": 0.6,
             "contrib_pct": 1.21,
-            "id": "000660-20271Q-earnings"
+            "id": "006400-20271Q-earnings"
           }
         ],
         "earnings_signal": "strong_growth",
-        "ret_60d_pct": -33.01,
+        "ret_60d_pct": -11.01,
         "next_catalyst": {
           "kind": "catalyst",
           "type": "earnings_report",
@@ -3647,21 +3422,46 @@
           "time_weight": 0.79,
           "probability": 0.6,
           "contrib_pct": 2.86,
-          "id": "000660-2026FY-earnings"
+          "id": "006400-2026FY-earnings"
         }
       },
       "delta_vs_prev": {
-        "prev_estimate": 1282000.0,
+        "prev_estimate": 538900.0,
         "prev_as_of": "2026-12-16T15:05:21+09:00",
         "prev_slot": "2026-12-16-15",
-        "estimate_delta_krw": 2600.0,
-        "entry_cap_delta_krw": 2900.0,
-        "news_pct_delta": 0.0,
-        "expected_return_delta_pct": -0.2
+        "estimate_delta_krw": -8300.0,
+        "entry_cap_delta_krw": -6900.0,
+        "news_pct_delta": -1.98,
+        "expected_return_delta_pct": -1.9
       },
-      "new_news_since_prev": [],
-      "news_target_line": "뉴스 반영 추정 목표 매도가 **1,284,600원**(+8.6%, 등급 A) · 직전 리포트 대비 ▲2,600원 · 프리미엄 테마+2/뉴스+3/섹터+3/모멘텀-4%",
-      "entry_cap_line": "뉴스 반영 신규진입 상한가 **1,032,500원**(R/R≥1.6·ATR 7.6%×2≈손절 15.3% 기준) · 현재가 1,183,000원 🔴신규 진입 매력 낮음(상승여력<R/R×손절 — 상한가 12.7% 상회) · 직전 리포트 대비 ▲2,900원"
+      "new_news_since_prev": [
+        {
+          "kind": "news_auto",
+          "type": "policy_support",
+          "date": "2026-12-15",
+          "contrib_pct": 0.37,
+          "note": "삼성SDI 美 LFP 사업, 세액공제 축소에 가격 경쟁 '딜레마' - 블로터",
+          "source_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1EblRtUndiaElSNUlXa0x4ZGpoSXNrUmZCZlRFdXBMQ0NKcHA2bV92ZUlFbnlWZDJxU05ILWJCdWsxOEJ4M21rblpMUGMzWjBiZ0FzenpFTFJWbkl3bDFYQ1dVeXh3c2ZQ0gFsQVVfeXFMTTU2Y2hueklTZ1A5dW5rSWFyel9aZEVGdm9md3dNNEpZTVItUnhwUWtpOWs1d2J2bXR0SWw5VTlJTVN2UUpMQTBUX2JxYnZ1UW9fREZtUkxxdmtnVDJHVDNNREhvQlF1M0R0MTRF?oc=5"
+        },
+        {
+          "kind": "news_auto",
+          "type": "tech_breakthrough",
+          "date": "2026-12-14",
+          "contrib_pct": 1.32,
+          "note": "[IB토마토]필에너지, 삼성SDI 의존도 99%…전고체 승부수에 유동성 복병 - 뉴스토마토",
+          "source_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE42ajNsc2lyRWFMbVpBcmFoeTRVdEpVZkhBcE10TXBMamRQaHJsMXJIRkJqeXMzSGtmZU5QajBET0xSdUJKMWw1dng4SnUxVTM4THlYbWpQSUxWZGdrQ2c2bw?oc=5"
+        },
+        {
+          "kind": "news_global",
+          "type": "global_risk_off",
+          "date": "2026-12-03",
+          "contrib_pct": -0.51,
+          "note": "Stocks Pressured as Bitcoin Rout Spurs Risk-Off in Asset Markets - Nasdaq",
+          "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQRjZrWDdWbS1QTEhDZGF2ZWk1U1VlSjY5aXNPWmllcFdzWjJ6Vzk1Uzh2Mnk2S2lyY3dyRmtyMklpRHRuLXdPNmhBMXpsM1dHME1JOXpyQ21ISUN5cmtvQjdFTERWSHd5NTJReVU5ZnhZSVQxOGhBYlBZWVd6NjR3d1dJUnNzanREU3hPYXhxdw?oc=5"
+        }
+      ],
+      "news_target_line": "뉴스 반영 추정 목표 매도가 **530,600원**(+9.4%, 등급 A) · 직전 리포트 대비 ▼8,300원 · 프리미엄 테마+4/뉴스+5/섹터+8/모멘텀+1% · 📰 원인 뉴스: tech_breakthrough(자동) +1.3%; global_risk_off(해외) -0.5%",
+      "entry_cap_line": "뉴스 반영 신규진입 상한가 **444,500원**(R/R≥1.6·ATR 6.0%×2≈손절 12.1% 기준) · 현재가 485,000원 🔴신규 진입 매력 낮음(상승여력<R/R×손절 — 상한가 8.4% 상회) · 직전 리포트 대비 ▼6,900원"
     },
     {
       "ticker": "207940",
@@ -3673,10 +3473,10 @@
       "consensus_rejected": null,
       "premium_pct": {
         "theme": 2.2,
-        "news": -3.2,
-        "sector": 7.0,
+        "news": -2.95,
+        "sector": 7.16,
         "momentum": 2.0,
-        "total": 8.0
+        "total": 8.41
       },
       "trend_gate": {
         "factor": 1.0,
@@ -3684,14 +3484,14 @@
         "pct_of_52w_high": 71.06,
         "ungated": {
           "theme": 2.2,
-          "news": -3.2
+          "news": -2.95
         }
       },
-      "raw_estimate": 1513100.0,
+      "raw_estimate": 1518800.0,
       "cap_applied": null,
-      "estimate": 1513100.0,
-      "expected_return_pct": 8.0,
-      "entry_cap_price": 1336800.0,
+      "estimate": 1518800.0,
+      "expected_return_pct": 8.4,
+      "entry_cap_price": 1341900.0,
       "entry_cap_basis": {
         "min_rr": 1.6,
         "min_rr_tier": "deep_bear",
@@ -3700,10 +3500,10 @@
         "formula": "목표가 / (1 + min_rr × 손절%)"
       },
       "in_buy_zone": false,
-      "entry_cap_gap_pct": -4.6,
+      "entry_cap_gap_pct": -4.2,
       "entry_cap_note": null,
       "entry_cap_caution": null,
-      "sector_activation": "현재 활발 — 주도 섹터(KOSPI 대비 60일 +38%p) · 섹터값 0.75(집중도 평소 1.52배·heat 0.9)",
+      "sector_activation": "현재 활발 — 주도 섹터(KOSPI 대비 60일 +38%p) · 섹터값 0.79(집중도 평소 1.52배·heat 0.901)",
       "sector_signals": {
         "group": "bio_cdmo",
         "median_excess_60d": 38.04,
@@ -3711,16 +3511,16 @@
         "min_signals": 3,
         "immersion_met": false,
         "sector_value": {
-          "sector_value": 0.749,
-          "heat": 0.9,
-          "rs": 0.397,
+          "sector_value": 0.79,
+          "heat": 0.901,
+          "rs": 0.53,
           "conc_ratio": 1.52,
-          "median_excess_20d": 0.95,
+          "median_excess_20d": 2.96,
           "members": [
             "207940",
             "068270"
           ],
-          "as_of": "2026-12-15",
+          "as_of": "2026-12-16",
           "group": "bio_cdmo"
         }
       },
@@ -3749,17 +3549,17 @@
         "news_parts": [
           {
             "kind": "news_global",
-            "type": "global_rate_shock",
-            "date": "2026-12-02",
-            "impact_pct": -6.0,
+            "type": "global_risk_off",
+            "date": "2026-12-03",
+            "impact_pct": -4.0,
             "channel": "macro",
             "transmission": 0.25,
-            "decay": 0.84,
+            "decay": 0.86,
             "auto_factor": 0.6,
-            "realized_since_event_pct": 15.03,
-            "contrib_pct": -0.76,
-            "note": "French and Belgian borrowing costs surge - Brussels Signal",
-            "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNN0hmQnlvU2F6WXhEYnZHeXZVSEhLTHVtQ0xuUmp4cG9LQWZZb25jMkhPX2lMcVRwWmoxVDl6N3ljc3AyZmUycVI3NDJsSGNXRXlPNmphZFFDZXFCVmdXZzBVUV9LZjg4SWJsMHFiU25reHRmVE1adnVwWFZ0M2VxVQ?oc=5"
+            "realized_since_event_pct": 15.79,
+            "contrib_pct": -0.51,
+            "note": "Stocks Pressured as Bitcoin Rout Spurs Risk-Off in Asset Markets - Nasdaq",
+            "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQRjZrWDdWbS1QTEhDZGF2ZWk1U1VlSjY5aXNPWmllcFdzWjJ6Vzk1Uzh2Mnk2S2lyY3dyRmtyMklpRHRuLXdPNmhBMXpsM1dHME1JOXpyQ21ISUN5cmtvQjdFTERWSHd5NTJReVU5ZnhZSVQxOGhBYlBZWVd6NjR3d1dJUnNzanREU3hPYXhxdw?oc=5"
           },
           {
             "kind": "catalyst",
@@ -3805,44 +3605,302 @@
         "prev_estimate": 1509800.0,
         "prev_as_of": "2026-12-16T15:05:21+09:00",
         "prev_slot": "2026-12-16-15",
-        "estimate_delta_krw": 3300.0,
-        "entry_cap_delta_krw": 3200.0,
-        "news_pct_delta": 0.0,
-        "expected_return_delta_pct": 0.0
+        "estimate_delta_krw": 9000.0,
+        "entry_cap_delta_krw": 8300.0,
+        "news_pct_delta": 0.25,
+        "expected_return_delta_pct": 0.4
       },
-      "new_news_since_prev": [],
-      "news_target_line": "뉴스 반영 추정 목표 매도가 **1,513,100원**(+8.0%, 등급 B) · 직전 리포트 대비 ▲3,300원 · 프리미엄 테마+2/뉴스-3/섹터+7/모멘텀+2%",
-      "entry_cap_line": "뉴스 반영 신규진입 상한가 **1,336,800원**(R/R≥1.6·ATR 4.1%×2≈손절 8.2% 기준) · 현재가 1,401,000원 🔴신규 진입 매력 낮음(상승여력<R/R×손절 — 상한가 4.6% 상회) · 직전 리포트 대비 ▲3,200원"
+      "new_news_since_prev": [
+        {
+          "kind": "news_global",
+          "type": "global_risk_off",
+          "date": "2026-12-03",
+          "contrib_pct": -0.51,
+          "note": "Stocks Pressured as Bitcoin Rout Spurs Risk-Off in Asset Markets - Nasdaq",
+          "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQRjZrWDdWbS1QTEhDZGF2ZWk1U1VlSjY5aXNPWmllcFdzWjJ6Vzk1Uzh2Mnk2S2lyY3dyRmtyMklpRHRuLXdPNmhBMXpsM1dHME1JOXpyQ21ISUN5cmtvQjdFTERWSHd5NTJReVU5ZnhZSVQxOGhBYlBZWVd6NjR3d1dJUnNzanREU3hPYXhxdw?oc=5"
+        }
+      ],
+      "news_target_line": "뉴스 반영 추정 목표 매도가 **1,518,800원**(+8.4%, 등급 B) · 직전 리포트 대비 ▲9,000원 · 프리미엄 테마+2/뉴스-3/섹터+7/모멘텀+2% · 📰 원인 뉴스: global_risk_off(해외) -0.5%",
+      "entry_cap_line": "뉴스 반영 신규진입 상한가 **1,341,900원**(R/R≥1.6·ATR 4.1%×2≈손절 8.2% 기준) · 현재가 1,401,000원 🔴신규 진입 매력 낮음(상승여력<R/R×손절 — 상한가 4.2% 상회) · 직전 리포트 대비 ▲8,300원"
+    },
+    {
+      "ticker": "000660",
+      "name": "SK하이닉스",
+      "sector": "IT/반도체",
+      "current_price": 1180000.0,
+      "anchor_price": 1234900.0,
+      "anchor_basis": "PBR 밴드 중앙값 적정가 1,289,785(밴드 폭 4.3배 → 상단 3.0배로 캡) + 현재가 1,180,000 평균",
+      "consensus_rejected": null,
+      "premium_pct": {
+        "theme": 1.71,
+        "news": 0.71,
+        "sector": 3.06,
+        "momentum": -3.5,
+        "total": 1.98
+      },
+      "trend_gate": {
+        "factor": 0.3,
+        "excess60_vs_kospi_pct": -8.2,
+        "pct_of_52w_high": 39.5,
+        "ungated": {
+          "theme": 5.69,
+          "news": 6.69
+        }
+      },
+      "raw_estimate": 1259300.0,
+      "cap_applied": null,
+      "estimate": 1259300.0,
+      "expected_return_pct": 6.7,
+      "entry_cap_price": 1011600.0,
+      "entry_cap_basis": {
+        "min_rr": 1.6,
+        "min_rr_tier": "deep_bear",
+        "stop_frac_pct": 15.3,
+        "stop_basis": "ATR 7.7%×2≈손절 15.3%",
+        "formula": "목표가 / (1 + min_rr × 손절%)"
+      },
+      "in_buy_zone": false,
+      "entry_cap_gap_pct": -14.3,
+      "entry_cap_note": null,
+      "entry_cap_caution": null,
+      "sector_activation": "부분 몰입(1/3) — 약 2~4개월 내 회복 가능성 · 섹터값 0.27(집중도 평소 0.95배·heat 0.187)",
+      "sector_signals": {
+        "group": "ai_memory_hbm",
+        "median_excess_60d": -4.61,
+        "signals_met": 1,
+        "min_signals": 3,
+        "immersion_met": false,
+        "sector_value": {
+          "sector_value": 0.266,
+          "heat": 0.187,
+          "rs": 0.452,
+          "conc_ratio": 0.95,
+          "median_excess_20d": 1.78,
+          "members": [
+            "005930",
+            "000660",
+            "042700"
+          ],
+          "as_of": "2026-12-16",
+          "group": "ai_memory_hbm"
+        }
+      },
+      "grade": "A",
+      "grade_capped_by_band": false,
+      "band_freshness": {
+        "metric": "PBR",
+        "current_multiple": 3.18,
+        "band": [
+          1.74,
+          7.52
+        ],
+        "position": 0.25,
+        "detached": false,
+        "direction": null,
+        "days_outside": 0,
+        "reseed_required": false,
+        "note": null
+      },
+      "data_layers": {
+        "valuation_band": true,
+        "consensus_target": false,
+        "price_snapshot": true,
+        "theme_exposure": true,
+        "sector_group": true,
+        "earnings_signal": true
+      },
+      "detail": {
+        "theme_parts": [
+          {
+            "theme": "ai_memory_hbm",
+            "exposure": 0.95,
+            "strength": 0.9,
+            "horizon": "2-4y",
+            "horizon_discount": 0.333,
+            "contrib_pct": 5.69
+          }
+        ],
+        "news_parts": [
+          {
+            "kind": "news_auto",
+            "type": "buyback_cancellation",
+            "date": "2026-12-16",
+            "impact_pct": 4.0,
+            "decay": 1.0,
+            "auto_factor": 0.6,
+            "realized_since_event_pct": 0.0,
+            "contrib_pct": 2.4,
+            "note": "“10조 더 사나”…하이닉스 자사주 매입 끝 아니다 - 이데일리",
+            "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQNDNXZXlXdVRVVlFOVXU2M1lDd1dINFVIZTB4QmxBUXJpaXN1YkdjbVZQVzBZdGpvTG94YWZueGZvQ2VDTzVYTFEwTG44TVlqV1lvNldCNkNROGtSb2pYejhfZ3ZsTC1LNWdUWWNvNG1OM1pzOHNSSTQ4c1NINi0wTg?oc=5",
+            "matched_keywords": [
+              "자사주매입"
+            ]
+          },
+          {
+            "kind": "news_auto",
+            "type": "capex_expansion",
+            "date": "2026-12-15",
+            "impact_pct": 3.0,
+            "decay": 0.99,
+            "auto_factor": 0.6,
+            "realized_since_event_pct": 2.28,
+            "contrib_pct": 0.0,
+            "note": "\"SK하이닉스, 日미야기현에 반도체 후공정 공장 신설계획\"(종합) - 연합뉴스",
+            "source_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9pTXJKN0E0aTJremdQX1NUQk5rMl9BRDNkQWxQeThic2paSVBGRVQ3ZXlhQWpZdjU2aU1JQUowSU9DVFB5azNaenF1ZnkyZ3NCeXQ2NTU3RE1oUUk?oc=5",
+            "matched_keywords": [
+              "공장신설"
+            ]
+          },
+          {
+            "kind": "news_auto",
+            "type": "tech_breakthrough",
+            "date": "2026-12-14",
+            "impact_pct": 6.0,
+            "decay": 0.98,
+            "auto_factor": 0.6,
+            "realized_since_event_pct": 1.45,
+            "contrib_pct": 2.07,
+            "note": "SK하이닉스, 美독점 이온주입 장비 국산화 추진…협력사 中의존도가 변수 - 디일렉",
+            "source_url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1ZV3ZFQXZQX3JfNnJjZlpySklrSzJ3WWJvWENiVHd6bmFxVVhGYTlDbENyQll0S0FveUFxalItLU4tVjRHSm5ISWZVX09pck1KTkQ1Y1J1RHBOTTEwSnB0eXFFUU1QZw?oc=5",
+            "matched_keywords": [
+              "국산화"
+            ]
+          },
+          {
+            "kind": "news_global",
+            "type": "global_peer_warning",
+            "date": "2026-12-10",
+            "impact_pct": -5.0,
+            "channel": "peer",
+            "transmission": 0.45,
+            "decay": 0.93,
+            "auto_factor": 0.6,
+            "realized_since_event_pct": 0.23,
+            "contrib_pct": -1.26,
+            "note": "Micron Stock Was Downgraded On 2028 Memory Outlook: Boom Or Bust? (NASDAQ:MU) - Seeking Alpha",
+            "source_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOOGRBUHp3THUzSmZKUXdaVFFKZkt0NlpHb25PWl92aHhDaHd2bzlQc0YzYjZEZUM1azc4OUs4UEZMdFgySmVkcDhLR2xjcHB3dnNSZXBLNGlCUkwxa2l0UHZVem9JRmw2T0ppOXJXUG5McHVSb0NCUW5CR3Y0VGt3bllHVXVrTmJfN0VzUmdSR2dEQlhJQmJacUJHT1oxMFVfTE5UUUxvdw?oc=5"
+          },
+          {
+            "kind": "news_global",
+            "type": "global_tariff_trade",
+            "date": "2026-12-15",
+            "impact_pct": -4.0,
+            "channel": "customer",
+            "transmission": 0.25,
+            "decay": 0.99,
+            "auto_factor": 0.6,
+            "realized_since_event_pct": 2.28,
+            "contrib_pct": -0.59,
+            "note": "Unpacking Broadcom Earnings, Export Control Whack-a-Mole, and TSMC's November Softness｜The Circuit - BigGo Finance",
+            "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE4wRkUybkF5RU0zQk9GQ0pCYlJCWFg3d3lyc3ZBaGphemFLSW9nLVctWDJmTEgwZTVTTlhUdFZkelp1dTc2Uk1IM0lWRE9jMHJOaUkwcFcwa2NZVXMyREM0?oc=5"
+          },
+          {
+            "kind": "catalyst",
+            "type": "earnings_report",
+            "date": "2027-03-31",
+            "d_day": 105,
+            "impact_pct": 6.0,
+            "direction": 1.0,
+            "time_weight": 0.79,
+            "probability": 0.6,
+            "contrib_pct": 2.86,
+            "id": "000660-2026FY-earnings"
+          },
+          {
+            "kind": "catalyst",
+            "type": "earnings_report",
+            "date": "2027-05-15",
+            "d_day": 150,
+            "impact_pct": 3.0,
+            "direction": 1.0,
+            "time_weight": 0.67,
+            "probability": 0.6,
+            "contrib_pct": 1.21,
+            "id": "000660-20271Q-earnings"
+          }
+        ],
+        "earnings_signal": "strong_growth",
+        "ret_60d_pct": -33.18,
+        "next_catalyst": {
+          "kind": "catalyst",
+          "type": "earnings_report",
+          "date": "2027-03-31",
+          "d_day": 105,
+          "impact_pct": 6.0,
+          "direction": 1.0,
+          "time_weight": 0.79,
+          "probability": 0.6,
+          "contrib_pct": 2.86,
+          "id": "000660-2026FY-earnings"
+        }
+      },
+      "delta_vs_prev": {
+        "prev_estimate": 1282000.0,
+        "prev_as_of": "2026-12-16T15:05:21+09:00",
+        "prev_slot": "2026-12-16-15",
+        "estimate_delta_krw": -22700.0,
+        "entry_cap_delta_krw": -18000.0,
+        "news_pct_delta": -2.22,
+        "expected_return_delta_pct": -2.1
+      },
+      "new_news_since_prev": [
+        {
+          "kind": "news_auto",
+          "type": "buyback_cancellation",
+          "date": "2026-12-16",
+          "contrib_pct": 2.4,
+          "note": "“10조 더 사나”…하이닉스 자사주 매입 끝 아니다 - 이데일리",
+          "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQNDNXZXlXdVRVVlFOVXU2M1lDd1dINFVIZTB4QmxBUXJpaXN1YkdjbVZQVzBZdGpvTG94YWZueGZvQ2VDTzVYTFEwTG44TVlqV1lvNldCNkNROGtSb2pYejhfZ3ZsTC1LNWdUWWNvNG1OM1pzOHNSSTQ4c1NINi0wTg?oc=5"
+        },
+        {
+          "kind": "news_auto",
+          "type": "tech_breakthrough",
+          "date": "2026-12-14",
+          "contrib_pct": 2.07,
+          "note": "SK하이닉스, 美독점 이온주입 장비 국산화 추진…협력사 中의존도가 변수 - 디일렉",
+          "source_url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1ZV3ZFQXZQX3JfNnJjZlpySklrSzJ3WWJvWENiVHd6bmFxVVhGYTlDbENyQll0S0FveUFxalItLU4tVjRHSm5ISWZVX09pck1KTkQ1Y1J1RHBOTTEwSnB0eXFFUU1QZw?oc=5"
+        },
+        {
+          "kind": "news_global",
+          "type": "global_peer_warning",
+          "date": "2026-12-10",
+          "contrib_pct": -1.26,
+          "note": "Micron Stock Was Downgraded On 2028 Memory Outlook: Boom Or Bust? (NASDAQ:MU) - Seeking Alpha",
+          "source_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOOGRBUHp3THUzSmZKUXdaVFFKZkt0NlpHb25PWl92aHhDaHd2bzlQc0YzYjZEZUM1azc4OUs4UEZMdFgySmVkcDhLR2xjcHB3dnNSZXBLNGlCUkwxa2l0UHZVem9JRmw2T0ppOXJXUG5McHVSb0NCUW5CR3Y0VGt3bllHVXVrTmJfN0VzUmdSR2dEQlhJQmJacUJHT1oxMFVfTE5UUUxvdw?oc=5"
+        }
+      ],
+      "news_target_line": "뉴스 반영 추정 목표 매도가 **1,259,300원**(+6.7%, 등급 A) · 직전 리포트 대비 ▼22,700원 · 프리미엄 테마+2/뉴스+1/섹터+3/모멘텀-4% · 📰 원인 뉴스: buyback_cancellation(자동) +2.4%; tech_breakthrough(자동) +2.1%",
+      "entry_cap_line": "뉴스 반영 신규진입 상한가 **1,011,600원**(R/R≥1.6·ATR 7.7%×2≈손절 15.3% 기준) · 현재가 1,180,000원 🔴신규 진입 매력 낮음(상승여력<R/R×손절 — 상한가 14.3% 상회) · 직전 리포트 대비 ▼18,000원"
     },
     {
       "ticker": "005930",
       "name": "삼성전자",
       "sector": "IT/반도체",
-      "current_price": 174600.0,
-      "anchor_price": 165500.0,
-      "anchor_basis": "PBR 밴드 중앙값 적정가 156,434(밴드 폭 4.2배 → 상단 3.0배로 캡) + 현재가 174,600 평균",
+      "current_price": 174700.0,
+      "anchor_price": 165600.0,
+      "anchor_basis": "PBR 밴드 중앙값 적정가 156,434(밴드 폭 4.2배 → 상단 3.0배로 캡) + 현재가 174,700 평균",
       "consensus_rejected": null,
       "premium_pct": {
         "theme": 1.62,
-        "news": 3.11,
-        "sector": 2.76,
+        "news": -4.28,
+        "sector": 3.06,
         "momentum": -3.5,
-        "total": 3.99
+        "total": -3.1
       },
       "trend_gate": {
         "factor": 0.3,
-        "excess60_vs_kospi_pct": -6.82,
-        "pct_of_52w_high": 46.62,
+        "excess60_vs_kospi_pct": -6.78,
+        "pct_of_52w_high": 46.65,
         "ungated": {
           "theme": 5.39,
-          "news": 11.73
+          "news": 3.97
         }
       },
-      "raw_estimate": 172100.0,
+      "raw_estimate": 160400.0,
       "cap_applied": null,
-      "estimate": 172100.0,
-      "expected_return_pct": -1.4,
-      "entry_cap_price": 145500.0,
+      "estimate": 160400.0,
+      "expected_return_pct": -8.2,
+      "entry_cap_price": 135700.0,
       "entry_cap_basis": {
         "min_rr": 1.6,
         "min_rr_tier": "deep_bear",
@@ -3851,10 +3909,10 @@
         "formula": "목표가 / (1 + min_rr × 손절%)"
       },
       "in_buy_zone": false,
-      "entry_cap_gap_pct": -16.7,
+      "entry_cap_gap_pct": -22.3,
       "entry_cap_note": null,
       "entry_cap_caution": null,
-      "sector_activation": "부분 몰입(1/3) — 약 2~4개월 내 회복 가능성 · 섹터값 0.19(집중도 평소 0.95배·heat 0.19)",
+      "sector_activation": "부분 몰입(1/3) — 약 2~4개월 내 회복 가능성 · 섹터값 0.27(집중도 평소 0.95배·heat 0.187)",
       "sector_signals": {
         "group": "ai_memory_hbm",
         "median_excess_60d": -4.61,
@@ -3862,17 +3920,17 @@
         "min_signals": 3,
         "immersion_met": false,
         "sector_value": {
-          "sector_value": 0.189,
-          "heat": 0.19,
-          "rs": 0.184,
+          "sector_value": 0.266,
+          "heat": 0.187,
+          "rs": 0.452,
           "conc_ratio": 0.95,
-          "median_excess_20d": -2.24,
+          "median_excess_20d": 1.78,
           "members": [
             "005930",
             "000660",
             "042700"
           ],
-          "as_of": "2026-12-15",
+          "as_of": "2026-12-16",
           "group": "ai_memory_hbm"
         }
       },
@@ -3885,7 +3943,7 @@
           0.91,
           3.82
         ],
-        "position": 0.385,
+        "position": 0.386,
         "detached": false,
         "direction": null,
         "days_outside": 0,
@@ -3918,7 +3976,7 @@
             "date": "2026-06-05",
             "impact_pct": 8.0,
             "decay": 0.0,
-            "realized_since_event_pct": -9.11,
+            "realized_since_event_pct": -8.66,
             "contrib_pct": 0.0,
             "note": "NVIDIA Vera Rubin HBM4 공급사 삼성·SK·마이크론 공식 지명 재확인 + Jensen Huang 방한 HBM4E 공급 협의 (watchlist 6/5 09시 기록)"
           },
@@ -3928,7 +3986,7 @@
             "date": "2026-05-27",
             "impact_pct": 2.0,
             "decay": 0.0,
-            "realized_since_event_pct": -4.86,
+            "realized_since_event_pct": -4.34,
             "contrib_pct": 0.0,
             "note": "임단협 잠정합의안 찬반투표 73.7% 가결 — 파업 리스크 해소 (watchlist 5/27 12시 기록, 머니투데이·뉴스핌 복수 확인)"
           },
@@ -3938,23 +3996,38 @@
             "date": "2026-07-24",
             "impact_pct": -5.0,
             "decay": 0.0,
-            "realized_since_event_pct": -5.94,
+            "realized_since_event_pct": -5.3,
             "contrib_pct": 0.0,
             "note": "오포 등 中 스마트폰 제조사들이 삼성전자가 제시한 3분기 D램 가격 인상안을 보이콧 — 메모리 판가 인상 저항·가격 결정력 약화 신호 (뉴스1 7/24, sunday_policy_review §1-5 news_loop.unclassified_samples 검토로 발견)"
           },
           {
             "kind": "news_auto",
-            "type": "buyback_cancellation",
-            "date": "2026-12-14",
-            "impact_pct": 4.0,
-            "decay": 0.98,
+            "type": "earnings_miss_or_guidance_cut",
+            "date": "2026-12-16",
+            "impact_pct": -6.0,
+            "decay": 1.0,
             "auto_factor": 0.6,
-            "realized_since_event_pct": 0.54,
-            "contrib_pct": 1.81,
-            "note": "‘반도체 질주’ 삼성전자, 완제품·노사·주주환원 해법 모색 본격화 - 매일일보",
-            "source_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE96X3psQXo5cG1fQi1ZallpVHZiNmZnYlJUd0FLS09KYl9PY0x1TS0tTHRYa0I0UnZkcG95QmZ3Q1U5dThaOGZJcEhDSml5dkhadDBBczBVcDd5cFhVT0VSWDRkSUo?oc=5",
+            "realized_since_event_pct": 0.0,
+            "contrib_pct": -3.6,
+            "note": "삼성전자 DX부문 임원 전원 내년 연봉 동결…“실적 부진 책임 통감” - 경향신문",
+            "source_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5Cc0FKT2hSY0Q4YjdzY1hDNHh4TmJnWmFaSmdWTnFjVmpFWjBGQmdyN2RIMlhBV1k3VWZrNnhaSkN4bGxXZHBhZUJqUHUyQkU2aUoxMFVvY2pCd9IBX0FVX3lxTE5MbHBqSXp1UTM1MXBmNGs2U2FxbDhWUjlsUzQ3VG95YU5wWmhTVFBzSm1HQWVwVWZsdXNLdS1EN3dZWTdHUG5QX29ZQXJodVg1dmtnV0Raa3VfdmEyeVZB?oc=5",
             "matched_keywords": [
-              "주주환원"
+              "실적부진"
+            ]
+          },
+          {
+            "kind": "news_auto",
+            "type": "earnings_surprise_beat",
+            "date": "2026-12-16",
+            "impact_pct": 6.0,
+            "decay": 1.0,
+            "auto_factor": 0.6,
+            "realized_since_event_pct": 0.0,
+            "contrib_pct": 3.6,
+            "note": "삼성전자, DX부문 임원 전원 내년 연봉 동결…흑자 전환 총력 - 전자신문",
+            "source_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5HMUJFMElkSVJpOXhBemdKZ1BxNi1qWk9ZbG9EalRCZEV5bWpJRVYwWFdlLVA5Xzg5aGpwNzlOcWwwdTJTcm94WkdoTi1Zdw?oc=5",
+            "matched_keywords": [
+              "흑자전환"
             ]
           },
           {
@@ -3964,7 +4037,7 @@
             "impact_pct": 8.0,
             "decay": 0.86,
             "auto_factor": 0.6,
-            "realized_since_event_pct": -4.79,
+            "realized_since_event_pct": -3.98,
             "contrib_pct": 4.11,
             "note": "삼성전자·애플 D램 장기공급계약 초읽기 - 매일경제",
             "source_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE4tR0RwaHE3b2plYVMySVVZQVNBa19hY21za0VKV0U1bEE1cUF0SnhrdTItdm1MZW9keFV1XzNDbVc3R1IzQXpzV3pfVmZjV0FXX01FZGJn?oc=5",
@@ -3975,32 +4048,33 @@
             ]
           },
           {
-            "kind": "news_global",
-            "type": "global_customer_demand",
-            "date": "2026-12-11",
-            "impact_pct": 6.0,
-            "channel": "peer",
-            "transmission": 0.45,
-            "decay": 0.94,
+            "kind": "news_auto",
+            "type": "supply_glut_or_price_drop",
+            "date": "2026-12-15",
+            "impact_pct": -5.0,
+            "decay": 0.99,
             "auto_factor": 0.6,
-            "realized_since_event_pct": -3.11,
-            "contrib_pct": 1.53,
-            "note": "Top Foundries Hit Record $60.94 Billion As AI Demand Surges - Dataconomy",
-            "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQOV9GYjNrQXNDelJHai1LSlNFTUJaY0lGUUhjQkFFWEJjMWV6bFBYNFFzZ1p3UTFDdDBnSnhaOFI2MmVfMVQzcUQtaVJOcmhhaE0xUmZoWi1sWE9FWnEzSDdUYnk2US02REFJa0w1UFgwVFhnT1NIWFpDeVZsZndWWjdGMTJYeTVsU3BHSzJ2ZkRzZjMwUUd3?oc=5"
+            "realized_since_event_pct": 0.98,
+            "contrib_pct": -2.97,
+            "note": "삼성전자, 평택 P4·P5 양대 ‘메가팹’ 가동 속도… 2028년 D램 공급 과잉 변수 - Chosunbiz",
+            "source_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQcklyUVdodFIzY3RWM2R3dThKSFYxaGkzNFhENmtLMXVEUEphS3Fwb1h0WFFWX1V4U3RmTXVMdzI2N2NINXVUazBjU2NSeWhzeWNTVXdQcFFNQ0pYd2VtMXlyUzNhcVFCMFctUjU1RWMyaWh3RTNNTW5ZcDVmRTBzT2Rn0gGWAUFVX3lxTE8yaWVFRUlPX1FtaTVNVWFFTEVNbzhLNzYxWEhvbktxZzU2Ri1kQnVMV2U2clBFUkFpR2J5QUg3bzRTaHFOUUhlcnJlOUFWQ0pVWW0zUUVvTUU4UDU5SXhGUnlIN1VKQzV2QUR2TDFhMElXZDlCNzdnUEUxdTEyME9jQUgtVGV5b2VwY2VFVmJHMkwtMzY2QQ?oc=5",
+            "matched_keywords": [
+              "공급과잉"
+            ]
           },
           {
             "kind": "news_global",
-            "type": "global_peer_pricing",
-            "date": "2026-12-15",
-            "impact_pct": 3.0,
+            "type": "global_peer_warning",
+            "date": "2026-12-10",
+            "impact_pct": -5.0,
             "channel": "peer",
             "transmission": 0.45,
-            "decay": 0.99,
+            "decay": 0.93,
             "auto_factor": 0.6,
-            "realized_since_event_pct": 0.0,
-            "contrib_pct": 0.8,
-            "note": "Taiwan Semiconductor Is Down 21% in Six Months Despite a Reported 10% Price Hike Plan. What Will It Take to Get TSM Stock Back to $400? - The Globe and Mail",
-            "source_url": "https://news.google.com/rss/articles/CBMiuwJBVV95cUxPVlZaSnBVbUF2eHBrb2pqNHlxY0RESEJiekR5MGhWTl9xX0l2ZDM0ZFFpaEV4WW5Mc19CMDRYWGxQUUM3aW9EWU9SQWc1VGdJYjU3aGxOWmRtUlMzNEdMdDBQYWp2YU54Y2ZwZnM5SDF5TW5QOFFKc3lmSHpteDdzN1FBcnllTTdrMnZycTdmeC1rTktFcUFPLUNBUGdrTmN2Q09pdVNqSjBERDM4djhhRnVHWjhwLU1vcjBYOWZqY3RIZk1aRzl0ekw3T3ZyTzdNVEVQc2FfVUstTzREWGhqcmJyVGIteURqLV9QUzM2Y3JwOTF3a21XMW9qWDBObDQ2Y0lCZUI3dXJxV0RYcWwxWHdHbFAyTFFqQmNRWk5KbEdraUFySmtoNFZSaDZ1Y0VNX1pWb0ZFQlVYbUk?oc=5"
+            "realized_since_event_pct": -0.61,
+            "contrib_pct": -0.65,
+            "note": "Micron Stock Was Downgraded On 2028 Memory Outlook: Boom Or Bust? (NASDAQ:MU) - Seeking Alpha",
+            "source_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOOGRBUHp3THUzSmZKUXdaVFFKZkt0NlpHb25PWl92aHhDaHd2bzlQc0YzYjZEZUM1azc4OUs4UEZMdFgySmVkcDhLR2xjcHB3dnNSZXBLNGlCUkwxa2l0UHZVem9JRmw2T0ppOXJXUG5McHVSb0NCUW5CR3Y0VGt3bllHVXVrTmJfN0VzUmdSR2dEQlhJQmJacUJHT1oxMFVfTE5UUUxvdw?oc=5"
           },
           {
             "kind": "news_global",
@@ -4011,7 +4085,7 @@
             "transmission": 0.25,
             "decay": 0.99,
             "auto_factor": 0.6,
-            "realized_since_event_pct": 0.0,
+            "realized_since_event_pct": 0.98,
             "contrib_pct": -0.59,
             "note": "Unpacking Broadcom Earnings, Export Control Whack-a-Mole, and TSMC's November Softness｜The Circuit - BigGo Finance",
             "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE4wRkUybkF5RU0zQk9GQ0pCYlJCWFg3d3lyc3ZBaGphemFLSW9nLVctWDJmTEgwZTVTTlhUdFZkelp1dTc2Uk1IM0lWRE9jMHJOaUkwcFcwa2NZVXMyREM0?oc=5"
@@ -4042,7 +4116,7 @@
           }
         ],
         "earnings_signal": "strong_growth",
-        "ret_60d_pct": -31.8,
+        "ret_60d_pct": -31.76,
         "next_catalyst": {
           "kind": "catalyst",
           "type": "earnings_report",
@@ -4060,16 +4134,49 @@
         "prev_estimate": 171800.0,
         "prev_as_of": "2026-12-16T15:05:21+09:00",
         "prev_slot": "2026-12-16-15",
-        "estimate_delta_krw": 300.0,
-        "entry_cap_delta_krw": 300.0,
-        "news_pct_delta": 0.0,
-        "expected_return_delta_pct": -0.2
+        "estimate_delta_krw": -11400.0,
+        "entry_cap_delta_krw": -9500.0,
+        "news_pct_delta": -7.39,
+        "expected_return_delta_pct": -7.0
       },
-      "new_news_since_prev": [],
-      "news_target_line": "뉴스 반영 추정 목표 매도가 **172,100원**(-1.4%, 등급 A) · 직전 리포트 대비 ▲300원 · 프리미엄 테마+2/뉴스+3/섹터+3/모멘텀-4%",
-      "entry_cap_line": "뉴스 반영 신규진입 상한가 **145,500원**(R/R≥1.6·ATR 5.7%×2≈손절 11.4% 기준) · 현재가 174,600원 🔴신규 진입 매력 낮음(상승여력<R/R×손절 — 상한가 16.7% 상회) · 직전 리포트 대비 ▲300원"
+      "new_news_since_prev": [
+        {
+          "kind": "news_auto",
+          "type": "earnings_miss_or_guidance_cut",
+          "date": "2026-12-16",
+          "contrib_pct": -3.6,
+          "note": "삼성전자 DX부문 임원 전원 내년 연봉 동결…“실적 부진 책임 통감” - 경향신문",
+          "source_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5Cc0FKT2hSY0Q4YjdzY1hDNHh4TmJnWmFaSmdWTnFjVmpFWjBGQmdyN2RIMlhBV1k3VWZrNnhaSkN4bGxXZHBhZUJqUHUyQkU2aUoxMFVvY2pCd9IBX0FVX3lxTE5MbHBqSXp1UTM1MXBmNGs2U2FxbDhWUjlsUzQ3VG95YU5wWmhTVFBzSm1HQWVwVWZsdXNLdS1EN3dZWTdHUG5QX29ZQXJodVg1dmtnV0Raa3VfdmEyeVZB?oc=5"
+        },
+        {
+          "kind": "news_auto",
+          "type": "earnings_surprise_beat",
+          "date": "2026-12-16",
+          "contrib_pct": 3.6,
+          "note": "삼성전자, DX부문 임원 전원 내년 연봉 동결…흑자 전환 총력 - 전자신문",
+          "source_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5HMUJFMElkSVJpOXhBemdKZ1BxNi1qWk9ZbG9EalRCZEV5bWpJRVYwWFdlLVA5Xzg5aGpwNzlOcWwwdTJTcm94WkdoTi1Zdw?oc=5"
+        },
+        {
+          "kind": "news_auto",
+          "type": "supply_glut_or_price_drop",
+          "date": "2026-12-15",
+          "contrib_pct": -2.97,
+          "note": "삼성전자, 평택 P4·P5 양대 ‘메가팹’ 가동 속도… 2028년 D램 공급 과잉 변수 - Chosunbiz",
+          "source_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQcklyUVdodFIzY3RWM2R3dThKSFYxaGkzNFhENmtLMXVEUEphS3Fwb1h0WFFWX1V4U3RmTXVMdzI2N2NINXVUazBjU2NSeWhzeWNTVXdQcFFNQ0pYd2VtMXlyUzNhcVFCMFctUjU1RWMyaWh3RTNNTW5ZcDVmRTBzT2Rn0gGWAUFVX3lxTE8yaWVFRUlPX1FtaTVNVWFFTEVNbzhLNzYxWEhvbktxZzU2Ri1kQnVMV2U2clBFUkFpR2J5QUg3bzRTaHFOUUhlcnJlOUFWQ0pVWW0zUUVvTUU4UDU5SXhGUnlIN1VKQzV2QUR2TDFhMElXZDlCNzdnUEUxdTEyME9jQUgtVGV5b2VwY2VFVmJHMkwtMzY2QQ?oc=5"
+        },
+        {
+          "kind": "news_global",
+          "type": "global_peer_warning",
+          "date": "2026-12-10",
+          "contrib_pct": -0.65,
+          "note": "Micron Stock Was Downgraded On 2028 Memory Outlook: Boom Or Bust? (NASDAQ:MU) - Seeking Alpha",
+          "source_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOOGRBUHp3THUzSmZKUXdaVFFKZkt0NlpHb25PWl92aHhDaHd2bzlQc0YzYjZEZUM1azc4OUs4UEZMdFgySmVkcDhLR2xjcHB3dnNSZXBLNGlCUkwxa2l0UHZVem9JRmw2T0ppOXJXUG5McHVSb0NCUW5CR3Y0VGt3bllHVXVrTmJfN0VzUmdSR2dEQlhJQmJacUJHT1oxMFVfTE5UUUxvdw?oc=5"
+        }
+      ],
+      "news_target_line": "뉴스 반영 추정 목표 매도가 **160,400원**(-8.2%, 등급 A) · 직전 리포트 대비 ▼11,400원 · 프리미엄 테마+2/뉴스-4/섹터+3/모멘텀-4% · 📰 원인 뉴스: earnings_miss_or_guidance_cut(자동) -3.6%; earnings_surprise_beat(자동) +3.6%",
+      "entry_cap_line": "뉴스 반영 신규진입 상한가 **135,700원**(R/R≥1.6·ATR 5.7%×2≈손절 11.4% 기준) · 현재가 174,700원 🔴신규 진입 매력 낮음(상승여력<R/R×손절 — 상한가 22.3% 상회) · 직전 리포트 대비 ▼9,500원"
     }
   ],
-  "report_section_md": "### 📰 뉴스 반영 매매가(목표 매도가·신규진입 상한가) 추정 (직전 리포트 대비 변동)\n\n- 기준 시각: 2026-12-16T18:06:28+09:00 · 추정 호라이즌 12개월 · 학습·시뮬레이션 목적(투자 권유 아님)\n- 식: 목표 매도가 = 기준가(밸류밴드·컨센) × (1 + 테마+뉴스/촉매+섹터+모멘텀) → 천장 캡. 신규진입 상한가 = 목표가 / (1 + 레짐 R/R하한 × 손절%).\n- ※ **참고 레이어**다 — watchlist 의 실제 목표가·매도/매수 트리거를 자동 대체하지 않는다(이중출처 혼란 방지). 신규진입 상한가는 신규 진입 기준(보유분 평단은 고정)이며 적정가치가 아니라 R/R 진입 상한이다.\n\n| 종목 | 현재가 | 신규진입 상한가 | 추정 목표 매도가 | 상승여력 | Δ목표(직전) | 위치 | 등급 |\n|---|---|---|---|---|---|---|---|\n| 카카오(035720) | 29,650 | 45,900 | 52,400 | +76.7% | 0 | 🟢진입가능 | B |\n| HD현대일렉트릭(267260) | 531,000 | 666,300 | 858,200 | +61.6% | ▲2,000 | 🟡진입주의 | A |\n| NAVER(035420) | 149,100 | 207,500 | 233,300 | +56.5% | ▲800 | 🟡진입주의 | B |\n| 삼성물산(028260) | 284,500 | 358,000 | 430,600 | +51.4% | ▲600 | 🟡진입주의 | B |\n| LIG넥스원(LIG D&A)(079550) | 401,000 | 483,700 | 592,700 | +47.8% | ▲1,300 | 🟡진입주의 | A |\n| 한화에어로스페이스(012450) | 658,000 | 806,500 | 951,000 | +44.5% | ▲1,900 | 🟡진입주의 | A |\n| 현대차(005380) | 266,000 | 297,300 | 340,900 | +28.2% | ▲500 | 🟡진입주의 | A |\n| KB금융(105560) | 135,700 | 151,500 | 172,300 | +27.0% | 0 | 🟡진입주의 | A |\n| 셀트리온(068270) | 212,500 | 232,000 | 258,700 | +21.7% | ▲600 | 🟢진입가능 | B |\n| 삼성중공업(010140) | 15,300 | 16,100 | 18,600 | +21.6% | 0 | 🟡진입주의 | A |\n| HD한국조선해양(009540) | 250,000 | 262,700 | 303,700 | +21.5% | ▲1,000 | 🟡진입주의 | A |\n| LG에너지솔루션(373220) | 358,000 | 377,600 | 430,400 | +20.2% | ▼800 | 🟢진입가능 | A |\n| 하나금융지주(086790) | 106,000 | 102,800 | 119,500 | +12.7% | ▼100 | 🔴+3% 상회 | A |\n| 신한지주(055550) | 80,900 | 78,600 | 90,500 | +11.9% | 0 | 🔴+3% 상회 | A |\n| 삼성SDI(006400) | 484,500 | 451,700 | 539,200 | +11.3% | ▲300 | 🔴+7% 상회 | A |\n| 한미반도체(042700) | 171,700 | 153,000 | 190,800 | +11.1% | ▲300 | 🔴+12% 상회 | A |\n| LS ELECTRIC(010120) | 147,800 | 128,400 | 160,700 | +8.7% | ▲300 | 🔴+15% 상회 | A |\n| SK하이닉스(000660) | 1,183,000 | 1,032,500 | 1,284,600 | +8.6% | ▲2,600 | 🔴+15% 상회 | A |\n| 삼성바이오로직스(207940) | 1,401,000 | 1,336,800 | 1,513,100 | +8.0% | ▲3,300 | 🔴+5% 상회 | B |\n| 삼성전자(005930) | 174,600 | 145,500 | 172,100 | -1.4% | ▲300 | 🔴+20% 상회 | A |\n\n**뉴스에 따른 목표 매도가 변동(직전 리포트 대비):**\n- 뉴스 반영 추정 목표 매도가 **858,200원**(+61.6%, 등급 A) · 직전 리포트 대비 ▲2,000원 · 프리미엄 테마+1/뉴스+1/섹터+5/모멘텀-4%\n- 뉴스 반영 추정 목표 매도가 **233,300원**(+56.5%, 등급 B · ⚠밴드이탈) · 직전 리포트 대비 ▲800원 · 프리미엄 테마+1/뉴스-3/섹터+1/모멘텀-4%\n- 뉴스 반영 추정 목표 매도가 **430,600원**(+51.4%, 등급 B · ⚠밴드이탈) · 직전 리포트 대비 ▲600원 · 프리미엄 테마+4/뉴스+5/섹터+3/모멘텀-2%\n- 뉴스 반영 추정 목표 매도가 **592,700원**(+47.8%, 등급 A) · 직전 리포트 대비 ▲1,300원 · 프리미엄 테마+1/뉴스-4/섹터+3/모멘텀-2%\n- 뉴스 반영 추정 목표 매도가 **951,000원**(+44.5%, 등급 A) · 직전 리포트 대비 ▲1,900원 · 프리미엄 테마+1/뉴스-3/섹터+3/모멘텀-2%\n- 뉴스 반영 추정 목표 매도가 **340,900원**(+28.2%, 등급 A) · 직전 리포트 대비 ▲500원 · 프리미엄 테마+2/뉴스-3/섹터+6/모멘텀-4%\n- 뉴스 반영 추정 목표 매도가 **258,700원**(+21.7%, 등급 B) · 직전 리포트 대비 ▲600원 · 프리미엄 테마+2/뉴스+12/섹터+7/모멘텀+2%\n- 뉴스 반영 추정 목표 매도가 **303,700원**(+21.5%, 등급 A) · 직전 리포트 대비 ▲1,000원 · 프리미엄 테마+1/뉴스+0/섹터+4/모멘텀-4%\n- 뉴스 반영 추정 목표 매도가 **430,400원**(+20.2%, 등급 A) · 직전 리포트 대비 ▼800원 · 프리미엄 테마+3/뉴스+1/섹터+8/모멘텀+2%\n- 뉴스 반영 추정 목표 매도가 **119,500원**(+12.7%, 등급 A) · 직전 리포트 대비 ▼100원 · 프리미엄 테마+3/뉴스+3/섹터+3/모멘텀-2%\n- 뉴스 반영 추정 목표 매도가 **539,200원**(+11.3%, 등급 A) · 직전 리포트 대비 ▲300원 · 프리미엄 테마+4/뉴스+7/섹터+8/모멘텀+1%\n- 뉴스 반영 추정 목표 매도가 **190,800원**(+11.1%, 등급 A) · 직전 리포트 대비 ▲300원 · 프리미엄 테마+3/뉴스+3/섹터+3/모멘텀-2%\n- 뉴스 반영 추정 목표 매도가 **160,700원**(+8.7%, 등급 A) · 직전 리포트 대비 ▲300원 · 프리미엄 테마+1/뉴스-0/섹터+5/모멘텀-4%\n- 뉴스 반영 추정 목표 매도가 **1,284,600원**(+8.6%, 등급 A) · 직전 리포트 대비 ▲2,600원 · 프리미엄 테마+2/뉴스+3/섹터+3/모멘텀-4%\n- 뉴스 반영 추정 목표 매도가 **1,513,100원**(+8.0%, 등급 B) · 직전 리포트 대비 ▲3,300원 · 프리미엄 테마+2/뉴스-3/섹터+7/모멘텀+2%\n- 뉴스 반영 추정 목표 매도가 **172,100원**(-1.4%, 등급 A) · 직전 리포트 대비 ▲300원 · 프리미엄 테마+2/뉴스+3/섹터+3/모멘텀-4%\n\n**신규진입 상한가(현재가 위치):**\n- 카카오(035720) — 뉴스 반영 신규진입 상한가 **45,900원**(R/R≥1.6·ATR 4.4%×2≈손절 8.9% 기준) · 현재가 29,650원 🟢진입 가능(현재가가 상한가보다 54.8% 낮음)\n- HD현대일렉트릭(267260) — 뉴스 반영 신규진입 상한가 **666,300원**(R/R≥1.6·ATR 9.0%×2≈손절 18.0% 기준) · 현재가 531,000원 🟡진입 가능 구간이나 falling knife(60일 -26%) — 추격 금지(추세 약세)(상한가보다 25.5% 낮음) · 직전 리포트 대비 ▲2,700원\n- NAVER(035420) — 뉴스 반영 신규진입 상한가 **207,500원**(R/R≥1.6·ATR 3.9%×2≈손절 7.8% 기준) · 현재가 149,100원 🟡진입 가능 구간이나 falling knife(60일 -26%) — 추격 금지(추세 약세)(상한가보다 39.2% 낮음) · 직전 리포트 대비 ▲1,000원\n- 삼성물산(028260) — 뉴스 반영 신규진입 상한가 **358,000원**(R/R≥1.6·ATR 6.3%×2≈손절 12.7% 기준) · 현재가 284,500원 🟡진입 가능 구간이나 falling knife(60일 -20%) — 추격 금지(추세 약세)(상한가보다 25.8% 낮음) · 직전 리포트 대비 ▲700원\n- LIG넥스원(LIG D&A)(079550) — 뉴스 반영 신규진입 상한가 **483,700원**(R/R≥1.6·ATR 7.0%×2≈손절 14.1% 기준) · 현재가 401,000원 🟡진입 가능 구간이나 falling knife(60일 -44%) — 추격 금지(추세 약세)(상한가보다 20.6% 낮음) · 직전 리포트 대비 ▲1,700원\n- 한화에어로스페이스(012450) — 뉴스 반영 신규진입 상한가 **806,500원**(R/R≥1.6·ATR 5.6%×2≈손절 11.2% 기준) · 현재가 658,000원 🟡진입 가능 구간이나 falling knife(60일 -40%) — 추격 금지(추세 약세)(상한가보다 22.6% 낮음) · 직전 리포트 대비 ▲2,500원\n- 현대차(005380) — 뉴스 반영 신규진입 상한가 **297,300원**(R/R≥1.6·ATR 4.6%×2≈손절 9.2% 기준) · 현재가 266,000원 🟡진입 가능 구간이나 falling knife(60일 -27%) — 추격 금지(추세 약세)(상한가보다 11.8% 낮음) · 직전 리포트 대비 ▲600원\n- KB금융(105560) — 뉴스 반영 신규진입 상한가 **151,500원**(R/R≥1.6·ATR 4.3%×2≈손절 8.6% 기준) · 현재가 135,700원 🟡진입 가능 구간이나 falling knife(60일 -24%) — 추격 금지(추세 약세)(상한가보다 11.6% 낮음)\n- 셀트리온(068270) — 뉴스 반영 신규진입 상한가 **232,000원**(R/R≥1.6·ATR 3.6%×2≈손절 7.2% 기준) · 현재가 212,500원 🟢진입 가능(현재가가 상한가보다 9.2% 낮음) · 직전 리포트 대비 ▲600원\n- 삼성중공업(010140) — 뉴스 반영 신규진입 상한가 **16,100원**(R/R≥1.6·ATR 4.9%×2≈손절 9.7% 기준) · 현재가 15,300원 🟡진입 가능 구간이나 falling knife(60일 -29%) — 추격 금지(추세 약세)(상한가보다 5.2% 낮음)\n- HD한국조선해양(009540) — 뉴스 반영 신규진입 상한가 **262,700원**(R/R≥1.6·ATR 4.9%×2≈손절 9.8% 기준) · 현재가 250,000원 🟡진입 가능 구간이나 falling knife(60일 -28%) — 추격 금지(추세 약세)(상한가보다 5.1% 낮음) · 직전 리포트 대비 ▲1,200원\n- LG에너지솔루션(373220) — 뉴스 반영 신규진입 상한가 **377,600원**(R/R≥1.6·ATR 4.4%×2≈손절 8.7% 기준) · 현재가 358,000원 🟢진입 가능(현재가가 상한가보다 5.5% 낮음) · 직전 리포트 대비 ▼900원\n- 하나금융지주(086790) — 뉴스 반영 신규진입 상한가 **102,800원**(R/R≥1.6·ATR 5.1%×2≈손절 10.1% 기준) · 현재가 106,000원 🔴신규 진입 매력 낮음(상승여력<R/R×손절 — 상한가 3.0% 상회) · 직전 리포트 대비 ▼100원\n- 삼성SDI(006400) — 뉴스 반영 신규진입 상한가 **451,700원**(R/R≥1.6·ATR 6.0%×2≈손절 12.1% 기준) · 현재가 484,500원 🔴신규 진입 매력 낮음(상승여력<R/R×손절 — 상한가 6.8% 상회) · 직전 리포트 대비 ▲300원\n- 한미반도체(042700) — 뉴스 반영 신규진입 상한가 **153,000원**(R/R≥1.6·ATR 7.7%×2≈손절 15.5% 기준) · 현재가 171,700원 🔴신규 진입 매력 낮음(상승여력<R/R×손절 — 상한가 10.9% 상회) · 직전 리포트 대비 ▲100원\n- LS ELECTRIC(010120) — 뉴스 반영 신규진입 상한가 **128,400원**(R/R≥1.6·ATR 7.9%×2≈손절 15.7% 기준) · 현재가 147,800원 🔴신규 진입 매력 낮음(상승여력<R/R×손절 — 상한가 13.1% 상회) · 직전 리포트 대비 ▲400원\n- SK하이닉스(000660) — 뉴스 반영 신규진입 상한가 **1,032,500원**(R/R≥1.6·ATR 7.6%×2≈손절 15.3% 기준) · 현재가 1,183,000원 🔴신규 진입 매력 낮음(상승여력<R/R×손절 — 상한가 12.7% 상회) · 직전 리포트 대비 ▲2,900원\n- 삼성바이오로직스(207940) — 뉴스 반영 신규진입 상한가 **1,336,800원**(R/R≥1.6·ATR 4.1%×2≈손절 8.2% 기준) · 현재가 1,401,000원 🔴신규 진입 매력 낮음(상승여력<R/R×손절 — 상한가 4.6% 상회) · 직전 리포트 대비 ▲3,200원\n- 삼성전자(005930) — 뉴스 반영 신규진입 상한가 **145,500원**(R/R≥1.6·ATR 5.7%×2≈손절 11.4% 기준) · 현재가 174,600원 🔴신규 진입 매력 낮음(상승여력<R/R×손절 — 상한가 16.7% 상회) · 직전 리포트 대비 ▲300원\n\n> 등급: 가용 데이터 레이어 수 기준 A(5+)/B(3~4)/C(2-). C 등급은 기준가가 현재가 폴백이라 거친 추정.\n> ⚠밴드이탈 = 현재 멀티플이 밸류밴드 밖이라 기준가의 밸류 성분이 이 종목의 현재 레짐을 설명하지 못하는 상태(등급 1단계 강등). 밴드는 과거 약 2.5년 실측 멀티플의 5~95% 구간이라 레짐이 바뀌면 창 안에 끝난 구간이 남는다 — 목표가 수치는 그대로 두고 주간 루틴 재시드로 넘긴다.\n> 뉴스 프리미엄이 ±12%(캡)에 걸리면 추가 호재가 목표가에 더 실리지 않는다. 자동분류(자동) 뉴스는 0.6 할인·미검증.\n> 신규진입 상한가 = 목표가/(1+R/R하한×손절%) — 적정가치가 아니라 R/R 진입 상한(차단 게이트 아님, 진입 타이밍 참고)이다. 현재가보다 낮으면 '신규 진입엔 업사이드가 얇다'는 신호(R/R 부족·변동성 큰 종목일수록 손절폭이 넓어 더 낮게 나옴)이지 고평가 판정이 아니다. 🟡진입주의 = 진입 가능 구간이나 60일 급락(falling knife)이라 추격 금지. 폴백 앵커는 프리미엄이 약하면(기대수익<임계) 상한가를 보류(—)한다. 목표가가 뉴스로 오르면 상한가도 같이 오른다(신규 진입 기준, 보유 평단은 불변).",
+  "report_section_md": "### 📰 뉴스 반영 매매가(목표 매도가·신규진입 상한가) 추정 (직전 리포트 대비 변동)\n\n- 기준 시각: 2026-12-16T19:09:19+09:00 · 추정 호라이즌 12개월 · 학습·시뮬레이션 목적(투자 권유 아님)\n- 식: 목표 매도가 = 기준가(밸류밴드·컨센) × (1 + 테마+뉴스/촉매+섹터+모멘텀) → 천장 캡. 신규진입 상한가 = 목표가 / (1 + 레짐 R/R하한 × 손절%).\n- ※ **참고 레이어**다 — watchlist 의 실제 목표가·매도/매수 트리거를 자동 대체하지 않는다(이중출처 혼란 방지). 신규진입 상한가는 신규 진입 기준(보유분 평단은 고정)이며 적정가치가 아니라 R/R 진입 상한이다.\n\n| 종목 | 현재가 | 신규진입 상한가 | 추정 목표 매도가 | 상승여력 | Δ목표(직전) | 위치 | 등급 |\n|---|---|---|---|---|---|---|---|\n| 카카오(035720) | 29,750 | 46,300 | 52,800 | +77.5% | ▲400 | 🟢진입가능 | B |\n| HD현대일렉트릭(267260) | 532,000 | 672,100 | 865,500 | +62.7% | ▲9,300 | 🟡진입주의 | A |\n| NAVER(035420) | 149,000 | 208,600 | 234,500 | +57.4% | ▲2,000 | 🟡진입주의 | B |\n| 삼성물산(028260) | 285,000 | 359,300 | 432,100 | +51.6% | ▲2,100 | 🟡진입주의 | B |\n| LIG넥스원(LIG D&A)(079550) | 401,500 | 482,300 | 591,000 | +47.2% | ▼400 | 🟡진입주의 | A |\n| 한화에어로스페이스(012450) | 658,000 | 810,200 | 955,400 | +45.2% | ▲6,300 | 🟡진입주의 | A |\n| 현대차(005380) | 266,500 | 307,400 | 352,400 | +32.2% | ▲12,000 | 🟡진입주의 | A |\n| KB금융(105560) | 135,700 | 149,800 | 170,400 | +25.6% | ▼1,900 | 🟡진입주의 | A |\n| 삼성중공업(010140) | 15,320 | 16,300 | 18,800 | +22.7% | ▲200 | 🟡진입주의 | A |\n| 셀트리온(068270) | 212,000 | 232,500 | 259,400 | +22.4% | ▲1,300 | 🟢진입가능 | B |\n| HD한국조선해양(009540) | 251,000 | 265,200 | 306,400 | +22.1% | ▲3,700 | 🟡진입주의 | A |\n| LG에너지솔루션(373220) | 358,000 | 380,300 | 433,500 | +21.1% | ▲2,300 | 🟢진입가능 | A |\n| 하나금융지주(086790) | 105,800 | 102,800 | 119,500 | +12.9% | ▼100 | 🔴+3% 상회 | A |\n| 신한지주(055550) | 81,000 | 78,300 | 90,100 | +11.2% | ▼400 | 🔴+3% 상회 | A |\n| 한미반도체(042700) | 171,700 | 152,000 | 189,600 | +10.4% | ▼900 | 🔴+13% 상회 | A |\n| LS ELECTRIC(010120) | 148,200 | 130,400 | 163,100 | +10.1% | ▲2,700 | 🔴+14% 상회 | A |\n| 삼성SDI(006400) | 485,000 | 444,500 | 530,600 | +9.4% | ▼8,300 | 🔴+9% 상회 | A |\n| 삼성바이오로직스(207940) | 1,401,000 | 1,341,900 | 1,518,800 | +8.4% | ▲9,000 | 🔴+4% 상회 | B |\n| SK하이닉스(000660) | 1,180,000 | 1,011,600 | 1,259,300 | +6.7% | ▼22,700 | 🔴+17% 상회 | A |\n| 삼성전자(005930) | 174,700 | 135,700 | 160,400 | -8.2% | ▼11,400 | 🔴+29% 상회 | A |\n\n**뉴스에 따른 목표 매도가 변동(직전 리포트 대비):**\n- 뉴스 반영 추정 목표 매도가 **52,800원**(+77.5%, 등급 B · ⚠밴드이탈) · 직전 리포트 대비 ▲400원 · 프리미엄 테마+2/뉴스+2/섹터+0/모멘텀+1% · 📰 원인 뉴스: global_risk_off(해외) -0.5%\n- 뉴스 반영 추정 목표 매도가 **865,500원**(+62.7%, 등급 A) · 직전 리포트 대비 ▲9,300원 · 프리미엄 테마+1/뉴스+2/섹터+5/모멘텀-4%\n- 뉴스 반영 추정 목표 매도가 **234,500원**(+57.4%, 등급 B · ⚠밴드이탈) · 직전 리포트 대비 ▲2,000원 · 프리미엄 테마+1/뉴스-2/섹터+0/모멘텀-4%\n- 뉴스 반영 추정 목표 매도가 **432,100원**(+51.6%, 등급 B · ⚠밴드이탈) · 직전 리포트 대비 ▲2,100원 · 프리미엄 테마+4/뉴스+5/섹터+3/모멘텀-2% · 📰 원인 뉴스: global_risk_off(해외) -0.5%\n- 뉴스 반영 추정 목표 매도가 **591,000원**(+47.2%, 등급 A) · 직전 리포트 대비 ▼400원 · 프리미엄 테마+1/뉴스-4/섹터+3/모멘텀-2%\n- 뉴스 반영 추정 목표 매도가 **955,400원**(+45.2%, 등급 A) · 직전 리포트 대비 ▲6,300원 · 프리미엄 테마+1/뉴스-3/섹터+3/모멘텀-2%\n- 뉴스 반영 추정 목표 매도가 **352,400원**(+32.2%, 등급 A) · 직전 리포트 대비 ▲12,000원 · 프리미엄 테마+2/뉴스-0/섹터+6/모멘텀-4% · 📰 원인 뉴스: policy_support(자동) +1.8%; global_risk_off(해외) -0.5%\n- 뉴스 반영 추정 목표 매도가 **170,400원**(+25.6%, 등급 A) · 직전 리포트 대비 ▼1,900원 · 프리미엄 테마+3/뉴스+5/섹터+3/모멘텀-2% · 📰 원인 뉴스: buyback_cancellation(자동) +1.9%\n- 뉴스 반영 추정 목표 매도가 **18,800원**(+22.7%, 등급 A) · 직전 리포트 대비 ▲200원 · 프리미엄 테마+1/뉴스+3/섹터+4/모멘텀-4% · 📰 원인 뉴스: tech_breakthrough(자동) +1.2%; global_risk_off(해외) -0.5%\n- 뉴스 반영 추정 목표 매도가 **259,400원**(+22.4%, 등급 B) · 직전 리포트 대비 ▲1,300원 · 프리미엄 테마+2/뉴스+12(캡)/섹터+7/모멘텀+2% · 📰 원인 뉴스: capex_expansion(자동) +1.8%; policy_support(자동) +1.8%\n- 뉴스 반영 추정 목표 매도가 **306,400원**(+22.1%, 등급 A) · 직전 리포트 대비 ▲3,700원 · 프리미엄 테마+1/뉴스+1/섹터+4/모멘텀-4% · 📰 원인 뉴스: global_risk_off(해외) -0.5%\n- 뉴스 반영 추정 목표 매도가 **433,500원**(+21.1%, 등급 A) · 직전 리포트 대비 ▲2,300원 · 프리미엄 테마+3/뉴스+1/섹터+8/모멘텀+2% · 📰 원인 뉴스: global_risk_off(해외) -0.5%\n- 뉴스 반영 추정 목표 매도가 **119,500원**(+12.9%, 등급 A) · 직전 리포트 대비 ▼100원 · 프리미엄 테마+3/뉴스+3/섹터+3/모멘텀-2%\n- 뉴스 반영 추정 목표 매도가 **90,100원**(+11.2%, 등급 A) · 직전 리포트 대비 ▼400원 · 프리미엄 테마+1/뉴스-2/섹터+3/모멘텀-4% · 📰 원인 뉴스: global_risk_off(해외) -0.5%\n- 뉴스 반영 추정 목표 매도가 **189,600원**(+10.4%, 등급 A) · 직전 리포트 대비 ▼900원 · 프리미엄 테마+3/뉴스+2/섹터+3/모멘텀-2% · 📰 원인 뉴스: global_risk_off(해외) -0.5%\n- 뉴스 반영 추정 목표 매도가 **163,100원**(+10.1%, 등급 A) · 직전 리포트 대비 ▲2,700원 · 프리미엄 테마+1/뉴스+1/섹터+5/모멘텀-4%\n- 뉴스 반영 추정 목표 매도가 **530,600원**(+9.4%, 등급 A) · 직전 리포트 대비 ▼8,300원 · 프리미엄 테마+4/뉴스+5/섹터+8/모멘텀+1% · 📰 원인 뉴스: tech_breakthrough(자동) +1.3%; global_risk_off(해외) -0.5%\n- 뉴스 반영 추정 목표 매도가 **1,518,800원**(+8.4%, 등급 B) · 직전 리포트 대비 ▲9,000원 · 프리미엄 테마+2/뉴스-3/섹터+7/모멘텀+2% · 📰 원인 뉴스: global_risk_off(해외) -0.5%\n- 뉴스 반영 추정 목표 매도가 **1,259,300원**(+6.7%, 등급 A) · 직전 리포트 대비 ▼22,700원 · 프리미엄 테마+2/뉴스+1/섹터+3/모멘텀-4% · 📰 원인 뉴스: buyback_cancellation(자동) +2.4%; tech_breakthrough(자동) +2.1%\n- 뉴스 반영 추정 목표 매도가 **160,400원**(-8.2%, 등급 A) · 직전 리포트 대비 ▼11,400원 · 프리미엄 테마+2/뉴스-4/섹터+3/모멘텀-4% · 📰 원인 뉴스: earnings_miss_or_guidance_cut(자동) -3.6%; earnings_surprise_beat(자동) +3.6%\n\n**신규진입 상한가(현재가 위치):**\n- 카카오(035720) — 뉴스 반영 신규진입 상한가 **46,300원**(R/R≥1.6·ATR 4.4%×2≈손절 8.8% 기준) · 현재가 29,750원 🟢진입 가능(현재가가 상한가보다 55.6% 낮음) · 직전 리포트 대비 ▲400원\n- HD현대일렉트릭(267260) — 뉴스 반영 신규진입 상한가 **672,100원**(R/R≥1.6·ATR 9.0%×2≈손절 18.0% 기준) · 현재가 532,000원 🟡진입 가능 구간이나 falling knife(60일 -26%) — 추격 금지(추세 약세)(상한가보다 26.3% 낮음) · 직전 리포트 대비 ▲8,500원\n- NAVER(035420) — 뉴스 반영 신규진입 상한가 **208,600원**(R/R≥1.6·ATR 3.9%×2≈손절 7.8% 기준) · 현재가 149,000원 🟡진입 가능 구간이나 falling knife(60일 -26%) — 추격 금지(추세 약세)(상한가보다 40.0% 낮음) · 직전 리포트 대비 ▲2,100원\n- 삼성물산(028260) — 뉴스 반영 신규진입 상한가 **359,300원**(R/R≥1.6·ATR 6.3%×2≈손절 12.7% 기준) · 현재가 285,000원 🟡진입 가능 구간이나 falling knife(60일 -20%) — 추격 금지(추세 약세)(상한가보다 26.1% 낮음) · 직전 리포트 대비 ▲2,000원\n- LIG넥스원(LIG D&A)(079550) — 뉴스 반영 신규진입 상한가 **482,300원**(R/R≥1.6·ATR 7.0%×2≈손절 14.1% 기준) · 현재가 401,500원 🟡진입 가능 구간이나 falling knife(60일 -44%) — 추격 금지(추세 약세)(상한가보다 20.1% 낮음) · 직전 리포트 대비 ▲300원\n- 한화에어로스페이스(012450) — 뉴스 반영 신규진입 상한가 **810,200원**(R/R≥1.6·ATR 5.6%×2≈손절 11.2% 기준) · 현재가 658,000원 🟡진입 가능 구간이나 falling knife(60일 -40%) — 추격 금지(추세 약세)(상한가보다 23.1% 낮음) · 직전 리포트 대비 ▲6,200원\n- 현대차(005380) — 뉴스 반영 신규진입 상한가 **307,400원**(R/R≥1.6·ATR 4.6%×2≈손절 9.1% 기준) · 현재가 266,500원 🟡진입 가능 구간이나 falling knife(60일 -27%) — 추격 금지(추세 약세)(상한가보다 15.3% 낮음) · 직전 리포트 대비 ▲10,700원\n- KB금융(105560) — 뉴스 반영 신규진입 상한가 **149,800원**(R/R≥1.6·ATR 4.3%×2≈손절 8.6% 기준) · 현재가 135,700원 🟡진입 가능 구간이나 falling knife(60일 -24%) — 추격 금지(추세 약세)(상한가보다 10.4% 낮음) · 직전 리포트 대비 ▼1,700원\n- 삼성중공업(010140) — 뉴스 반영 신규진입 상한가 **16,300원**(R/R≥1.6·ATR 4.9%×2≈손절 9.7% 기준) · 현재가 15,320원 🟡진입 가능 구간이나 falling knife(60일 -29%) — 추격 금지(추세 약세)(상한가보다 6.4% 낮음) · 직전 리포트 대비 ▲200원\n- 셀트리온(068270) — 뉴스 반영 신규진입 상한가 **232,500원**(R/R≥1.6·ATR 3.6%×2≈손절 7.2% 기준) · 현재가 212,000원 🟢진입 가능(현재가가 상한가보다 9.7% 낮음) · 직전 리포트 대비 ▲1,100원\n- HD한국조선해양(009540) — 뉴스 반영 신규진입 상한가 **265,200원**(R/R≥1.6·ATR 4.9%×2≈손절 9.7% 기준) · 현재가 251,000원 🟡진입 가능 구간이나 falling knife(60일 -28%) — 추격 금지(추세 약세)(상한가보다 5.7% 낮음) · 직전 리포트 대비 ▲3,700원\n- LG에너지솔루션(373220) — 뉴스 반영 신규진입 상한가 **380,300원**(R/R≥1.6·ATR 4.4%×2≈손절 8.7% 기준) · 현재가 358,000원 🟢진입 가능(현재가가 상한가보다 6.2% 낮음) · 직전 리포트 대비 ▲1,800원\n- 하나금융지주(086790) — 뉴스 반영 신규진입 상한가 **102,800원**(R/R≥1.6·ATR 5.1%×2≈손절 10.2% 기준) · 현재가 105,800원 🔴신규 진입 매력 낮음(상승여력<R/R×손절 — 상한가 2.8% 상회) · 직전 리포트 대비 ▼100원\n- 신한지주(055550) — 뉴스 반영 신규진입 상한가 **78,300원**(R/R≥1.6·ATR 4.7%×2≈손절 9.5% 기준) · 현재가 81,000원 🔴신규 진입 매력 낮음(상승여력<R/R×손절 — 상한가 3.3% 상회) · 직전 리포트 대비 ▼300원\n- 한미반도체(042700) — 뉴스 반영 신규진입 상한가 **152,000원**(R/R≥1.6·ATR 7.7%×2≈손절 15.5% 기준) · 현재가 171,700원 🔴신규 진입 매력 낮음(상승여력<R/R×손절 — 상한가 11.5% 상회) · 직전 리포트 대비 ▼900원\n- LS ELECTRIC(010120) — 뉴스 반영 신규진입 상한가 **130,400원**(R/R≥1.6·ATR 7.8%×2≈손절 15.7% 기준) · 현재가 148,200원 🔴신규 진입 매력 낮음(상승여력<R/R×손절 — 상한가 12.0% 상회) · 직전 리포트 대비 ▲2,400원\n- 삼성SDI(006400) — 뉴스 반영 신규진입 상한가 **444,500원**(R/R≥1.6·ATR 6.0%×2≈손절 12.1% 기준) · 현재가 485,000원 🔴신규 진입 매력 낮음(상승여력<R/R×손절 — 상한가 8.4% 상회) · 직전 리포트 대비 ▼6,900원\n- 삼성바이오로직스(207940) — 뉴스 반영 신규진입 상한가 **1,341,900원**(R/R≥1.6·ATR 4.1%×2≈손절 8.2% 기준) · 현재가 1,401,000원 🔴신규 진입 매력 낮음(상승여력<R/R×손절 — 상한가 4.2% 상회) · 직전 리포트 대비 ▲8,300원\n- SK하이닉스(000660) — 뉴스 반영 신규진입 상한가 **1,011,600원**(R/R≥1.6·ATR 7.7%×2≈손절 15.3% 기준) · 현재가 1,180,000원 🔴신규 진입 매력 낮음(상승여력<R/R×손절 — 상한가 14.3% 상회) · 직전 리포트 대비 ▼18,000원\n- 삼성전자(005930) — 뉴스 반영 신규진입 상한가 **135,700원**(R/R≥1.6·ATR 5.7%×2≈손절 11.4% 기준) · 현재가 174,700원 🔴신규 진입 매력 낮음(상승여력<R/R×손절 — 상한가 22.3% 상회) · 직전 리포트 대비 ▼9,500원\n\n> 등급: 가용 데이터 레이어 수 기준 A(5+)/B(3~4)/C(2-). C 등급은 기준가가 현재가 폴백이라 거친 추정.\n> ⚠밴드이탈 = 현재 멀티플이 밸류밴드 밖이라 기준가의 밸류 성분이 이 종목의 현재 레짐을 설명하지 못하는 상태(등급 1단계 강등). 밴드는 과거 약 2.5년 실측 멀티플의 5~95% 구간이라 레짐이 바뀌면 창 안에 끝난 구간이 남는다 — 목표가 수치는 그대로 두고 주간 루틴 재시드로 넘긴다.\n> 뉴스 프리미엄이 ±12%(캡)에 걸리면 추가 호재가 목표가에 더 실리지 않는다. 자동분류(자동) 뉴스는 0.6 할인·미검증.\n> 신규진입 상한가 = 목표가/(1+R/R하한×손절%) — 적정가치가 아니라 R/R 진입 상한(차단 게이트 아님, 진입 타이밍 참고)이다. 현재가보다 낮으면 '신규 진입엔 업사이드가 얇다'는 신호(R/R 부족·변동성 큰 종목일수록 손절폭이 넓어 더 낮게 나옴)이지 고평가 판정이 아니다. 🟡진입주의 = 진입 가능 구간이나 60일 급락(falling knife)이라 추격 금지. 폴백 앵커는 프리미엄이 약하면(기대수익<임계) 상한가를 보류(—)한다. 목표가가 뉴스로 오르면 상한가도 같이 오른다(신규 진입 기준, 보유 평단은 불변).",
   "disclaimer": "학습·시뮬레이션 목적의 거친 추정 — 투자 권유 아님. watchlist.target_price 를 자동 갱신하지 않으며, routine 이 dynamic_exit_model 목표가 산정 시 참고 레이어로만 쓴다."
 }

@@ -2,7 +2,7 @@
   "version": "1.1",
   "market": "KRX",
   "timezone": "Asia/Seoul",
-  "last_updated": "2026-07-08",
+  "last_updated": "2026-12-20",
   "note": "KRX 한국거래소 휴장일 + 장중 세션(거래 시간). 정규 영업일 외 토·일은 자동 휴장. 임시공휴일·연말폐장은 KRX 공식 공고 기준 추가 보강. 영업일 판정은 scripts/check_market_open.py, 장중 시각(세션) 판정은 scripts/check_market_session.py 가 각 routine 0-A 단계에서 호출.",
   "sessions": {
     "timezone": "Asia/Seoul",
@@ -33,6 +33,9 @@
     {"date": "2026-10-09", "name": "한글날"},
     {"date": "2026-12-25", "name": "성탄절"},
     {"date": "2026-12-31", "name": "연말 폐장일"}
+  ],
+  "holidays_2027": [
+    {"date": "2027-01-01", "name": "신정 (법정 공휴일). 2026-12-20 일요일 전략이 리밸런스일 계산 중 holidays_2027 부재 발견해 등록 — 나머지 2027 휴장일(설·삼일절 등)과 첫 거래일 개장 시각은 KRX 공고 확인 후 보강 필요"}
   ],
   "behavior_on_holiday": {
     "weekday_routines": {

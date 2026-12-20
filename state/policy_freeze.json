@@ -139,7 +139,14 @@
       "verdict_date": "2026-12-13",
       "evidence": "12-13 새 창(09-14~12-04, 56일) 재실행에서도 T1·T2·T3 모두 pass, tiebreak_verdict=wire_tiebreak 유지 — 겹치지 않는 두 창에서 재현. 반영은 정책 동결 해제 + 사용자 승인 후(score_blend 계열 policy 변경 동반).",
       "lesson_ref": "랭킹 편입(틸트/타이브레이크) 재심사 (2026-07-21 hold)",
-      "note": "#2 에서 분리. kept = 반영 후보일 뿐, 실제 배선은 사용자 승인 필요. | 12-14 사용자 결정: 승인 단계 폐지 — kept 는 정책 리뷰가 자동 반영(sunday_policy_review §3, 동결 해제도 필요 없음). 위 evidence 의 '사용자 승인 후' 문구는 12-13 당시 규칙."
+      "note": "#2 에서 분리. kept = 반영 후보일 뿐, 실제 배선은 사용자 승인 필요. | 12-14 사용자 결정: 승인 단계 폐지 — kept 는 정책 리뷰가 자동 반영(sunday_policy_review §3, 동결 해제도 필요 없음). 위 evidence 의 '사용자 승인 후' 문구는 12-13 당시 규칙.",
+      "applied": {
+        "date": "2026-12-20",
+        "change": "scripts/score_candidates.py apply_estimate_tiebreak 신설 — tradable 1순위와 점수차 ≤0.03 후보 중 A/B 추정 기대수익 최대를 1순위로(점수 가산 없음, top1 선택 규칙만). 출력 candidate_scores.json.estimate_tiebreak",
+        "metric_at_apply": "backtest_estimate_tilt(as_of 2026-12-13, 창 09-14~12-04 56일) T1·T2·T3 pass · margin=0.03 top1_f5 -1.15 · changed_days 9 · changed_marginal_f5 +2.77",
+        "post_check_after": "2027-01-17",
+        "policy_changed": false
+      }
     },
     {
       "proposer": "sunday_policy_review",
@@ -204,6 +211,38 @@
       "evaluate_after": "2027-01-10",
       "lesson_ref": "2026-10-01 선제추론오차 — 은행 손절선 잔류 '보유 종목이 갭 주도 축에 속하는가' 미적용",
       "note": "현재 보유 0종이라 표본이 안 쌓일 가능성이 크다 — 1/10 inconclusive 후 재차 미확인이면 계약상 rejected. 2026-10-01 이관 스텁의 ③보류 처분을 이 가설로 대체."
+    },
+    {
+      "date": "2026-12-20",
+      "proposer": "sunday_policy_review",
+      "verdict": null,
+      "field": "prompts 15시 KOSPI 종가 예측 폭 — 쇼크일(장중 |등락|≥3%) 메인 ±1.0% 이상 · 선물옵션 만기일 15:05 중심 대칭 ±0.8% 이상(inference_checklist 경유, prompts/1500_close.md §선제추론)",
+      "current": "쇼크일·만기일 별도 폭 규칙 없음(일반 15시 폭)",
+      "proposed": "lessons 12-15·12-18 규칙대로 쇼크일 ±1.0%·만기일 ±0.8% 최소 폭",
+      "expected_effect": "15시 hit_rate 무악화(쇼크·만기일 miss 감소)",
+      "metric": "inference_scorecard scoring.by_slot['15:00'].hit_rate",
+      "metric_source": "state/inference_scorecard.json",
+      "baseline": "12-20: 15시 n=115 · hit_rate 0.861 · partial 0.052",
+      "required_samples": "15시 신규 채점 ≥15건(n≥130) + 다음 만기일(2027-01-14) 1회 포함",
+      "evaluate_after": "2027-01-17",
+      "lesson_ref": "15시 KOSPI 종가 예측은 장중 |등락|≥3% 쇼크일이면 메인 폭을 최소 ±1.0%로 둔다",
+      "note": "12-18 '선물옵션 만기일 15시 종가 예측은 … 15:05 값을 중심으로 대칭 폭 ±0.8% 이상' 도 같은 metric 으로 묶음(1회 관찰 — 만기일 재확인 전 수치 승격 없음)."
+    },
+    {
+      "date": "2026-12-20",
+      "proposer": "sunday_policy_review",
+      "verdict": null,
+      "field": "prompts 다음날 외국인 순매매 규모 예측 — 직전 5거래일 2조+ 순매도일 존재 시 '직전 최대치 이상 확대' 구간 ≥25%(inference_checklist B② 보강)",
+      "current": "'직전 최대치 이상 확대' 구간 15%",
+      "proposed": "직전 5거래일 내 외국인 순매도 ≥2조일 존재 시 해당 구간 ≥25%",
+      "expected_effect": "외국인 수급 예측 hit_rate 개선(전환·연속 강도 미반영 miss 감소 — miss_factors 3위 12건)",
+      "metric": "inference_scorecard scoring.by_subject_kind['flow'].hit_rate",
+      "metric_source": "state/inference_scorecard.json",
+      "baseline": "12-20: flow n=56 · hit_rate 0.429 · partial 0.321 (참고: foreign_flow n=7 0.714 · foreign_flow_kospi n=8 0.75 — subject_kind 표기 분산)",
+      "required_samples": "flow 신규 채점 ≥10건(n≥66)",
+      "evaluate_after": "2027-01-17",
+      "lesson_ref": "직전 5거래일 안에 외국인 순매도 2조 이상인 날이 있으면, 다음 날 외국인 규모 예측의 '직전 최대치 이상 확대' 구간을 15%로 두지 말고 ≥25%로 둔다",
+      "note": "subject_kind 표기가 flow/foreign_flow/foreign_flow_kospi 등으로 분산돼 있어 판정 시 합산값도 병기할 것."
     }
   ],
   "history": [
@@ -217,6 +256,19 @@
       "date": "2026-12-14",
       "action": "auto_apply_enabled",
       "reason": "사용자 결정: 자가개선 승인 단계 폐지 — kept 가설 자동 반영 + 사후 점검 되돌림(baseline 불변)"
+    },
+    {
+      "date": "2026-12-20",
+      "action": "apply_hypothesis",
+      "index": 5,
+      "policy_changed": false
     }
-  ]
+  ],
+  "pending_apply": {
+    "index": 5,
+    "applied_date": "2026-12-20",
+    "post_check_after": "2027-01-17",
+    "policy_before": "c7a220ba6105f5e91a827c4e9aaa2b9e7d05e3bb8f3fc4d6c110810431bfe467",
+    "policy_after": "c7a220ba6105f5e91a827c4e9aaa2b9e7d05e3bb8f3fc4d6c110810431bfe467"
+  }
 }

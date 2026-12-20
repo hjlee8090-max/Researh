@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-17",
+  "as_of": "2026-12-20",
   "note": "sunday_policy_review 가 open finding 의 disposition 에 {action: patch|defer|observe, note, date} 를 기입한다. patch 처분 후 재발·처분 14일 초과 지속은 자동 만료·재상정. 무처분 2주 이상 = overdue → weekly_self_audit 워크플로 FAIL.",
   "findings": [
     {
@@ -8,16 +8,22 @@
       "detail": "손실 스톱 t+5 일실 합계 244910.0원. 오버레이 백테스트(H) 재실행·청산 룰 shadow 강등 검토.",
       "severity": "warn",
       "first_seen": "2026-07-07",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-20",
       "weeks_seen": 24,
       "status": "open",
       "disposition": {
         "action": "defer",
-        "date": "2026-12-13",
+        "date": "2026-12-20",
         "by": "sunday_policy_review",
-        "note": "재심(12-13, §1-8): score_ratchet_shadow 재실행 — breach 확정 5건·noise율 100%·net 보호 -161,800원으로 12-06 과 불변(신규 breach 0건, 보유 0종), verdict=기각·완화 후보. 감사 D 휩쏘율 63.6%·H 오버레이 판정 불변(악화 아님)이라 청산 룰 shadow 강등 신규 상정 없음. 정책 동결 active(v2.36==baseline) — policy.json 수정 불가. state/policy_freeze.json.backlog #1 에 이번 리뷰에서 측정 기준(metric_source=state/ratchet_shadow_scorecard.json, baseline 위 수치, evaluate_after=2027-01-10)을 채워 판정 가능한 가설로 전환 — 1/10 판정에서 표본 미달이면 1회 연장, 두 번째도 미확인이면 계약상 rejected(래칫 기각으로 정리). mode=shadow 유지(체결 무변화). 다음 재확인 2026-12-20."
+        "note": "재확인(12-20, §1-8): score_ratchet_shadow 재실행 — breach 확정 5건·noise율 100%·net 보호 -161,800원 불변(신규 breach 0건, 보유 0종, 주식 비중 0%), verdict=기각·완화 후보 유지. 감사 D 휩쏘율 63.6%·H 오버레이 판정 12-13 대비 불변(악화 아님) — 청산 룰 shadow 강등 신규 상정 없음. 정책 동결 active(v2.36==baseline)라 policy.json 수정 불가 — state/policy_freeze.json.backlog #1(metric_source=state/ratchet_shadow_scorecard.json, evaluate_after=2027-01-10)에서 판정. mode=shadow 유지(체결 무변화). 다음 재확인 2026-12-27."
       },
       "disposition_history": [
+        {
+          "action": "defer",
+          "date": "2026-12-13",
+          "by": "sunday_policy_review",
+          "note": "재심(12-13, §1-8): score_ratchet_shadow 재실행 — breach 확정 5건·noise율 100%·net 보호 -161,800원으로 12-06 과 불변(신규 breach 0건, 보유 0종), verdict=기각·완화 후보. 감사 D 휩쏘율 63.6%·H 오버레이 판정 불변(악화 아님)이라 청산 룰 shadow 강등 신규 상정 없음. 정책 동결 active(v2.36==baseline) — policy.json 수정 불가. state/policy_freeze.json.backlog #1 에 이번 리뷰에서 측정 기준(metric_source=state/ratchet_shadow_scorecard.json, baseline 위 수치, evaluate_after=2027-01-10)을 채워 판정 가능한 가설로 전환 — 1/10 판정에서 표본 미달이면 1회 연장, 두 번째도 미확인이면 계약상 rejected(래칫 기각으로 정리). mode=shadow 유지(체결 무변화). 다음 재확인 2026-12-20."
+        },
         {
           "action": "defer",
           "note": "재확인(09-13) — score_ratchet_shadow.py 재실행 결과 09-06과 수치 불변(breach 확정 5건·noise율 100%·net 보호 -161,800원, 신규 breach 0건). 정책 동결(Stage 0) 지속 중이라 추가 완화(when_gain_atr 2.0 상향 또는 breakeven_ratchet 기각)는 policy.json 수정이 필요해 여전히 동결 게이트에 걸린다 — state/policy_freeze.json.backlog #2(09-06 등록) 그대로 유효, 신규 등록 불요(내용 불변). mode=shadow 유지(실제 체결 무변화 — 사용자 손실 확대 없음). 다음 재확인 09-20.",

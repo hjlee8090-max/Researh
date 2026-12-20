@@ -289,6 +289,45 @@ def build_report_section(adopted: list[dict], blocked: list[dict], regime: dict 
     return "\n".join(lines)
 
 
+# 2026-12-20 — 가설 원장 #5(kept) 반영: 동점권 타이브레이크(estimate tilt).
+# 근거: state/backtest_estimate_tilt.json tiebreak_verdict=wire_tiebreak · 권장 margin 0.03
+# (08-23 창·12-13 새 창 두 번 T1~T3 pass). 점수 가산이 아니라 1순위 선택 규칙만 바꾼다 —
+# tradable 최상위와 점수차 ≤ margin 인 후보 중 A/B 등급 추정 기대수익 최대를 1순위로 올린다
+# (C·추정 결측은 비교 대상 아님 → 해당 후보만 있으면 순서 무변화). 백테스트도 top1 교체만 검증했다.
+ESTIMATE_TIEBREAK_MARGIN = 0.03
+
+
+def apply_estimate_tiebreak(tradable: list[dict], margin: float = ESTIMATE_TIEBREAK_MARGIN) -> dict:
+    """tradable(점수 내림차순)의 1순위를 동점권 타이브레이크로 정한다. 제자리 정렬, 결과 메타 반환."""
+    info: dict = {"margin": margin, "applied": False, "base_top": None, "pick": None, "near": []}
+    if not tradable:
+        return info
+    top_score = tradable[0]["final_score"]
+    info["base_top"] = tradable[0]["ticker"]
+    near = [r for r in tradable if top_score - r["final_score"] <= margin + 1e-9]
+
+    def est_key(r: dict):
+        te = (r.get("data") or {}).get("target_estimate") or {}
+        ret = te.get("expected_return_pct")
+        ok = te.get("grade") in ("A", "B") and isinstance(ret, (int, float))
+        return (ret if ok else float("-inf"), r["final_score"])
+
+    info["near"] = [r["ticker"] for r in near]
+    pick = max(near, key=est_key)
+    info["pick"] = pick["ticker"]
+    if pick is not tradable[0] and est_key(pick)[0] != float("-inf"):
+        tradable.remove(pick)
+        tradable.insert(0, pick)
+        info["applied"] = True
+        pick.setdefault("adopt_reasons", []).append(
+            f"동점권 타이브레이크(점수차 ≤{margin}) — 추정 기대수익 우위로 1순위 (가설 #5)"
+        )
+        pick["adopt_summary"] = " · ".join(pick["adopt_reasons"])
+    else:
+        info["pick"] = tradable[0]["ticker"]
+    return info
+
+
 def main() -> int:
     candidates_cfg = load_json("config/candidates.json", {"candidates": []})
     weekly_plan = load_json("config/weekly_plan.json", {})
@@ -542,6 +581,7 @@ def main() -> int:
     ranked.sort(key=lambda x: x["final_score"], reverse=True)
     tradable = [r for r in ranked if r["tradable"]]
     blocked = [r for r in ranked if not r["tradable"]]
+    tiebreak = apply_estimate_tiebreak(tradable)
 
     out = {
         "as_of": datetime.now(KST).isoformat(timespec="seconds"),
@@ -563,6 +603,7 @@ def main() -> int:
             for r in tradable
         ],
         "report_section_md": build_report_section(tradable, blocked, regime if isinstance(regime, dict) else None),
+        "estimate_tiebreak": tiebreak,
         "summary": {
             "total": len(ranked),
             "tradable_count": len(tradable),

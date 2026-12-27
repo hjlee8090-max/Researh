@@ -159,10 +159,10 @@
       "metric": "inference_scorecard scoring.by_slot['18:00'].hit_rate",
       "metric_source": "state/inference_scorecard.json",
       "baseline": "12-13: 18시 n=142 · hit_rate 0.415 · partial 0.169",
-      "required_samples": "18시 신규 채점 ≥15건(n≥157)",
+      "required_samples": "18시 신규 채점 ≥15건(id 날짜 > 2026-12-13)",
       "evaluate_after": "2027-01-10",
       "lesson_ref": "2026-12-11/12-12/12-13 선제추론오차 — C③ '직전 5거래일·원인 미해소' 교체 + 12-10 '이벤트 대비 선매도' 되돌림 조정",
-      "note": "12/10·12/11·12/12·12/13 다음 적용 룰 묶음(같은 지표라 분리 측정 불가 — 묶어서 판정). 체크리스트 자동 주입만으로는 반영 여부가 아니라 적중률로 판정한다."
+      "note": "12/10·12/11·12/12·12/13 다음 적용 룰 묶음(같은 지표라 분리 측정 불가 — 묶어서 판정). 체크리스트 자동 주입만으로는 반영 여부가 아니라 적중률로 판정한다. [12-27 측정 보정] 원장은 채점 90일 창(inference_log_scored_keep_days)이라 누적 n 이 늘지 않아 괄호 안 누적 n 조건은 도달하기 어렵다 — 표본은 '예측 id 날짜가 baseline 날짜 이후인 채점 건수'로 센다(score_inferences.load_records 병합 기준). 12-27 현재 신규 n=24 · hit 0.875(판정은 1/10). 12-22 '미 의회·행정부의 반도체 규제 표결·발표가 [진행형]이면 KOSPI 종가 예측의 하방 꼬리를 상방보다 최소 5%p 크게' 도 같은 metric 으로 묶음(1회 관찰)."
     },
     {
       "proposer": "sunday_policy_review",
@@ -175,10 +175,10 @@
       "metric": "inference_scorecard scoring.by_slot['09:00'].hit_rate",
       "metric_source": "state/inference_scorecard.json",
       "baseline": "12-13: 09시 n=109 · hit_rate 0.477 · partial 0.239",
-      "required_samples": "09시 신규 채점 ≥15건(n≥124)",
+      "required_samples": "09시 신규 채점 ≥15건(2026-12-13 < id 날짜 ≤ 2026-12-24)",
       "evaluate_after": "2027-01-10",
       "lesson_ref": "2026-12-08 선제추론오차 — '개장 30분 흐름은 종목 방향 근거로 쓰지 않는다'(11/27) · '개장 갭 외삽'(10/23) 계열 A 재발",
-      "note": "lessons 선제추론오차 카운터(preamble) 미반영 hard 항목의 처리 경로."
+      "note": "lessons 선제추론오차 카운터(preamble) 미반영 hard 항목의 처리 경로. [12-27 측정 보정] 원장은 채점 90일 창(inference_log_scored_keep_days)이라 누적 n 이 늘지 않아 괄호 안 누적 n 조건은 도달하기 어렵다 — 표본은 '예측 id 날짜가 baseline 날짜 이후인 채점 건수'로 센다(score_inferences.load_records 병합 기준). 12-27 현재 신규 n=18 · hit 0.722. 12-27 일요일 전략이 중심 규칙을 k×갭 으로 교체(#12)했으므로 #7 판정은 12-24 까지의 예측만 쓴다."
     },
     {
       "proposer": "sunday_policy_review",
@@ -191,10 +191,10 @@
       "metric": "inference_scorecard scoring.by_slot['00:00'].hit_rate",
       "metric_source": "state/inference_scorecard.json",
       "baseline": "12-13: 00시 n=123 · hit_rate 0.463 · partial 0.236",
-      "required_samples": "00시 신규 채점 ≥15건(n≥138)",
+      "required_samples": "00시 신규 채점 ≥15건(id 날짜 > 2026-12-13)",
       "evaluate_after": "2027-01-10",
       "lesson_ref": "2026-12-07 선제추론오차 — '한국 마감 이후 추가분'만 반영(이중 반영 금지)",
-      "note": "발동 조건(한국 선반응 -3%)이 드물어 전체 슬롯 적중률로는 효과가 희석될 수 있다 — 판정 시 발동일 표본을 evidence 에 따로 적는다."
+      "note": "발동 조건(한국 선반응 -3%)이 드물어 전체 슬롯 적중률로는 효과가 희석될 수 있다 — 판정 시 발동일 표본을 evidence 에 따로 적는다. [12-27 측정 보정] 원장은 채점 90일 창(inference_log_scored_keep_days)이라 누적 n 이 늘지 않아 괄호 안 누적 n 조건은 도달하기 어렵다 — 표본은 '예측 id 날짜가 baseline 날짜 이후인 채점 건수'로 센다(score_inferences.load_records 병합 기준). 12-27 현재 신규 n=21 · hit 0.524."
     },
     {
       "proposer": "sunday_policy_review",
@@ -223,10 +223,10 @@
       "metric": "inference_scorecard scoring.by_slot['15:00'].hit_rate",
       "metric_source": "state/inference_scorecard.json",
       "baseline": "12-20: 15시 n=115 · hit_rate 0.861 · partial 0.052",
-      "required_samples": "15시 신규 채점 ≥15건(n≥130) + 다음 만기일(2027-01-14) 1회 포함",
+      "required_samples": "15시 신규 채점 ≥15건(id 날짜 > 2026-12-20) + 다음 만기일(2027-01-14) 1회 포함",
       "evaluate_after": "2027-01-17",
       "lesson_ref": "15시 KOSPI 종가 예측은 장중 |등락|≥3% 쇼크일이면 메인 폭을 최소 ±1.0%로 둔다",
-      "note": "12-18 '선물옵션 만기일 15시 종가 예측은 … 15:05 값을 중심으로 대칭 폭 ±0.8% 이상' 도 같은 metric 으로 묶음(1회 관찰 — 만기일 재확인 전 수치 승격 없음)."
+      "note": "12-18 '선물옵션 만기일 15시 종가 예측은 … 15:05 값을 중심으로 대칭 폭 ±0.8% 이상' 도 같은 metric 으로 묶음(1회 관찰 — 만기일 재확인 전 수치 승격 없음). [12-27 측정 보정] 원장은 채점 90일 창(inference_log_scored_keep_days)이라 누적 n 이 늘지 않아 괄호 안 누적 n 조건은 도달하기 어렵다 — 표본은 '예측 id 날짜가 baseline 날짜 이후인 채점 건수'로 센다(score_inferences.load_records 병합 기준). 12-27 현재 신규 n=8 · hit 0.750."
     },
     {
       "date": "2026-12-20",
@@ -236,13 +236,29 @@
       "current": "'직전 최대치 이상 확대' 구간 15%",
       "proposed": "직전 5거래일 내 외국인 순매도 ≥2조일 존재 시 해당 구간 ≥25%",
       "expected_effect": "외국인 수급 예측 hit_rate 개선(전환·연속 강도 미반영 miss 감소 — miss_factors 3위 12건)",
-      "metric": "inference_scorecard scoring.by_subject_kind['flow'].hit_rate",
+      "metric": "inference_scorecard scoring.by_subject_kind 의 flow·foreign_flow·foreign_flow_kospi·foreign_net_flow 합산 hit_rate(n 가중)",
       "metric_source": "state/inference_scorecard.json",
-      "baseline": "12-20: flow n=56 · hit_rate 0.429 · partial 0.321 (참고: foreign_flow n=7 0.714 · foreign_flow_kospi n=8 0.75 — subject_kind 표기 분산)",
-      "required_samples": "flow 신규 채점 ≥10건(n≥66)",
+      "baseline": "12-20 이전 id 합산: n=75 · hit 37 · hit_rate 0.493 (원 등록: flow 단독 n=56 · 0.429 · partial 0.321)",
+      "required_samples": "합산 신규 채점 ≥10건(id 날짜 > 2026-12-20)",
       "evaluate_after": "2027-01-17",
       "lesson_ref": "직전 5거래일 안에 외국인 순매도 2조 이상인 날이 있으면, 다음 날 외국인 규모 예측의 '직전 최대치 이상 확대' 구간을 15%로 두지 말고 ≥25%로 둔다",
-      "note": "subject_kind 표기가 flow/foreign_flow/foreign_flow_kospi 등으로 분산돼 있어 판정 시 합산값도 병기할 것."
+      "note": "subject_kind 표기가 flow/foreign_flow/foreign_flow_kospi 등으로 분산돼 있어 판정 시 합산값도 병기할 것. [12-27 측정 보정] 'flow' 표기는 12-03 이 마지막이고 이후 외국인 예측은 foreign_flow 계열로만 적재돼 원 metric 은 표본이 늘지 않는다 — 판정 전에 metric 을 합산으로 교체(표본 부재가 사유, 기대효과·판정일 불변. 교체 시점에 신규 n=5 · hit 4 를 이미 본 상태임을 밝혀 둔다). 12-23 '장 초반(09시대) 잠정 순매수는 하루 부호 확률을 전일 18시 값의 2배 넘게 올리지 않는다' 도 같은 metric 으로 묶음(1회 관찰)."
+    },
+    {
+      "date": "2026-12-27",
+      "proposer": "sunday_policy_review",
+      "verdict": null,
+      "field": "prompts 09시 KOSPI 종가 예측 중심 — k×갭 통합식(config/weekly_plan.json 슬롯 지시·inference_checklist 경유, prompts/0900_pre_market.md §선제추론)",
+      "current": "종가 중심 규칙 4개 병존(12/8 전일 종가 · 12/17 갭 절반 · 12/21 갭 전체 이상 · 12/24 갭 1/3)",
+      "proposed": "중심 = 전일 종가 + k × 개장 갭. k 기본 0.5 · 시가 이후 같은 방향 재료 1.0 · 외국인 10거래일+ 연속 순매도 국면 갭업 0.33. 배당락일은 갭에서 이론 배당락분 선차감",
+      "expected_effect": "09시 신규 예측 적중률이 직전 구간(12-14~12-24) 이상 유지 + 규칙 4→1",
+      "metric": "inference_scorecard scoring.by_slot['09:00'] 중 id 날짜 ≥ 2026-12-28 인 예측의 hit_rate",
+      "metric_source": "state/inference_scorecard.json",
+      "baseline": "12-27: 09시 전체 n=109 · hit_rate 0.495 · partial 0.193 / 직전 구간(12-14~12-24) n=18 · hit 13 · 0.722",
+      "required_samples": "09시 신규 채점 ≥15건(id 날짜 ≥ 2026-12-28)",
+      "evaluate_after": "2027-01-17",
+      "lesson_ref": "중심 = 전일 종가 + k × 개장 갭",
+      "note": "12-21·12-24·12-26 '다음 추론 시 고려'와 12-27 결정의 묶음. #7(전일 종가 중심)을 12-28 부터 대체한다 — 두 가설은 예측 날짜로 표본을 나눈다. 1/2 사후분석의 k 보정 기록은 참고 자료이며 판정 지표가 아니다."
     }
   ],
   "history": [

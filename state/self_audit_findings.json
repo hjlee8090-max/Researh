@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-20",
+  "as_of": "2026-12-27",
   "note": "sunday_policy_review 가 open finding 의 disposition 에 {action: patch|defer|observe, note, date} 를 기입한다. patch 처분 후 재발·처분 14일 초과 지속은 자동 만료·재상정. 무처분 2주 이상 = overdue → weekly_self_audit 워크플로 FAIL.",
   "findings": [
     {
@@ -8,16 +8,22 @@
       "detail": "손실 스톱 t+5 일실 합계 244910.0원. 오버레이 백테스트(H) 재실행·청산 룰 shadow 강등 검토.",
       "severity": "warn",
       "first_seen": "2026-07-07",
-      "last_seen": "2026-12-20",
-      "weeks_seen": 24,
+      "last_seen": "2026-12-27",
+      "weeks_seen": 25,
       "status": "open",
       "disposition": {
         "action": "defer",
-        "date": "2026-12-20",
+        "date": "2026-12-27",
         "by": "sunday_policy_review",
-        "note": "재확인(12-20, §1-8): score_ratchet_shadow 재실행 — breach 확정 5건·noise율 100%·net 보호 -161,800원 불변(신규 breach 0건, 보유 0종, 주식 비중 0%), verdict=기각·완화 후보 유지. 감사 D 휩쏘율 63.6%·H 오버레이 판정 12-13 대비 불변(악화 아님) — 청산 룰 shadow 강등 신규 상정 없음. 정책 동결 active(v2.36==baseline)라 policy.json 수정 불가 — state/policy_freeze.json.backlog #1(metric_source=state/ratchet_shadow_scorecard.json, evaluate_after=2027-01-10)에서 판정. mode=shadow 유지(체결 무변화). 다음 재확인 2026-12-27."
+        "note": "재확인(12-27, §1-8): score_ratchet_shadow 재실행 — breach 확정 5건·noise율 100%·net 보호 -161,800원 불변(신규 breach 0건, 보유 0종), verdict=기각·완화 후보 유지. 감사 D 휩쏘율 63.6%·일실 +244,910원·H 오버레이 판정 불변(악화 아님)이라 청산 룰 shadow 강등은 새로 상정하지 않음. 정책 동결 active(v2.36==baseline) — state/policy_freeze.json.backlog #1(evaluate_after=2027-01-10)에서 판정. mode=shadow 유지. 다음 재확인 2027-01-03."
       },
       "disposition_history": [
+        {
+          "action": "defer",
+          "date": "2026-12-20",
+          "by": "sunday_policy_review",
+          "note": "재확인(12-20, §1-8): score_ratchet_shadow 재실행 — breach 확정 5건·noise율 100%·net 보호 -161,800원 불변(신규 breach 0건, 보유 0종, 주식 비중 0%), verdict=기각·완화 후보 유지. 감사 D 휩쏘율 63.6%·H 오버레이 판정 12-13 대비 불변(악화 아님) — 청산 룰 shadow 강등 신규 상정 없음. 정책 동결 active(v2.36==baseline)라 policy.json 수정 불가 — state/policy_freeze.json.backlog #1(metric_source=state/ratchet_shadow_scorecard.json, evaluate_after=2027-01-10)에서 판정. mode=shadow 유지(체결 무변화). 다음 재확인 2026-12-27."
+        },
         {
           "action": "defer",
           "date": "2026-12-13",
